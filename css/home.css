@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; }
 .skip:focus { left: 1rem; }
 
 /* one interface language at a time; both are in the HTML, so nothing flashes on load */
-html[data-ui="en"] .l10n[lang="ru"], html[data-ui="ru"] .l10n[lang="en"] { display: none !important; }
+html[data-i18n-pending] [data-i18n] { visibility: hidden; } /* until js/lang.js has translated */
 
 .cu, [lang="cu"] { font-family: var(--cu-face), "Ponomar", "Ponomar Unicode", "Triodion Unicode", serif; }
 .bukvitsa {
@@ -74,9 +74,8 @@ html[data-ui="en"] .l10n[lang="ru"], html[data-ui="ru"] .l10n[lang="en"] { displ
 .topnav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .92rem; order: 3; flex-basis: 100%; }
 .topnav a { text-decoration: none; opacity: .85; padding: .2rem 0; border-bottom: 2px solid transparent; }
 .topnav a:hover { opacity: 1; border-bottom-color: var(--gilt); }
-.lang-switch { margin-left: auto; display: inline-flex; border: 1px solid currentColor; border-radius: 3px; overflow: hidden; opacity: .9; }
-.lang-switch button { border: 0; background: transparent; padding: .2em .55em; font-size: .78rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; color: inherit; min-height: 28px; }
-.lang-switch button[aria-pressed="true"] { color: var(--binding); background: var(--on-binding); }
+.lang-switch { margin-left: auto; font: inherit; font-size: .8rem; font-weight: 600; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 3px; padding: .2em .4em; min-height: 28px; opacity: .9; cursor: pointer; }
+.lang-switch option { color: var(--ink); background: var(--paper); }
 @media (min-width: 720px) {
   .topnav { order: 0; flex-basis: auto; }
 }

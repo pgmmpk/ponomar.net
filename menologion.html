@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-ui="en" data-title-en="Menologion — Ponomar" data-title-ru="Месяцеслов — Пономарь">
+<html lang="en" data-i18n-title="menologion-ponomar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menologion — Ponomar</title>
 <script>
 (function () {
-  var s = {}, q = null, d = document.documentElement;
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
   try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
-  var nav = (navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
-  var l = (q === "ru" || q === "en") ? q : (s.lang === "ru" || s.lang === "en") ? s.lang : nav;
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
   d.setAttribute("data-ui", l);
   d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
   if (s.theme) d.setAttribute("data-theme", s.theme);
 })();
 </script>
@@ -32,20 +34,25 @@
 <script type="module" src="js/menologion.js"></script>
 </head>
 <body>
-<a class="skip" href="#main"><span class="l10n" lang="en">Skip to content</span><span class="l10n" lang="ru">Перейти к содержанию</span></a>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
 
 <header class="masthead">
   <div class="masthead-in">
-    <a class="brand" href="index.html"><span class="l10n" lang="en">Ponomar</span><span class="l10n" lang="ru">Пономарь</span></a>
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
     <nav class="topnav" aria-label="Main">
-      <a href="maktabah/index.html"><span class="l10n" lang="en">Library</span><span class="l10n" lang="ru">Библиотека</span></a>
-      <a href="menologion.html" aria-current="page"><span class="l10n" lang="en">Menologion</span><span class="l10n" lang="ru">Месяцеслов</span></a>
-      <a href="cgi-bin/bible.cgi"><span class="l10n" lang="en">Lectionary</span><span class="l10n" lang="ru">Лекционарий</span></a>
-      <a href="https://sci.ponomar.net/"><span class="l10n" lang="en">Church Slavonic</span><span class="l10n" lang="ru">Церковнославянский язык</span></a>
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html" aria-current="page"><span data-i18n="menologion">Menologion</span></a>
+      <a href="cgi-bin/bible.cgi"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language / Язык">
-      <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">RU</button>
-    </div>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
   </div>
 </header>
 
@@ -53,32 +60,32 @@
   <h1 id="date"></h1>
   <p class="civil" id="civil"></p>
   <nav class="daynav" aria-label="Dates">
-    <a class="btn btn-ghost" id="prev" href="#">← <span class="l10n" lang="en">Previous day</span><span class="l10n" lang="ru">Предыдущий день</span></a>
-    <a class="btn btn-ghost" href="menologion.html"><span class="l10n" lang="en">Today</span><span class="l10n" lang="ru">Сегодня</span></a>
-    <a class="btn btn-ghost" id="next" href="#"><span class="l10n" lang="en">Next day</span><span class="l10n" lang="ru">Следующий день</span> →</a>
-    <a class="btn btn-ghost" id="prev-year" href="#"><span class="l10n" lang="en">Same date last year</span><span class="l10n" lang="ru">Тот же день год назад</span></a>
-    <a class="btn btn-ghost" id="next-year" href="#"><span class="l10n" lang="en">Same date next year</span><span class="l10n" lang="ru">Тот же день через год</span></a>
-    <label><span class="l10n" lang="en">Civil date</span><span class="l10n" lang="ru">Гражданская дата</span>
+    <a class="btn btn-ghost" id="prev" href="#">← <span data-i18n="previous-day">Previous day</span></a>
+    <a class="btn btn-ghost" href="menologion.html"><span data-i18n="today">Today</span></a>
+    <a class="btn btn-ghost" id="next" href="#"><span data-i18n="next-day">Next day</span> →</a>
+    <a class="btn btn-ghost" id="prev-year" href="#"><span data-i18n="same-date-last-year">Same date last year</span></a>
+    <a class="btn btn-ghost" id="next-year" href="#"><span data-i18n="same-date-next-year">Same date next year</span></a>
+    <label><span data-i18n="civil-date">Civil date</span>
       <input type="date" id="pick"></label>
   </nav>
 
   <p id="cycle"></p>
   <dl class="today-meta">
-    <div><dt><span class="l10n" lang="en">Fasting</span><span class="l10n" lang="ru">Пост</span></dt><dd id="fasting"></dd></div>
-    <div><dt><span class="l10n" lang="en">Sunrise / sunset</span><span class="l10n" lang="ru">Восход / заход</span></dt>
-      <dd><span id="sun"></span> <button type="button" class="btn btn-ghost" id="locate"><span class="l10n" lang="en">Use my location</span><span class="l10n" lang="ru">Моё местоположение</span></button></dd></div>
+    <div><dt><span data-i18n="fasting">Fasting</span></dt><dd id="fasting"></dd></div>
+    <div><dt><span data-i18n="sunrise-sunset">Sunrise / sunset</span></dt>
+      <dd><span id="sun"></span> <button type="button" class="btn btn-ghost" id="locate"><span data-i18n="use-my-location">Use my location</span></button></dd></div>
   </dl>
 
-  <h2 class="section-head"><span class="l10n" lang="en">Commemorations</span><span class="l10n" lang="ru">Память святых</span></h2>
+  <h2 class="section-head"><span data-i18n="commemorations">Commemorations</span></h2>
   <ul class="saints" id="saints"></ul>
 
-  <h2 class="section-head"><span class="l10n" lang="en">Scripture readings</span><span class="l10n" lang="ru">Чтения</span></h2>
+  <h2 class="section-head"><span data-i18n="scripture-readings">Scripture readings</span></h2>
   <dl class="readings" id="readings"></dl>
 </main>
 
 <footer class="colophon">
-  <p><span class="l10n" lang="en">All information on this website is provided with absolutely no warranty.</span><span class="l10n" lang="ru">Все материалы сайта предоставляются без каких-либо гарантий.</span></p>
-  <p><a href="mailme.html"><span class="l10n" lang="en">Contact us</span><span class="l10n" lang="ru">Связаться с нами</span></a></p>
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
 </footer>
 
 <script src="js/lang.js"></script>

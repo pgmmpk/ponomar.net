@@ -1,6 +1,6 @@
 // Menologion page: one day, computed in the browser. Accepts the old menologion.cgi parameters:
 // ?year=&month=&day= (Julian calendar) or ?tmshft=<hours from now>; no parameters = today.
-import { describe, load, today } from './day.js';
+import { dataLang, describe, load, today } from './day.js';
 import { JDate } from './ponomar/index.js';
 
 const html = document.documentElement;
@@ -44,9 +44,9 @@ $('locate').addEventListener('click', () => navigator.geolocation?.getCurrentPos
 sun();
 
 async function render() {
-    const lang = html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en';
+    const lang = dataLang();
     const d = await describe(await load(lang), date);
-    if (lang !== (html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en')) return; // switched meanwhile
+    if (lang !== dataLang()) return; // switched meanwhile
     $('date').innerHTML = d.date;
     $('civil').innerHTML = d.civil;
     $('cycle').innerHTML = d.cycle;

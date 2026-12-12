@@ -27,15 +27,19 @@ for (const f of readdirSync(join(pjs, 'src'))) {
         cpSync(join(pjs, 'src', f), join(out, 'js/ponomar', f));
     }
 }
-cpSync(join(root, 'scripts/locales.json'), join(out, 'db/locales.json'));
 
 const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap(e =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]) : [];
 
 // Everything Database reads (see ponomar.js src/Database.js), at every level of the language path,
-// split into chunks (js/chunks.js). The core chunk also carries the Bible short names ("#books").
+// split into chunks (js/chunks.js). The core chunk also carries the language's wording ("#t"),
+// the Bible short names ("#books") and the saints that have icons ("#icons").
 const NEEDED = /^xml\/(\d\d\/\d\d|triodion\/\d+|pentecostarion\/\d+|lives\/\d+|Commands\/(Fasting|DivineLiturgy))\.xml$/;
 const bible = readFileSync(join(data, 'xml/bible.xml'), 'utf8');
+const locales = JSON.parse(readFileSync(join(root, 'scripts/locales.json'), 'utf8'));
+// Saints that have icons, per icon language (the icons themselves stay on the old server for now)
+const icons = {};
+for (const l of ['cu', 'el']) icons[l] = readdirSync(join(data, l, 'icons')).filter(c => /^\d+$/.test(c));
 for (const lang of LANGS) {
     const parts = lang.split('/');
     const prefixes = parts.map((_, i) => parts.slice(0, i).join('/')).concat(lang);
@@ -61,6 +65,8 @@ for (const lang of LANGS) {
         }
     }
     const version = bible.split('<BIBLE ').find(b => b.startsWith(`Id="${lang}/bible/`)) ?? '';
+    chunks.core['#t'] = locales[lang];
+    chunks.core['#icons'] = icons;
     chunks.core['#books'] = Object.fromEntries([...version.matchAll(/<BOOK Id="([^"]+)"[^>]*? Short="([^"]*)"/g)].map(m => [m[1], m[2]]));
     const dir = join(out, 'db', lang.replace('/', '-'));
     mkdirSync(dir, { recursive: true });
@@ -68,7 +74,3 @@ for (const lang of LANGS) {
     console.log(relative(out, dir), Object.keys(chunks).length, 'chunks');
 }
 
-// Saints that have icons, per icon language (the icons themselves stay on the old server for now)
-const icons = {};
-for (const l of ['cu', 'el']) icons[l] = readdirSync(join(data, l, 'icons')).filter(c => /^\d+$/.test(c));
-writeFileSync(join(out, 'db/icons.json'), JSON.stringify(icons));

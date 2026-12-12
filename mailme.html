@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-ui="en" data-title-en="Contact us · Ponomar Project" data-title-ru="Обратная связь · Проект «Пономарь»">
+<html lang="en" data-i18n-title="contact-us-ponomar-project">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,13 +7,15 @@
 <meta name="description" content="Send a message to the Ponomar Project.">
 <script>
 (function () {
-  var s = {}, q = null, d = document.documentElement;
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
   try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
-  var nav = (navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
-  var l = (q === "ru" || q === "en") ? q : (s.lang === "ru" || s.lang === "en") ? s.lang : nav;
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
   d.setAttribute("data-ui", l);
   d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
   if (s.theme) d.setAttribute("data-theme", s.theme);
 })();
 </script>
@@ -21,32 +23,37 @@
 <link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="skip" href="#main"><span class="l10n" lang="en">Skip to content</span><span class="l10n" lang="ru">Перейти к содержанию</span></a>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
 
 <header class="masthead">
   <div class="masthead-in">
-    <a class="brand" href="index.html"><span class="l10n" lang="en">Ponomar</span><span class="l10n" lang="ru">Пономарь</span></a>
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
     <nav class="topnav" aria-label="Main">
-      <a href="maktabah/index.html"><span class="l10n" lang="en">Library</span><span class="l10n" lang="ru">Библиотека</span></a>
-      <a href="cgi-bin/menologion.cgi"><span class="l10n" lang="en">Menologion</span><span class="l10n" lang="ru">Месяцеслов</span></a>
-      <a href="cgi-bin/bible.cgi"><span class="l10n" lang="en">Lectionary</span><span class="l10n" lang="ru">Лекционарий</span></a>
-      <a href="https://sci.ponomar.net/"><span class="l10n" lang="en">Church Slavonic</span><span class="l10n" lang="ru">Церковнославянский язык</span></a>
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="cgi-bin/menologion.cgi"><span data-i18n="menologion">Menologion</span></a>
+      <a href="cgi-bin/bible.cgi"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language / Язык">
-      <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">RU</button>
-    </div>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
   </div>
 </header>
 
 <main id="main" class="narrow">
   <section class="intro">
-    <h1><span class="l10n" lang="en">Contact us</span><span class="l10n" lang="ru">Обратная связь</span></h1>
-    <p class="tagline"><span class="l10n" lang="en">Questions, suggestions, or a problem with the website? Write to us here and we will reply by email.</span><span class="l10n" lang="ru">Вопросы, предложения или неполадки на сайте? Напишите нам, и мы ответим по электронной почте.</span></p>
-    <p class="note"><span class="l10n" lang="en">Found a typo in a book from the library? Please <a href="https://github.com/slavonic/cu-md-sandbox/issues/new">report it on GitHub</a> so it can be fixed in the text directly.</span><span class="l10n" lang="ru">Нашли опечатку в книге из библиотеки? Пожалуйста, <a href="https://github.com/slavonic/cu-md-sandbox/issues/new">сообщите о ней на GitHub</a>, чтобы её можно было сразу исправить в тексте.</span></p>
+    <h1><span data-i18n="contact-us-2">Contact us</span></h1>
+    <p class="tagline"><span data-i18n="questions-suggestions-or-a-problem">Questions, suggestions, or a problem with the website? Write to us here and we will reply by email.</span></p>
+    <p class="note"><span data-i18n="found-a-typo-in-a">Found a typo in a book from the library? Please <a href="https://github.com/slavonic/cu-md-sandbox/issues/new">report it on GitHub</a> so it can be fixed in the text directly.</span></p>
   </section>
 
   <noscript>
-    <p class="form-error"><span class="l10n" lang="en">This form needs JavaScript to protect against spam. Please enable JavaScript and reload the page.</span><span class="l10n" lang="ru">Для защиты от спама этой форме нужен JavaScript. Пожалуйста, включите его и перезагрузите страницу.</span></p>
+    <p class="form-error"><span data-i18n="this-form-needs-javascript-to">This form needs JavaScript to protect against spam. Please enable JavaScript and reload the page.</span></p>
   </noscript>
 
   <div class="panel" id="contact-panel">
@@ -57,28 +64,28 @@
       <input type="hidden" name="lang" value="en">
 
       <div class="field">
-        <label for="f-name"><span class="l10n" lang="en">Your name</span><span class="l10n" lang="ru">Ваше имя</span></label>
+        <label for="f-name"><span data-i18n="your-name">Your name</span></label>
         <input type="text" id="f-name" name="name" required maxlength="100" autocomplete="name">
       </div>
 
       <div class="field">
-        <label for="f-email"><span class="l10n" lang="en">Your email</span><span class="l10n" lang="ru">Ваш адрес электронной почты</span></label>
+        <label for="f-email"><span data-i18n="your-email">Your email</span></label>
         <input type="email" id="f-email" name="email" required maxlength="254" autocomplete="email" spellcheck="false">
-        <span class="hint"><span class="l10n" lang="en">We will reply to this address. It is not shared with anyone.</span><span class="l10n" lang="ru">Мы ответим на этот адрес. Он никому не передаётся.</span></span>
+        <span class="hint"><span data-i18n="we-will-reply-to-this">We will reply to this address. It is not shared with anyone.</span></span>
       </div>
 
       <div class="field">
-        <label for="f-topic"><span class="l10n" lang="en">Topic</span><span class="l10n" lang="ru">Тема</span></label>
+        <label for="f-topic"><span data-i18n="topic">Topic</span></label>
         <select id="f-topic" name="topic">
-          <option value="website" data-en="Problem with the website" data-ru="Неполадки на сайте">Problem with the website</option>
-          <option value="calendar" data-en="Calendar and menologion" data-ru="Календарь и месяцеслов">Calendar and menologion</option>
-          <option value="fonts" data-en="Church Slavonic fonts and tools" data-ru="Церковнославянские шрифты и утилиты">Church Slavonic fonts and tools</option>
-          <option value="other" data-en="Something else" data-ru="Другое" selected>Something else</option>
+          <option value="website" data-i18n="topic-website">Problem with the website</option>
+          <option value="calendar" data-i18n="topic-calendar">Calendar and menologion</option>
+          <option value="fonts" data-i18n="topic-fonts">Church Slavonic fonts and tools</option>
+          <option value="other" data-i18n="topic-other" selected>Something else</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="f-message"><span class="l10n" lang="en">Message</span><span class="l10n" lang="ru">Сообщение</span></label>
+        <label for="f-message"><span data-i18n="message">Message</span></label>
         <textarea id="f-message" name="message" required maxlength="5000" rows="10"></textarea>
       </div>
 
@@ -89,20 +96,20 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary" id="f-send"><span class="l10n" lang="en">Send message</span><span class="l10n" lang="ru">Отправить</span></button>
+        <button type="submit" class="btn btn-primary" id="f-send"><span data-i18n="send-message">Send message</span></button>
       </div>
     </form>
   </div>
 
   <div class="panel" id="sent-panel" role="status" hidden>
-    <h2><span class="l10n" lang="en">Thank you!</span><span class="l10n" lang="ru">Спасибо!</span></h2>
-    <p><span class="l10n" lang="en">Your message has been sent. We usually reply within a few days, to the address you gave.</span><span class="l10n" lang="ru">Ваше сообщение отправлено. Обычно мы отвечаем в течение нескольких дней на указанный вами адрес.</span></p>
-    <p><a class="btn btn-ghost" href="index.html"><span class="l10n" lang="en">Back to the home page</span><span class="l10n" lang="ru">На главную страницу</span></a></p>
+    <h2><span data-i18n="thank-you">Thank you!</span></h2>
+    <p><span data-i18n="your-message-has-been-sent">Your message has been sent. We usually reply within a few days, to the address you gave.</span></p>
+    <p><a class="btn btn-ghost" href="index.html"><span data-i18n="back-to-the-home-page">Back to the home page</span></a></p>
   </div>
 </main>
 
 <footer class="colophon">
-  <p><span class="l10n" lang="en">All information on this website is provided with absolutely no warranty.</span><span class="l10n" lang="ru">Все материалы сайта предоставляются без каких-либо гарантий.</span></p>
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
 </footer>
 
 <script src="js/lang.js"></script>
@@ -113,37 +120,17 @@
   var sendBtn = document.getElementById("f-send");
   var endpoint = form.getAttribute("action");
 
-  var MESSAGES = {
-    session: { en: "This form has expired. Please try again; if it keeps failing, reload the page.",
-               ru: "Срок действия формы истёк. Попробуйте ещё раз; если не получится, перезагрузите страницу." },
-    name:    { en: "Please enter your name.", ru: "Пожалуйста, укажите ваше имя." },
-    email:   { en: "That email address does not look right. Please check it.", ru: "Адрес электронной почты указан неверно. Пожалуйста, проверьте его." },
-    message: { en: "Please write a message (up to 5,000 characters).", ru: "Пожалуйста, напишите сообщение (до 5000 знаков)." },
-    rate:    { en: "Too many messages have been sent from your connection. Please try again in an hour.", ru: "С вашего подключения отправлено слишком много сообщений. Попробуйте через час." },
-    send:    { en: "The message could not be sent because of a server problem. Please try again later.", ru: "Не удалось отправить сообщение из-за ошибки на сервере. Попробуйте позже." },
-    network: { en: "Could not reach the server. Please check your connection and try again.", ru: "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз." }
-  };
-
-  function lang() { return window.ponomarLang ? window.ponomarLang() : "en"; }
 
   function showError(code) {
-    var m = MESSAGES[code] || MESSAGES.send;
-    errorBox.textContent = m[lang()];
+    errorBox.textContent = window.ponomarT("form-error-" + code) || window.ponomarT("form-error-send");
+    errorBox.setAttribute("data-code", code);
     errorBox.hidden = false;
     errorBox.scrollIntoView({ block: "nearest" });
   }
 
-  /* Topic names in the drop-down follow the interface language. */
-  function localizeOptions() {
-    var opts = form.querySelectorAll("option[data-en]");
-    for (var i = 0; i < opts.length; i++) opts[i].textContent = opts[i].getAttribute("data-" + lang());
-  }
-  localizeOptions();
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("[data-set-lang]")) {
-      localizeOptions();
-      if (!errorBox.hidden && errorBox.getAttribute("data-code")) showError(errorBox.getAttribute("data-code"));
-    }
+  /* Re-show an error in the new language when the interface language changes. */
+  document.addEventListener("ponomar:lang", function () {
+    if (!errorBox.hidden && errorBox.getAttribute("data-code")) showError(errorBox.getAttribute("data-code"));
   });
 
   /* A signed timestamp from the server: robots that post without loading the page are turned away. */
@@ -159,7 +146,7 @@
     e.preventDefault();
     errorBox.hidden = true;
     errorBox.removeAttribute("data-code");
-    form.elements.lang.value = lang();
+    form.elements.lang.value = window.ponomarLang();
     sendBtn.disabled = true;
 
     var ready = form.elements.token.value ? Promise.resolve() : getToken();

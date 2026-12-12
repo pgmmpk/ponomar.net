@@ -43,8 +43,8 @@ const cache = {};
 export function load(lang) {
     return cache[lang] ??= (async () => {
         const engine = new ChunkEngine(lang);
-        const [locales, icons] = await Promise.all([json('db/locales.json'), json('db/icons.json'), engine.load('core')]);
-        return { lang, engine, db: new Database(engine).lang(lang), t: locales[lang], books: engine.files['#books'], icons };
+        const { '#t': t, '#books': books, '#icons': icons } = await engine.load('core');
+        return { lang, engine, db: new Database(engine).lang(lang), t, books, icons };
     })();
 }
 
@@ -63,7 +63,7 @@ async function compute(ctx, date) {
 }
 
 const format = (fmt, t, { year, month, day }, weekday) => fmt.replace(/%(.)/g, (_, c) => ({
-    Y: year, m: String(month).padStart(2, '0'), d: String(day).padStart(2, '0'),
+    Y: year, m: String(month).padStart(2, '0'), d: String(day).padStart(2, '0'), e: day,
     A: t[WEEKDAYS[weekday]], B: t[MONTHS[month - 1]],
 })[c] ?? '');
 
@@ -103,13 +103,21 @@ export async function describe(ctx, date) {
     }
 
     return {
-        date: `${t[WEEKDAYS[date.dayOfWeek]]}, ${format(t.date_format_short, t, julian)} ${date.year} (${am})`,
+        // the short format has the year in some languages (fr: %d/%m/%Y), not in others (en: %d %B)
+        date: `${t[WEEKDAYS[date.dayOfWeek]]}, ${format(t.date_format_short, t, julian)}` +
+            (t.date_format_short.includes('%Y') ? '' : ` ${date.year}`) + ` (${am})`,
         civil: format(t.date_format_full, t, civil, date.dayOfWeek),
         cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone ? `; ${t['tone' + p.tone]}` : '') : '',
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',
         readings, icon,
     };
+}
+
+/** The data language for the interface language on <html data-ui> (en, fr, ru, el, zh-Hans, zh-Hant). */
+export function dataLang() {
+    const ui = document.documentElement.getAttribute('data-ui') ?? 'en';
+    return { ru: 'cu/ru', 'zh-Hans': 'zh/Hans', 'zh-Hant': 'zh/Hant' }[ui] ?? ui;
 }
 
 /** Julian date of the visitor's today, shifted by `days`. */
