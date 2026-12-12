@@ -1,11 +1,19 @@
-# Builds the site (pages + ponomar.js + data bundles) and deploys it to GitHub Pages.
-# In the repo settings, Pages → Source must be "GitHub Actions".
+# Builds the site and deploys it to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# The calendar data is taken straight from typiconman/ponomar: master by default, or any branch,
+# tag or commit given when running the workflow by hand. A weekly run picks up data changes.
+# Before deploying, the chunked data is checked against the full data; a mismatch stops the deploy.
 name: Deploy site
 
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
   workflow_dispatch:
+    inputs:
+      data_ref:
+        description: "typiconman/ponomar branch, tag or commit"
+        default: master
 
 permissions:
   contents: read
@@ -24,16 +32,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Get ponomar.js (code)
+        uses: actions/checkout@v4
         with:
           repository: pgmmpk/ponomar.js
           ref: facelift
           path: ponomar.js
-          submodules: true
+      - name: Get typiconman/ponomar (data)
+        uses: actions/checkout@v4
+        with:
+          repository: typiconman/ponomar
+          ref: ${{ inputs.data_ref || 'master' }}
+          path: ponomar-data
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/build.mjs ponomar.js
+      - run: npm ci --prefix ponomar.js
+      - run: node scripts/build.mjs ponomar.js ponomar-data
+      - name: Check chunked data against the full data
+        run: node scripts/check-chunks.mjs ponomar.js ponomar-data 2025 2027
+      - run: echo "data commit $(git -C ponomar-data rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

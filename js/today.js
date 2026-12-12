@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 
 async function render() {
     const lang = html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en';
-    const d = describe(await load(lang), today());
+    const d = await describe(await load(lang), today());
     if (lang !== (html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en')) return; // switched meanwhile
     $('today-date').innerHTML = d.date;
     $('today-cycle').innerHTML = d.cycle;

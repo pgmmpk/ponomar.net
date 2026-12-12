@@ -45,7 +45,7 @@ sun();
 
 async function render() {
     const lang = html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en';
-    const d = describe(await load(lang), date);
+    const d = await describe(await load(lang), date);
     if (lang !== (html.getAttribute('data-ui') === 'ru' ? 'cu/ru' : 'en')) return; // switched meanwhile
     $('date').innerHTML = d.date;
     $('civil').innerHTML = d.civil;

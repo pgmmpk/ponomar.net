@@ -10,10 +10,20 @@ with every old URL kept working.
 
 ## Building
 
-    node scripts/build.mjs [path/to/ponomar.js]   # default ../ponomar.js (with its data submodule)
+    node scripts/build.mjs [path/to/ponomar.js] [path/to/ponomar-data]
+    node scripts/check-chunks.mjs [path/to/ponomar.js] [path/to/ponomar-data] [fromYear] [toYear]
 
-writes the site to `_site/`: these pages, ponomar.js for the browser (`js/ponomar/`) and one data
-bundle per language (`db/*.json`). The homepage "Today" box (`js/today.js`) and `menologion.html`
-(`js/menologion.js`) compute the calendar in the browser; `js/day.js` holds the shared logic.
-Interface wording comes from `scripts/locales.json`, converted from perl-ponomar-api's `locales.yml`.
-`.github/workflows/pages.yml` builds and deploys on every push (Pages source: GitHub Actions).
+The build writes the site to `_site/`: these pages, ponomar.js for the browser (`js/ponomar/`) and
+the calendar data split into small chunks per language (`db/<lang>/`, see `js/chunks.js`), so a page
+downloads only the days it shows. The check compares every day computed from the chunks with the
+full data and fails on any difference. The homepage "Today" box (`js/today.js`) and
+`menologion.html` (`js/menologion.js`) compute the calendar in the browser; `js/day.js` holds the
+shared logic. Interface wording comes from `scripts/locales.json` (from perl-ponomar-api's `locales.yml`).
+
+### Updating the calendar data
+
+The data comes straight from [typiconman/ponomar](https://github.com/typiconman/ponomar):
+`.github/workflows/pages.yml` builds from its `master` on every push here and every Monday. To
+deploy other data, run the workflow by hand ("Run workflow") with a branch, tag or commit.
+Nothing else needs changing: the chunks are regenerated, and the check stops the deploy if the
+new data does not split cleanly. Pages source must be set to "GitHub Actions".

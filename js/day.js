@@ -1,5 +1,6 @@
 // One day of the church calendar, computed in the browser with ponomar.js.
-import { DatabaseHttp, JDate, Ponomar } from './ponomar/index.js';
+import { Database, JDate, Ponomar } from './ponomar/index.js';
+import { chunkOf } from './chunks.js';
 
 const base = new URL('../', import.meta.url);
 // Pages not ported yet still live on the old server.
@@ -18,19 +19,47 @@ const SIGNS = ['', '', '🕃', '🕃', '🕂', '🕁', '🕀', '🕀', '🕀'];
 const SERVICES = ['vespers', 'matins', 'prime', 'terce', 'sexte', 'none', 'liturgy'];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
+/** Thrown by the engine when ponomar.js needs a chunk that is not loaded yet. */
+class Missing extends Error {
+    constructor(chunk) { super(`chunk ${chunk} not loaded`); this.chunk = chunk; }
+}
+
+/** Serves files from the chunks loaded so far (see js/chunks.js). */
+class ChunkEngine {
+    constructor(lang) { this.dir = `db/${lang.replace('/', '-')}/`; this.files = {}; this.loaded = {}; }
+    load(chunk) {
+        return this.loaded[chunk] ??= json(this.dir + chunk + '.json').then(f => Object.assign(this.files, f));
+    }
+    has(name) {
+        const chunk = chunkOf(name);
+        if (chunk && !(chunk in this.loaded)) throw new Missing(chunk);
+        return Object.hasOwn(this.files, name);
+    }
+    get(name) { return this.has(name) ? this.files[name] : undefined; }
+}
+
 const cache = {};
-/** Loads everything needed to describe days in `lang` (en, fr, cu/ru, zh/Hans, zh/Hant, el). */
+/** Loads what is needed to describe days in `lang` (en, fr, cu/ru, zh/Hans, zh/Hant, el). */
 export function load(lang) {
     return cache[lang] ??= (async () => {
-        const [db, locales, icons] = await Promise.all([
-            DatabaseHttp.load(new URL(`db/${lang.replace('/', '-')}.json`, base)),
-            json('db/locales.json'), json('db/icons.json')]);
-        const books = {};
-        const bible = new DOMParser().parseFromString(db.engine.get('xml/bible.xml').replace(/^﻿/, ''), 'text/xml');
-        const version = [...bible.getElementsByTagName('BIBLE')].find(b => b.getAttribute('Id').startsWith(lang + '/bible/'));
-        for (const b of version ? [...version.getElementsByTagName('BOOK')] : []) books[b.getAttribute('Id')] = b.getAttribute('Short');
-        return { lang, db: db.lang(lang), t: locales[lang], books, icons };
+        const engine = new ChunkEngine(lang);
+        const [locales, icons] = await Promise.all([json('db/locales.json'), json('db/icons.json'), engine.load('core')]);
+        return { lang, engine, db: new Database(engine).lang(lang), t: locales[lang], books: engine.files['#books'], icons };
     })();
+}
+
+/** Runs ponomar.js for `date`, fetching the chunks it asks for until it has them all. */
+async function compute(ctx, date) {
+    const pad = n => String(n).padStart(2, '0');
+    await ctx.engine.load(`${pad(date.month)}-${pad(date.day)}`); // the chunk every date needs
+    for (;;) {
+        try {
+            return new Ponomar(ctx.db, date);
+        } catch (e) {
+            if (!(e instanceof Missing)) throw e;
+            await ctx.engine.load(e.chunk);
+        }
+    }
 }
 
 const format = (fmt, t, { year, month, day }, weekday) => fmt.replace(/%(.)/g, (_, c) => ({
@@ -39,8 +68,9 @@ const format = (fmt, t, { year, month, day }, weekday) => fmt.replace(/%(.)/g, (
 })[c] ?? '');
 
 /** Everything shown for one Julian date, as HTML-ready strings. */
-export function describe({ lang, db, t, books, icons }, date) {
-    const p = new Ponomar(db, date);
+export async function describe(ctx, date) {
+    const { lang, t, books, icons } = ctx;
+    const p = await compute(ctx, date);
     const julian = { year: date.year, month: date.month, day: date.day };
     const civil = date.toGregorian();
     const am = date.year + (date.month >= 9 ? 5509 : 5508);

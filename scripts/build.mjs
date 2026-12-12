@@ -1,18 +1,21 @@
 // Builds the site into _site/: the repo's pages, ponomar.js for the browser, and one
-// data bundle per language for DatabaseHttp.
-// Usage: node scripts/build.mjs [path/to/ponomar.js]   (default ../ponomar.js, with its data submodule)
+// data split into small chunks per language (js/chunks.js).
+// Usage: node scripts/build.mjs [path/to/ponomar.js] [path/to/ponomar-data]
+//   ponomar.js (code) defaults to ../ponomar.js; the data (a typiconman/ponomar checkout)
+//   defaults to ponomar.js's own data submodule.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { chunkOf } from '../js/chunks.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const pjs = process.argv[2] ?? join(root, '../ponomar.js');
-const data = join(pjs, 'ponomar/Ponomar/languages');
+const data = join(process.argv[3] ?? join(pjs, 'ponomar'), 'Ponomar/languages');
 const out = join(root, '_site');
 const LANGS = ['en', 'fr', 'cu/ru', 'zh/Hans', 'zh/Hant', 'el'];
 
 rmSync(out, { recursive: true, force: true });
 for (const f of readdirSync(root)) {
-    if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js'].includes(f)) {
+    if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data'].includes(f)) {
         cpSync(join(root, f), join(out, f), { recursive: true });
     }
 }
@@ -29,21 +32,40 @@ cpSync(join(root, 'scripts/locales.json'), join(out, 'db/locales.json'));
 const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap(e =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]) : [];
 
-// Everything Database reads (see ponomar.js src/Database.js), at every level of the language path
+// Everything Database reads (see ponomar.js src/Database.js), at every level of the language path,
+// split into chunks (js/chunks.js). The core chunk also carries the Bible short names ("#books").
 const NEEDED = /^xml\/(\d\d\/\d\d|triodion\/\d+|pentecostarion\/\d+|lives\/\d+|Commands\/(Fasting|DivineLiturgy))\.xml$/;
+const bible = readFileSync(join(data, 'xml/bible.xml'), 'utf8');
 for (const lang of LANGS) {
     const parts = lang.split('/');
-    const bundle = { 'xml/bible.xml': readFileSync(join(data, 'xml/bible.xml'), 'utf8') };
-    for (let i = 0; i <= parts.length; i++) {
-        const prefix = parts.slice(0, i).join('/');
+    const prefixes = parts.map((_, i) => parts.slice(0, i).join('/')).concat(lang);
+    const files = {};
+    for (const prefix of prefixes) {
         for (const file of walk(join(data, prefix, 'xml'))) {
-            const rel = relative(join(data, prefix), file);
-            if (NEEDED.test(rel)) bundle[relative(data, file)] = readFileSync(file, 'utf8');
+            if (NEEDED.test(relative(join(data, prefix), file))) files[relative(data, file)] = readFileSync(file, 'utf8');
         }
     }
-    const name = join(out, 'db', lang.replace('/', '-') + '.json');
-    writeFileSync(name, JSON.stringify(bundle));
-    console.log(relative(out, name), Object.keys(bundle).length, 'files');
+    const chunks = {};
+    for (const [path, text] of Object.entries(files)) {
+        const c = chunkOf(path);
+        if (c) (chunks[c] ??= {})[path] = text;
+    }
+    for (const [c, chunk] of Object.entries(chunks)) {
+        if (c === 'core') continue;
+        const cids = Object.values(chunk).flatMap(t => [...t.matchAll(/CId="(\d+)"/g)].map(m => m[1]));
+        for (const cid of cids) {
+            for (const prefix of prefixes) {
+                const path = join(prefix, 'xml/lives', cid.padStart(2, '0') + '.xml');
+                if (files[path]) chunk[path] = files[path];
+            }
+        }
+    }
+    const version = bible.split('<BIBLE ').find(b => b.startsWith(`Id="${lang}/bible/`)) ?? '';
+    chunks.core['#books'] = Object.fromEntries([...version.matchAll(/<BOOK Id="([^"]+)"[^>]*? Short="([^"]*)"/g)].map(m => [m[1], m[2]]));
+    const dir = join(out, 'db', lang.replace('/', '-'));
+    mkdirSync(dir, { recursive: true });
+    for (const [c, chunk] of Object.entries(chunks)) writeFileSync(join(dir, c + '.json'), JSON.stringify(chunk));
+    console.log(relative(out, dir), Object.keys(chunks).length, 'chunks');
 }
 
 // Saints that have icons, per icon language (the icons themselves stay on the old server for now)
