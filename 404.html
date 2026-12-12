@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not found — Ponomar</title>
+<script>
+// Old CGI links → their static replacements, keeping the query string.
+// On a project site (user.github.io/repo/) the site lives under /repo/.
+(function () {
+  var base = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+  var path = location.pathname.slice(base.length);
+  var moved = { 'cgi-bin/menologion.cgi': 'menologion.html' };
+  if (moved[path]) location.replace(base + moved[path] + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<main id="main" style="padding: 3rem 1rem">
+  <h1>Page not found / Страница не найдена</h1>
+  <p><a href="/">Ponomar Project home / На главную</a></p>
+</main>
+</body>
+</html>

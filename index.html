@@ -31,9 +31,7 @@
   gtag('js', new Date());
   gtag('config', 'G-LPTJDL2G61');
 </script>
-<!-- Calendar data for today (English) -->
-<script src="cgi-bin/julian.cgi"></script>
-<script src="js/new.js"></script>
+<script type="module" src="js/today.js"></script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="l10n" lang="en">Skip to content</span><span class="l10n" lang="ru">Перейти к содержанию</span></a>
@@ -43,7 +41,7 @@
     <a class="brand" href="index.html"><span class="l10n" lang="en">Ponomar</span><span class="l10n" lang="ru">Пономарь</span></a>
     <nav class="topnav" aria-label="Main">
       <a href="maktabah/index.html"><span class="l10n" lang="en">Library</span><span class="l10n" lang="ru">Библиотека</span></a>
-      <a href="cgi-bin/menologion.cgi"><span class="l10n" lang="en">Menologion</span><span class="l10n" lang="ru">Месяцеслов</span></a>
+      <a href="menologion.html"><span class="l10n" lang="en">Menologion</span><span class="l10n" lang="ru">Месяцеслов</span></a>
       <a href="cgi-bin/bible.cgi"><span class="l10n" lang="en">Lectionary</span><span class="l10n" lang="ru">Лекционарий</span></a>
       <a href="https://sci.ponomar.net/"><span class="l10n" lang="en">Church Slavonic</span><span class="l10n" lang="ru">Церковнославянский язык</span></a>
     </nav>
@@ -68,33 +66,18 @@
   <section class="today" aria-labelledby="h-today">
     <h2 class="section-head" id="h-today"><span class="l10n" lang="en">Today in the Church</span><span class="l10n" lang="ru">Сегодня в Церкви</span></h2>
     <div class="today-card">
-      <div class="today-icon">
-        <script>document.write('<img src="' + iconpath + '" alt="" width="120">');</script>
-      </div>
+      <div class="today-icon"><img id="today-icon" alt="" width="120" hidden></div>
       <div class="today-body">
-        <div class="l10n" lang="en">
-          <p class="today-date"><script>printDateDefault();</script></p>
-          <p class="today-cycle"><script>printPaschalCycle();</script></p>
-          <p class="today-saints"><script>printSaints();</script></p>
-          <dl class="today-meta">
-            <div><dt>Fasting</dt><dd><script>document.write(fastinfo);</script></dd></div>
-            <div><dt>Scripture readings</dt><dd class="today-readings"><script>printReadings();</script></dd></div>
-          </dl>
-        </div>
-        <!-- Calendar data for today (Russian); loaded after the English block has been written -->
-        <script src="cgi-bin/julian.cgi?LS=3"></script>
-        <div class="l10n" lang="ru">
-          <p class="today-date"><script>printDateDefault();</script></p>
-          <p class="today-cycle"><script>printPaschalCycle();</script></p>
-          <p class="today-saints"><script>printSaints();</script></p>
-          <dl class="today-meta">
-            <div><dt>Пост</dt><dd><script>document.write(fastinfo);</script></dd></div>
-            <div><dt>Чтения</dt><dd class="today-readings"><script>printReadings();</script></dd></div>
-          </dl>
-        </div>
+        <p class="today-date" id="today-date"></p>
+        <p class="today-cycle" id="today-cycle"></p>
+        <p class="today-saints" id="today-saints"></p>
+        <dl class="today-meta">
+          <div><dt><span class="l10n" lang="en">Fasting</span><span class="l10n" lang="ru">Пост</span></dt><dd id="today-fasting"></dd></div>
+          <div><dt><span class="l10n" lang="en">Scripture readings</span><span class="l10n" lang="ru">Чтения</span></dt><dd class="today-readings" id="today-readings"></dd></div>
+        </dl>
         <p class="today-actions">
-          <a class="btn btn-primary" href="cgi-bin/menologion.cgi"><span class="l10n" lang="en">Full services for today</span><span class="l10n" lang="ru">Подробнее о сегодняшнем дне</span></a>
-          <a class="btn btn-ghost" href="cgi-bin/menologion.cgi?tmshft=24"><span class="l10n" lang="en">Tomorrow</span><span class="l10n" lang="ru">Завтра</span></a>
+          <a class="btn btn-primary" href="menologion.html"><span class="l10n" lang="en">Full services for today</span><span class="l10n" lang="ru">Подробнее о сегодняшнем дне</span></a>
+          <a class="btn btn-ghost" href="menologion.html?tmshft=24"><span class="l10n" lang="en">Tomorrow</span><span class="l10n" lang="ru">Завтра</span></a>
         </p>
       </div>
     </div>
@@ -122,7 +105,7 @@
         <h3><span class="l10n" lang="en">Liturgical Calendar</span><span class="l10n" lang="ru">Богослужебный календарь</span></h3>
         <p class="area-desc"><span class="l10n" lang="en">Feasts, saints, fasts, and Scripture readings for any day of any year.</span><span class="l10n" lang="ru">Праздники, святые, посты и евангельские чтения на любой день любого года.</span></p>
         <ul>
-          <li><a href="cgi-bin/menologion.cgi"><span class="l10n" lang="en">Perpetual Menologion</span><span class="l10n" lang="ru">Вечный месяцеслов</span></a></li>
+          <li><a href="menologion.html"><span class="l10n" lang="en">Perpetual Menologion</span><span class="l10n" lang="ru">Вечный месяцеслов</span></a></li>
           <li><a href="cgi-bin/paschalion.cgi"><span class="l10n" lang="en">Paschalion</span><span class="l10n" lang="ru">Пасхалия</span></a></li>
           <li><a href="cgi-bin/bible.cgi"><span class="l10n" lang="en">Orthodox Lectionary</span><span class="l10n" lang="ru">Православный лекционарий</span></a></li>
         </ul>
@@ -164,13 +147,5 @@
 </footer>
 
 <script src="js/lang.js"></script>
-<script>
-/* Both calendar scripts define doReadings(); open the lectionary in the language on screen. */
-window.doReadings = function (book, chapter) {
-  var url = "cgi-bin/bible.cgi?mode=specify&lang=" + (window.ponomarLang() === "ru" ? "cu/ru" : "en") +
-    "&book=" + book + "&reading=" + chapter;
-  window.open(url, "bible", "height=700,width=1030,scrollbars=yes,resizable=yes");
-};
-</script>
 </body>
 </html>
