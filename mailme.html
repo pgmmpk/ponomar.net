@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="en" data-title-en="Contact us · Ponomar Project" data-title-ru="Обратная связь · Проект «Пономарь»">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us · Ponomar Project</title>
+<meta name="description" content="Send a message to the Ponomar Project.">
+<script>
+(function () {
+  var s = {}, q = null, d = document.documentElement;
+  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var nav = (navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en";
+  var l = (q === "ru" || q === "en") ? q : (s.lang === "ru" || s.lang === "en") ? s.lang : nav;
+  d.setAttribute("data-ui", l);
+  d.lang = l;
+  if (s.theme) d.setAttribute("data-theme", s.theme);
+})();
+</script>
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main"><span class="l10n" lang="en">Skip to content</span><span class="l10n" lang="ru">Перейти к содержанию</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span class="l10n" lang="en">Ponomar</span><span class="l10n" lang="ru">Пономарь</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span class="l10n" lang="en">Library</span><span class="l10n" lang="ru">Библиотека</span></a>
+      <a href="cgi-bin/menologion.cgi"><span class="l10n" lang="en">Menologion</span><span class="l10n" lang="ru">Месяцеслов</span></a>
+      <a href="cgi-bin/bible.cgi"><span class="l10n" lang="en">Lectionary</span><span class="l10n" lang="ru">Лекционарий</span></a>
+      <a href="https://sci.ponomar.net/"><span class="l10n" lang="en">Church Slavonic</span><span class="l10n" lang="ru">Церковнославянский язык</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / Язык">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ru" lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="narrow">
+  <section class="intro">
+    <h1><span class="l10n" lang="en">Contact us</span><span class="l10n" lang="ru">Обратная связь</span></h1>
+    <p class="tagline"><span class="l10n" lang="en">Questions, suggestions, or a problem with the website? Write to us here and we will reply by email.</span><span class="l10n" lang="ru">Вопросы, предложения или неполадки на сайте? Напишите нам, и мы ответим по электронной почте.</span></p>
+    <p class="note"><span class="l10n" lang="en">Found a typo in a book from the library? Please <a href="https://github.com/slavonic/cu-md-sandbox/issues/new">report it on GitHub</a> so it can be fixed in the text directly.</span><span class="l10n" lang="ru">Нашли опечатку в книге из библиотеки? Пожалуйста, <a href="https://github.com/slavonic/cu-md-sandbox/issues/new">сообщите о ней на GitHub</a>, чтобы её можно было сразу исправить в тексте.</span></p>
+  </section>
+
+  <noscript>
+    <p class="form-error"><span class="l10n" lang="en">This form needs JavaScript to protect against spam. Please enable JavaScript and reload the page.</span><span class="l10n" lang="ru">Для защиты от спама этой форме нужен JavaScript. Пожалуйста, включите его и перезагрузите страницу.</span></p>
+  </noscript>
+
+  <div class="panel" id="contact-panel">
+    <form id="contact" action="cgi-bin/mailer.cgi" method="post" accept-charset="UTF-8">
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <input type="hidden" name="token" value="">
+      <input type="hidden" name="lang" value="en">
+
+      <div class="field">
+        <label for="f-name"><span class="l10n" lang="en">Your name</span><span class="l10n" lang="ru">Ваше имя</span></label>
+        <input type="text" id="f-name" name="name" required maxlength="100" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="f-email"><span class="l10n" lang="en">Your email</span><span class="l10n" lang="ru">Ваш адрес электронной почты</span></label>
+        <input type="email" id="f-email" name="email" required maxlength="254" autocomplete="email" spellcheck="false">
+        <span class="hint"><span class="l10n" lang="en">We will reply to this address. It is not shared with anyone.</span><span class="l10n" lang="ru">Мы ответим на этот адрес. Он никому не передаётся.</span></span>
+      </div>
+
+      <div class="field">
+        <label for="f-topic"><span class="l10n" lang="en">Topic</span><span class="l10n" lang="ru">Тема</span></label>
+        <select id="f-topic" name="topic">
+          <option value="website" data-en="Problem with the website" data-ru="Неполадки на сайте">Problem with the website</option>
+          <option value="calendar" data-en="Calendar and menologion" data-ru="Календарь и месяцеслов">Calendar and menologion</option>
+          <option value="fonts" data-en="Church Slavonic fonts and tools" data-ru="Церковнославянские шрифты и утилиты">Church Slavonic fonts and tools</option>
+          <option value="other" data-en="Something else" data-ru="Другое" selected>Something else</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-message"><span class="l10n" lang="en">Message</span><span class="l10n" lang="ru">Сообщение</span></label>
+        <textarea id="f-message" name="message" required maxlength="5000" rows="10"></textarea>
+      </div>
+
+      <!-- Leave this empty. It is hidden from people and catches spam robots. -->
+      <div class="trap" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="f-send"><span class="l10n" lang="en">Send message</span><span class="l10n" lang="ru">Отправить</span></button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel" id="sent-panel" role="status" hidden>
+    <h2><span class="l10n" lang="en">Thank you!</span><span class="l10n" lang="ru">Спасибо!</span></h2>
+    <p><span class="l10n" lang="en">Your message has been sent. We usually reply within a few days, to the address you gave.</span><span class="l10n" lang="ru">Ваше сообщение отправлено. Обычно мы отвечаем в течение нескольких дней на указанный вами адрес.</span></p>
+    <p><a class="btn btn-ghost" href="index.html"><span class="l10n" lang="en">Back to the home page</span><span class="l10n" lang="ru">На главную страницу</span></a></p>
+  </div>
+</main>
+
+<footer class="colophon">
+  <p><span class="l10n" lang="en">All information on this website is provided with absolutely no warranty.</span><span class="l10n" lang="ru">Все материалы сайта предоставляются без каких-либо гарантий.</span></p>
+</footer>
+
+<script src="js/lang.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("contact");
+  var errorBox = document.getElementById("form-error");
+  var sendBtn = document.getElementById("f-send");
+  var endpoint = form.getAttribute("action");
+
+  var MESSAGES = {
+    session: { en: "This form has expired. Please try again; if it keeps failing, reload the page.",
+               ru: "Срок действия формы истёк. Попробуйте ещё раз; если не получится, перезагрузите страницу." },
+    name:    { en: "Please enter your name.", ru: "Пожалуйста, укажите ваше имя." },
+    email:   { en: "That email address does not look right. Please check it.", ru: "Адрес электронной почты указан неверно. Пожалуйста, проверьте его." },
+    message: { en: "Please write a message (up to 5,000 characters).", ru: "Пожалуйста, напишите сообщение (до 5000 знаков)." },
+    rate:    { en: "Too many messages have been sent from your connection. Please try again in an hour.", ru: "С вашего подключения отправлено слишком много сообщений. Попробуйте через час." },
+    send:    { en: "The message could not be sent because of a server problem. Please try again later.", ru: "Не удалось отправить сообщение из-за ошибки на сервере. Попробуйте позже." },
+    network: { en: "Could not reach the server. Please check your connection and try again.", ru: "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз." }
+  };
+
+  function lang() { return window.ponomarLang ? window.ponomarLang() : "en"; }
+
+  function showError(code) {
+    var m = MESSAGES[code] || MESSAGES.send;
+    errorBox.textContent = m[lang()];
+    errorBox.hidden = false;
+    errorBox.scrollIntoView({ block: "nearest" });
+  }
+
+  /* Topic names in the drop-down follow the interface language. */
+  function localizeOptions() {
+    var opts = form.querySelectorAll("option[data-en]");
+    for (var i = 0; i < opts.length; i++) opts[i].textContent = opts[i].getAttribute("data-" + lang());
+  }
+  localizeOptions();
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-set-lang]")) {
+      localizeOptions();
+      if (!errorBox.hidden && errorBox.getAttribute("data-code")) showError(errorBox.getAttribute("data-code"));
+    }
+  });
+
+  /* A signed timestamp from the server: robots that post without loading the page are turned away. */
+  function getToken() {
+    return fetch(endpoint + "?token=1", { headers: { "Accept": "application/json" }, cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.token) form.elements.token.value = d.token; })
+      .catch(function () {});
+  }
+  getToken();
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+    errorBox.removeAttribute("data-code");
+    form.elements.lang.value = lang();
+    sendBtn.disabled = true;
+
+    var ready = form.elements.token.value ? Promise.resolve() : getToken();
+    ready.then(function () {
+      return fetch(endpoint, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new URLSearchParams(new FormData(form))
+      });
+    }).then(function (r) {
+      return r.json();
+    }).then(function (d) {
+      if (d && d.ok) {
+        document.getElementById("contact-panel").hidden = true;
+        var sent = document.getElementById("sent-panel");
+        sent.hidden = false;
+        sent.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      var code = (d && d.error) || "send";
+      errorBox.setAttribute("data-code", code);
+      showError(code);
+      if (code === "session") { form.elements.token.value = ""; getToken(); }
+      if (form.elements[code] && form.elements[code].focus) form.elements[code].focus();
+    }).catch(function () {
+      errorBox.setAttribute("data-code", "network");
+      showError("network");
+    }).then(function () {
+      sendBtn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

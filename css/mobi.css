@@ -1,0 +1,284 @@
+/** complete new CSS! **/
+/* always download fonts on mobile devices */
+@font-face {
+	font-family: 'Ponomar Unicode';
+	src: url('/files/PonomarUnicode.ttf');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Fedorovsk Unicode';
+	src: url('/files/FedorovskUnicodeSIL.ttf');
+	font-weight: normal;
+	font-style: normal;
+}
+
+/* declarations for tags */
+body {
+	margin: 0px;
+	font-family: Helvetica, Verdana, Arial, sans-serif;
+}
+
+a:link {
+	text-decoration: none;
+	color: black;
+}
+
+a:visited {
+	text-decoration: none;
+	color: black;
+}
+
+a:active {
+	text-decoration: none;
+	color: black;
+}
+
+a:hover {
+	text-decoration: underline;
+	color: black;
+}
+
+SELECT {
+	font-size: 12px;
+	vertical-align: top;
+}
+
+/* declarations for objects */
+#maintable {
+	border: none;
+	width: 100%;
+	vertical-align: top;
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+#banner {
+	display: none;
+}
+
+#icon {
+	width: 90px;
+	float: left;
+	margin-left: 0px;
+	margin-right: 2px;
+}
+
+#info {
+	width: 100%;
+	vertical-align: top;
+}
+
+#navigation {
+	display: inline;
+}
+#navigation2 {
+	display: inline;
+}
+#culinx {
+	display: none;
+}
+
+#printbutton {
+	display: none;
+}
+
+#cpanel {
+	font-size: 12px;
+	border-bottom: none;
+	margin-left: none;
+	margin-right: none;
+	vertical-align: top;
+}
+
+#dictbutton {
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	display: none;
+}
+
+#navigPane {
+	display: none;
+}
+
+#navToggle {
+	display: none;
+}
+
+#zviewer {
+	font-family: helvetica, verdana, arial, sans-serif;
+	text-decoration: none;
+	text-align: right-justify;
+}
+
+#screentbar {
+	display: none;
+}
+
+/* crappy classes */
+td.bar {
+	display: none;
+}
+
+td.infobar {
+	height: 25px;
+	background-color: #2A2A8B;
+	text-decoration: none;
+	font-weight: bold;
+	color: white;
+	font-size: 18px;
+	text-align: center;
+}
+
+td.border {
+	background-color: #D5D574;
+	font-size: 1px;
+	width: 100%;
+	height: 5px;
+}
+
+td.maintd {
+	padding: 1px;
+	width: 100%;
+}
+
+td.infotd {
+	vertical-align: top;
+	text-align: left;
+	width: 100%;
+}
+
+table.menologion {
+	border: none;
+	width: 100%;
+	font-size: 12px;
+	text-align: left;
+}
+
+table.listtable {
+	border: none;
+	margin-left: auto;
+	margin-right: auto;
+	width: 100%;
+	vertical-align: top;
+	text-align: left;
+}
+
+td.copyright {
+	background-color: #2A2A8B;
+	color: white;
+	text-decoration: none;
+	font-size: 13px;
+	width: 100%;
+	height: 50px;
+	vertical-align: top;
+	
+}
+
+/* define all the hyperlink crap */
+.menologion a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+.infotd a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+.maintd a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+
+.copyright a:link {
+	color: white;
+	text-decoration: none;
+}
+
+.copyright a:visited {
+	color: white;
+	text-decoration: none;
+}
+
+.copyright a:active {
+	color: white;
+	text-decoration: none;
+}
+
+
+.copyright a:hover {
+	color: white;
+	text-decoration: underline;
+}
+
+.bar a:link {
+	color: white;
+	text-decoration: none;
+}
+
+.bar a:visited {
+	color: white;
+	text-decoration: none;
+}
+
+.bar a:active {
+	color: white;
+	text-decoration: none;
+}
+
+
+.bar a:hover {
+	color: white;
+	text-decoration: underline;
+}
+
+

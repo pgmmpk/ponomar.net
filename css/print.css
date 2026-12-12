@@ -1,0 +1,80 @@
+@font-face {
+	font-family: 'Ponomar Unicode';
+	src: url('/files/PonomarUnicode.eot?#iefix') format('embedded-opentype'), 
+	     local('Ponomar Unicode'), local('Ponomar Unicode TT'),
+	     url('/files/PonomarUnicode.woff') format('woff'), 
+	     url('/files/PonomarUnicode.ttf')  format('truetype'),
+	    url('/files/PonomarUnicode.svg#ponomarunicode') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Fedorovsk Unicode';
+	src: url('/files/FedorovskUnicode.eot?#iefix') format('embedded-opentype'), 
+	     local('Fedorovsk Unicode'), local('Fedorovsk Unicode TT'),
+	     url('/files/FedorovskUnicode.woff') format('woff'), 
+	     url('/files/FedorovskUnicodeSIL.ttf')  format('truetype'),
+	    url('/files/FedorovskUnicode.svg#webfontwTBKaDwa') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+body {
+	margin: 0px;
+	font-family: Helvetica, Verdana, Arial, sans-serif;
+}
+
+.bar {
+	display: none;
+}
+
+.border {
+	display: none;
+}
+
+.copyright {
+	background-color: white;
+	color: black;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+#maintable {
+	border: none;
+	width: 100%;
+}
+
+#banner {
+	display: none;
+}
+
+.maintd {
+	padding: 1em;
+}
+
+#navigPane {
+	display: none;
+}
+
+#cpanel {
+	display: none;
+}
+
+#printTitle {
+	display: block;
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 14px;
+}
+
+#zviewer {
+	font-family: helvetica, verdana, arial, sans-serif;
+	text-decoration: none;
+	text-align: justify;
+	padding-left: 5px;
+}
+
+.treeview {
+	padding-left: 5px;
+	margin-left: 5px;
+}

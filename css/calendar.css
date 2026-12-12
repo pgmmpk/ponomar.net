@@ -1,0 +1,187 @@
+/** FORM elements for calendar control and directory **/
+INPUT
+{
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+	border-top: 1px solid black;
+	border-bottom: 1px solid black;
+	color: black;
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 12px;
+}
+SELECT
+{
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+	border-top: 1px solid black;
+	border-bottom: 1px solid black;
+	color: black;
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 12px;
+}
+
+/** Elements for the Calendar control (table elements **/
+/** Blank (placehorder) element **/
+.blank
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: white;
+	border-bottom: 1px solid #003366;
+	border-right: 1px solid #003366;
+	text-align: center;
+}
+
+/** Days of the week header element **/
+.wday
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #2A2A8B;
+	color: white;
+	text-decoration: none;
+	border-top: 1px solid white;
+	border-bottom: 1px solid white;
+	border-right: 1px solid white;
+	text-align: center;
+}
+
+/** Weekday (fasting) element **/
+.fast
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #AAAAAA;
+	color: black;
+	text-decoration: none;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+
+.fast a
+{
+	color: black;
+	text-decoration: none;
+}
+
+/** Cheesfare week element **/
+.maslenitsa
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #DDDDDD;
+	color: #222222;
+	text-decoration: none;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+.maslenitsa a
+{
+	color: #222222;
+	text-decoration: none;
+}
+
+/** Nonfasting element **/
+.nofast
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #FFFFFF;
+	color: #000000;
+	text-decoration: none;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+.nofast a
+{
+	color: #000000;
+	text-decoration: none;
+}
+
+/** Feastday element **/
+.feast
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: red;
+	color: #000000;
+	text-decoration: none;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+.feast a
+{
+	color: #000000;
+	text-decoration: none;
+}
+
+/** No fast Sunday element **/
+.nofastsun
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #FFFFFF;
+	color: red;
+	text-decoration: none;
+	border-left: 1px solid #2A2A8B;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+.nofastsun a
+{
+	color: red;
+	text-decoration: none;
+}
+
+/** Fasting Sunday element **/
+.fastsun
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #AAAAAA;
+	color: red;
+	text-decoration: none;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	border-left: 1px solid #2A2A8B;
+	text-align: center;
+}
+.fastsun a
+{
+	color: red;
+	text-decoration: none;
+}
+
+/** Cheesefare Sunday element **/
+.maslenitsasun
+{
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 11px;
+	background-color: #DDDDDD;
+	color: red;
+	text-decoration: none;
+	border-left: 1px solid #2A2A8B;
+	border-right: 1px solid #2A2A8B;
+	border-bottom: 1px solid #2A2A8B;
+	text-align: center;
+}
+.maslenitsasun a
+{
+	color: red;
+	text-decoration: none;
+}
+
+/** Calendar navigation bar **/
+.select 
+{
+	background-color: #D5D574;
+	color: #2A2A8B;
+	font-family: helvetica, verdana, arial, sans-serif;
+	font-size: 12px;
+}
+

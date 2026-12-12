@@ -1,0 +1,336 @@
+/** complete new CSS! **/
+/* top level font embedding */
+@font-face {
+	font-family: 'Ponomar Unicode';
+  src: url('/files/PonomarUnicode.eot');
+  src: url('/files/PonomarUnicode.eot?#iefix') format('embedded-opentype'),
+       url('/files/PonomarUnicode.woff') format('woff'),
+       url('/files/PonomarUnicode.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Fedorovsk Unicode';
+	src: url('/files/FedorovskUnicode.eot?#iefix') format('embedded-opentype'), 
+	     local('Fedorovsk Unicode'), local('Fedorovsk Unicode TT'),
+	     url('/files/FedorovskUnicodeSIL.ttf')  format('truetype'),
+	     url('/files/FedorovskUnicode.woff') format('woff'), 
+	    url('/files/FedorovskUnicode.svg#FedorovskUnicode') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+/* declarations for tags */
+body {
+	margin: 0px;
+	font-family: Helvetica, Verdana, Arial, sans-serif;
+}
+
+a:link {
+	text-decoration: none;
+	color: black;
+}
+
+a:visited {
+	text-decoration: none;
+	color: black;
+}
+
+a:active {
+	text-decoration: none;
+	color: black;
+}
+
+a:hover {
+	text-decoration: underline;
+	color: black;
+}
+
+FORM {
+	vertical-align: top;
+}
+
+SELECT {
+	font-size: 12px;
+	vertical-align: top;
+}
+
+/* declarations for objects */
+#maintable {
+	border: 1px solid #2A2A8B;
+	width: 1000px;
+	vertical-align: top;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#banner {
+	width: 100%;
+	height: 100px;
+	color: white;
+	text-decoration: none;
+	font-size: 13px;
+	background-image: url('../images/banner.png');
+	vertical-align: top;
+	text-align: right;
+}
+
+#icon {
+	width: 90px;
+	float: left;
+	margin-left: 5px;
+	margin-right: 2px;
+}
+
+#info {
+	margin-left: auto;
+	margin-right: auto;
+	width: 80%;
+	vertical-align: top;
+}
+
+#navigation {
+	display: none;
+}
+#navigation2 {
+	display: none;
+}
+#culinx {
+/*	display: block;*/
+	border-bottom: 1px dashed black;
+	width: 100%;
+}
+
+#cpanel {
+	font-size: 12px;
+	border-bottom: 1px dashed #2A2A8B;
+	clear: both;
+	vertical-align: top;
+}
+
+#dictbutton {
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	display: none;
+}
+
+#navigPane {
+	vertical-align: top;
+	width: 250px;
+	border-right: 1px dashed #2A2A8B;
+}
+
+#navToggle {
+	border: none;
+	cursor: pointer;
+}
+
+#zviewer {
+	font-family: helvetica, verdana, arial, sans-serif;
+	text-decoration: none;
+	text-align: justify;
+	vertical-align: top;
+	padding-left: 5px;
+}
+
+#mobiletbar {
+	display: none;
+}
+/* crappy classes */
+.cutext {
+	font-family: Ponomar Unicode;
+}
+td.bar {
+	height: 25px;
+	background-color: #2A2A8B;
+	text-decoration: none;
+	font-weight: bold;
+	color: white;
+	font-size: 18px;
+	text-align: center;
+}
+
+td.infobar {
+	height: 25px;
+	background-color: #2A2A8B;
+	text-decoration: none;
+	font-weight: bold;
+	color: white;
+	font-size: 18px;
+	text-align: center;
+}
+
+td.border {
+	background-color: #D5D574;
+	font-size: 1px;
+	width: 100%;
+	height: 5px;
+}
+
+td.maintd {
+	padding: 1em;
+	width: 100%;
+}
+
+td.infotd {
+	text-align: left;
+}
+
+table.menologion {
+	border: thin solid #2A2A8B;
+	margin-left: auto;
+	margin-right: auto;
+	width: 800px;
+	font-size: 12px;
+	text-align: left;
+}
+
+table.listtable {
+	border: none;
+	margin-left: 5em;
+	margin-right: auto;
+	width: 950px;
+	vertical-align: top;
+	text-align: left;
+}
+
+td.copyright {
+	background-color: #2A2A8B;
+	color: white;
+	text-decoration: none;
+	font-size: 13px;
+	width: 100%;
+	height: 50px;
+}
+
+.treeview {
+	padding-left: 5px;
+	margin-left: 5px;
+}
+/* define all the hyperlink crap */
+.menologion a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:link {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:visited {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.menologion a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+.infotd a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.infotd a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+.maintd a:active {
+	text-decoration: none;
+	color: #2A2A8B;
+}
+
+.maintd a:hover {
+	text-decoration: underline;
+	color: #2A2A8B;
+}
+
+
+.copyright a:link {
+	color: white;
+	text-decoration: none;
+}
+
+.copyright a:visited {
+	color: white;
+	text-decoration: none;
+}
+
+.copyright a:active {
+	color: white;
+	text-decoration: none;
+}
+
+
+.copyright a:hover {
+	color: white;
+	text-decoration: underline;
+}
+
+.bar a:link {
+	color: white;
+	text-decoration: none;
+}
+
+.bar a:visited {
+	color: white;
+	text-decoration: none;
+}
+
+.bar a:active {
+	color: white;
+	text-decoration: none;
+}
+
+
+.bar a:hover {
+	color: white;
+	text-decoration: underline;
+}
+
+#banner a:link {
+	color: white;
+	text-decoration: none;
+}
+
+#banner a:visited {
+	color: white;
+	text-decoration: none;
+}
+
+#banner a:active {
+	color: white;
+	text-decoration: none;
+}
+
+
+#banner a:hover {
+	color: white;
+	text-decoration: underline;
+}
+

@@ -1,0 +1,191 @@
+/* Ponomar Project home page.
+   Shares the palette and type of the Library of Liturgical Texts (maktabah/assets/maktabah.css):
+   kinovar of the rubrics, the green of the bindings, a little gilt. */
+
+:root {
+  --kinovar: #cc0803;
+  --ink: #1e1c1a;
+  --ink-2: #5c5852;
+  --ink-3: #8a857d;
+  --paper: #ffffff;
+  --stone: #eef0eb;
+  --rule: #d8dbd3;
+  --binding: #1f3a32;
+  --binding-2: #2d5245;
+  --on-binding: #f2efe6;
+  --gilt: #a98236;
+  --focus: #2e6be6;
+  --ui: Arial, Verdana, Helvetica, sans-serif;
+  --cu-face: "Triodion";
+  color-scheme: light;
+}
+
+:root[data-theme="sepia"] {
+  --paper: #f5eedc;
+  --stone: #ebe2cb;
+  --ink: #3a2e22;
+  --ink-2: #6b5b48;
+  --ink-3: #93826b;
+  --rule: #d9cdb1;
+  --kinovar: #b30d06;
+}
+
+:root[data-theme="dark"] {
+  --paper: #17191a;
+  --stone: #202325;
+  --ink: #e7e3da;
+  --ink-2: #b2ada3;
+  --ink-3: #87837b;
+  --rule: #34383a;
+  --kinovar: #ff6f5c;
+  --binding: #10201b;
+  --binding-2: #9cc8b4;
+  --on-binding: #e7e3da;
+  --gilt: #d1ac5f;
+  --focus: #8db2ff;
+  color-scheme: dark;
+}
+
+/* ── base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 16px/1.5 var(--ui); }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--paper); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; }
+
+/* one interface language at a time; both are in the HTML, so nothing flashes on load */
+html[data-ui="en"] .l10n[lang="ru"], html[data-ui="ru"] .l10n[lang="en"] { display: none !important; }
+
+.cu, [lang="cu"] { font-family: var(--cu-face), "Ponomar", "Ponomar Unicode", "Triodion Unicode", serif; }
+.bukvitsa {
+  float: left; color: var(--kinovar);
+  font-family: "Indiction", "Indiction Unicode", var(--cu-face), serif;
+  font-size: 3.1em; line-height: .82; padding: .06em .08em 0 0; margin-top: .02em;
+}
+
+/* ── masthead ─────────────────────────────────────────────────────────── */
+.masthead { background: var(--binding); color: var(--on-binding); border-bottom: 3px solid var(--gilt); }
+.masthead-in { max-width: 72rem; margin: 0 auto; padding: .6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; }
+.brand { font-weight: 700; letter-spacing: .02em; text-decoration: none; font-size: 1.05rem; }
+.topnav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .92rem; order: 3; flex-basis: 100%; }
+.topnav a { text-decoration: none; opacity: .85; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { opacity: 1; border-bottom-color: var(--gilt); }
+.lang-switch { margin-left: auto; display: inline-flex; border: 1px solid currentColor; border-radius: 3px; overflow: hidden; opacity: .9; }
+.lang-switch button { border: 0; background: transparent; padding: .2em .55em; font-size: .78rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; color: inherit; min-height: 28px; }
+.lang-switch button[aria-pressed="true"] { color: var(--binding); background: var(--on-binding); }
+@media (min-width: 720px) {
+  .topnav { order: 0; flex-basis: auto; }
+}
+
+/* ── page ─────────────────────────────────────────────────────────────── */
+main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+.intro { display: grid; gap: .5rem 3rem; align-items: end; padding: 2.25rem 0 1.75rem; border-bottom: 1px solid var(--rule); }
+.intro h1 { margin: 0; font-size: clamp(1.75rem, 4.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; max-width: 16em; }
+.tagline { margin: .25rem 0 0; color: var(--ink-2); max-width: 36em; font-size: 1.05rem; }
+figure.verse { margin: 1.25rem 0 0; max-width: 34rem; }
+figure.verse blockquote { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.38; }
+figure.verse figcaption { font-family: var(--ui); clear: both; margin-top: .5rem; font-size: .85rem; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
+  figure.verse { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
+.section-head { font-size: 1.2rem; margin: 0 0 1.1rem; display: flex; align-items: baseline; gap: .75rem; }
+.section-head::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); transform: translateY(-.3em); }
+
+/* ── today in the Church ──────────────────────────────────────────────── */
+.today { padding: 2rem 0 .5rem; }
+.today-card {
+  background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--kinovar);
+  border-radius: 3px; padding: 1.25rem; display: grid; gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.today-icon img { display: block; width: 7.5rem; border-radius: 2px; box-shadow: 0 1px 1px rgb(0 0 0 / .18), 0 6px 14px -6px rgb(0 0 0 / .35); }
+.today-date { margin: 0 0 .5rem; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--kinovar); font-weight: 700; }
+.today-cycle { margin: 0 0 .75rem; font-size: 1.1rem; }
+.today-saints { margin: 0 0 1rem; line-height: 1.45; }
+.today-saints a, .today-readings a { text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.today-saints a:hover, .today-readings a:hover { text-decoration-color: var(--gilt); }
+.today-meta { margin: 0; display: grid; gap: .35rem; font-size: .92rem; color: var(--ink-2); }
+.today-meta div { display: grid; gap: 0 .75rem; }
+.today-meta dt { font-weight: 700; color: var(--ink); }
+.today-meta dd { margin: 0; }
+.today-actions { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (min-width: 600px) {
+  .today-card { grid-template-columns: auto minmax(0, 1fr); padding: 1.5rem; }
+  .today-meta div { grid-template-columns: 9.5rem minmax(0, 1fr); }
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 36px; padding: .35em .9em;
+  border-radius: 3px; border: 1px solid transparent; font-size: .9rem; font-weight: 600;
+  text-decoration: none; line-height: 1.2;
+}
+.btn-primary { background: var(--binding); color: var(--on-binding); }
+.btn-primary:hover { background: var(--binding-2); }
+:root[data-theme="dark"] .btn-primary { background: var(--binding-2); color: #10201b; }
+.btn-ghost { border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--ink-3); }
+
+/* ── sections of the project ──────────────────────────────────────────── */
+.areas { padding: 2.25rem 0 .5rem; }
+.area-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.area { background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 1.25rem 1.25rem 1rem; display: flex; flex-direction: column; }
+.area-library { border-left: 4px solid var(--binding-2); }
+.area h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.area-desc { margin: 0 0 .9rem; color: var(--ink-2); font-size: .92rem; }
+.area ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.area li { border-bottom: 1px solid var(--rule); }
+.area li a { display: block; padding: .5rem 0; text-decoration: none; }
+.area li a:hover { color: var(--kinovar); }
+.area li a[href^="http"]::after { content: " \2197"; color: var(--ink-3); font-size: .85em; }
+.area .btn { margin-top: 1rem; align-self: flex-start; }
+@media (min-width: 900px) {
+  .area-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .area-library { grid-row: span 2; }
+  #research { grid-column: span 2; }
+}
+
+/* ── narrow pages: contact form, thank-you, errors ────────────────────── */
+main.narrow { max-width: 40rem; }
+.narrow .intro { display: block; }
+.panel {
+  background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--kinovar);
+  border-radius: 3px; padding: 1.25rem; margin-top: 1.75rem;
+}
+@media (min-width: 600px) { .panel { padding: 1.5rem 1.75rem; } }
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.note { margin: 1.25rem 0 0; padding: .75rem 1rem; border-left: 3px solid var(--gilt); background: var(--paper); color: var(--ink-2); font-size: .92rem; }
+
+button.btn { cursor: pointer; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+.field { margin: 0 0 1.1rem; }
+.field label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.field .hint { display: block; font-size: .82rem; color: var(--ink-3); margin-top: .25rem; }
+.field input, .field select, .field textarea {
+  display: block; width: 100%; min-height: 42px; padding: .55rem .7rem;
+  font: 16px/1.4 var(--ui); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 3px;
+}
+.field textarea { min-height: 12rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--ink-3); outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent);
+}
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { margin: 0 0 1rem; padding: .7rem 1rem; border-left: 3px solid var(--kinovar); background: color-mix(in srgb, var(--kinovar) 8%, var(--paper)); }
+.form-error[hidden] { display: none; }
+
+/* ── about and footer ─────────────────────────────────────────────────── */
+.about { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); max-width: 40rem; color: var(--ink-2); }
+.about h2 { font-size: 1.05rem; color: var(--ink); margin: 0 0 .5rem; }
+.colophon { text-align: center; padding: 1.5rem 1rem 2.5rem; font-size: .85rem; color: var(--ink-3); }
+.colophon p { margin: .25rem 0; }
