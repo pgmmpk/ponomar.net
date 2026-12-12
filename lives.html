@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="lives-of-the-saints-ponomar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lives of the Saints — Ponomar</title>
+<script>
+(function () {
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
+  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
+  d.setAttribute("data-ui", l);
+  d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
+  if (s.theme) d.setAttribute("data-theme", s.theme);
+})();
+</script>
+<link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .lives { padding: 2rem 0; max-width: 46rem; display: flow-root; }
+  .lives h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+  .lives figure { float: right; margin: 0 0 1rem 1.5rem; text-align: center; }
+  .lives figure img { width: 200px; border: 1px solid var(--rule, #ccc); }
+  .lives .source { color: var(--ink-2); font-size: .9rem; }
+  .lives .text { line-height: 1.6; }
+</style>
+<script type="module" src="js/lives.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html"><span data-i18n="menologion">Menologion</span></a>
+      <a href="cgi-bin/bible.cgi"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+    </nav>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
+  </div>
+</header>
+
+<main id="main" class="lives">
+  <figure id="icon" hidden><img alt=""><figcaption><a id="more-icons" href="#"><span data-i18n="more-icons">More icons</span> »</a></figcaption></figure>
+  <h1 id="name"></h1>
+  <p class="source" id="source" hidden><span data-i18n="source">Source</span>: <span id="copyright"></span></p>
+  <div class="text" id="text"></div>
+  <p id="missing" hidden><span data-i18n="no-life-yet">There is no life of this saint in this language yet.</span></p>
+</main>
+
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="js/lang.js"></script>
+</body>
+</html>

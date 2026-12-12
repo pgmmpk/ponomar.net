@@ -78,5 +78,10 @@
  "form-error-message": "Please write a message (up to 5,000 characters).",
  "form-error-rate": "Too many messages have been sent from your connection. Please try again in an hour.",
  "form-error-send": "The message could not be sent because of a server problem. Please try again later.",
- "form-error-network": "Could not reach the server. Please check your connection and try again."
+ "form-error-network": "Could not reach the server. Please check your connection and try again.",
+ "lives-of-the-saints-ponomar": "Lives of the Saints — Ponomar",
+ "source": "Source",
+ "more-icons": "More icons",
+ "no-life-yet": "There is no life of this saint in this language yet.",
+ "saint-not-found": "Saint not found"
 }

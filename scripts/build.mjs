@@ -54,10 +54,14 @@ for (const lang of LANGS) {
         const c = chunkOf(path);
         if (c) (chunks[c] ??= {})[path] = text;
     }
+    // Lives go into the chunks of the days that name them; lives.json says where each saint is
+    // (the first such chunk), for the lives of saints page.
+    const where = {};
     for (const [c, chunk] of Object.entries(chunks)) {
         if (c === 'core') continue;
         const cids = Object.values(chunk).flatMap(t => [...t.matchAll(/CId="(\d+)"/g)].map(m => m[1]));
         for (const cid of cids) {
+            where[cid] ??= c;
             for (const prefix of prefixes) {
                 const path = join(prefix, 'xml/lives', cid.padStart(2, '0') + '.xml');
                 if (files[path]) chunk[path] = files[path];
@@ -71,6 +75,7 @@ for (const lang of LANGS) {
     const dir = join(out, 'db', lang.replace('/', '-'));
     mkdirSync(dir, { recursive: true });
     for (const [c, chunk] of Object.entries(chunks)) writeFileSync(join(dir, c + '.json'), JSON.stringify(chunk));
+    writeFileSync(join(dir, 'lives.json'), JSON.stringify(where));
     console.log(relative(out, dir), Object.keys(chunks).length, 'chunks');
 }
 

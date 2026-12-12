@@ -1,5 +1,5 @@
 // One day of the church calendar, computed in the browser with ponomar.js.
-import { Database, JDate, Ponomar } from './ponomar/index.js';
+import { Database, JDate, Ponomar, readSaint } from './ponomar/index.js';
 import { chunkOf } from './chunks.js';
 
 const base = new URL('../', import.meta.url);
@@ -80,7 +80,7 @@ export async function describe(ctx, date) {
     const saintHtml = s => {
         const rank = Number(s.type) || 0;
         const sign = SIGNS[Math.min(rank, 8)];
-        const name = `<a href="${OLD}lives.cgi?id=${s.cid}">${s.name?.Nominative ?? s.cid}</a>`;
+        const name = `<a href="${new URL('lives.html?id=' + s.cid, base)}">${s.name?.Nominative ?? s.cid}</a>`;
         return (sign ? `<span class="typikon${rank >= 3 ? ' red' : ''}">${sign}</span> ` : '') +
             (rank >= 4 ? `<b>${name}</b>` : rank >= 2 ? `<i>${name}</i>` : name);
     };
@@ -95,12 +95,7 @@ export async function describe(ctx, date) {
             .flatMap(v => (v.readings ?? []).map(r => ({ html: readingHtml(r), source: s.name?.Short ?? '' })))),
     })).filter(g => g.items.length);
 
-    const iconLang = lang === 'cu/ru' ? ['cu', 'el'] : ['el', 'cu'];
-    let icon = null;
-    for (const s of p.saints) {
-        const l = iconLang.find(l => icons[l].includes(s.cid));
-        if (l) { icon = `${OLD}fetch.cgi?lang=${l}&saint=${s.cid}&icon=thumb`; break; }
-    }
+    const icon = p.saints.map(s => iconOf(ctx, s.cid)).find(Boolean) ?? null;
 
     return {
         // the short format has the year in some languages (fr: %d/%m/%Y), not in others (en: %d %B)
@@ -112,6 +107,20 @@ export async function describe(ctx, date) {
         fasting: t['fast_' + p.fastingCode] ?? '',
         readings, icon,
     };
+}
+
+/** Thumbnail of the saint's first icon (Slavonic icons first for Russian), or null. */
+export function iconOf({ lang, icons }, cid) {
+    const l = (lang === 'cu/ru' ? ['cu', 'el'] : ['el', 'cu']).find(l => icons[l].includes(String(cid)));
+    return l ? `${OLD}fetch.cgi?lang=${l}&saint=${cid}&icon=thumb` : null;
+}
+
+/** One saint (name, life, ...) as of `date`, or null if the data does not have it. */
+export async function life(ctx, cid, date) {
+    const where = await (ctx.where ??= json(ctx.engine.dir + 'lives.json'));
+    if (!where[cid]) return null;
+    await ctx.engine.load(where[cid]);
+    return readSaint(ctx.db, date, cid);
 }
 
 /** The data language for the interface language on <html data-ui> (en, fr, ru, el, zh-Hans, zh-Hant). */

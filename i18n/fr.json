@@ -78,5 +78,10 @@
  "form-error-message": "Veuillez écrire un message (5 000 caractères au plus).",
  "form-error-rate": "Trop de messages ont été envoyés depuis votre connexion. Veuillez réessayer dans une heure.",
  "form-error-send": "Le message n’a pas pu être envoyé à cause d’un problème du serveur. Veuillez réessayer plus tard.",
- "form-error-network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez."
+ "form-error-network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+ "lives-of-the-saints-ponomar": "Vies des saints — Ponomar",
+ "source": "Source",
+ "more-icons": "Autres icônes",
+ "no-life-yet": "La vie de ce saint n’est pas encore disponible dans cette langue.",
+ "saint-not-found": "Saint introuvable"
 }

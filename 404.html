@@ -9,7 +9,7 @@
 (function () {
   var base = /(^|\.)ponomar\.net$/.test(location.hostname) ? '/' : '/' + location.pathname.split('/')[1] + '/';
   var path = location.pathname.slice(base.length);
-  var moved = { 'cgi-bin/menologion.cgi': 'menologion.html' };
+  var moved = { 'cgi-bin/menologion.cgi': 'menologion.html', 'cgi-bin/lives.cgi': 'lives.html' };
   if (moved[path]) location.replace(base + moved[path] + location.search + location.hash);
 })();
 </script>

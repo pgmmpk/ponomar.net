@@ -78,5 +78,10 @@
  "form-error-message": "请填写留言（最多 5000 字）。",
  "form-error-rate": "您的网络已发送过多留言。请一小时后再试。",
  "form-error-send": "由于服务器故障，留言未能发送。请稍后再试。",
- "form-error-network": "无法连接服务器。请检查网络后重试。"
+ "form-error-network": "无法连接服务器。请检查网络后重试。",
+ "lives-of-the-saints-ponomar": "圣人传 — 波诺马里",
+ "source": "出处",
+ "more-icons": "更多圣像",
+ "no-life-yet": "本语言暂无此圣人的传记。",
+ "saint-not-found": "未找到此圣人"
 }
