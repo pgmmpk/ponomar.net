@@ -111,7 +111,7 @@ figure.verse figcaption { font-family: var(--ui); clear: both; margin-top: .5rem
 .today-saints a, .today-readings a { text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .today-saints a:hover, .today-readings a:hover { text-decoration-color: var(--gilt); }
 /* Typikon rank signs (U+1F540–1F543) */
-.typikon { font-family: "Ponomar Unicode", "Ponomar Unicode TT", "Segoe UI Symbol", "Noto Sans Symbols", sans-serif; font-size: 130%; }
+.typikon { font-family: "Ponomar", "Ponomar Unicode", "Ponomar Unicode TT", "Segoe UI Symbol", "Noto Sans Symbols", sans-serif; font-size: 130%; }
 .typikon.red { color: var(--kinovar); }
 .today-meta { margin: 0; display: grid; gap: .35rem; font-size: .92rem; color: var(--ink-2); }
 .today-meta div { display: grid; gap: 0 .75rem; }

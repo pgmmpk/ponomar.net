@@ -5,15 +5,14 @@
 <title>Not found — Ponomar</title>
 <script>
 // Old CGI links → their static replacements, keeping the query string.
-// On a project site (user.github.io/repo/) the site lives under /repo/.
+// On ponomar.net the site is at the root; on a test copy (e.g. user.github.io/ponomar.net/) under /<repo>/.
 (function () {
-  var base = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+  var base = /(^|\.)ponomar\.net$/.test(location.hostname) ? '/' : '/' + location.pathname.split('/')[1] + '/';
   var path = location.pathname.slice(base.length);
   var moved = { 'cgi-bin/menologion.cgi': 'menologion.html' };
   if (moved[path]) location.replace(base + moved[path] + location.search + location.hash);
 })();
 </script>
-<link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
 <main id="main" style="padding: 3rem 1rem">
