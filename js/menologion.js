@@ -2,6 +2,7 @@
 // ?year=&month=&day= (Julian calendar) or ?tmshft=<hours from now>; no parameters = today.
 import { dataLang, describe, load, today } from './day.js';
 import { JDate } from './ponomar/index.js';
+import { monthTitle, renderMonth } from './month.js';
 
 const html = document.documentElement;
 const $ = id => document.getElementById(id);
@@ -55,6 +56,23 @@ async function render() {
     $('readings').innerHTML = d.readings.map(g => `<dt>${g.label}</dt><dd>` +
         g.items.map(i => `${i.html} <span class="source">(${i.source})</span>`).join('; ') + '</dd>').join('');
 }
+
+// the month of this date beside it (Julian); its arrows change the month in place
+let cal = { year: date.year, month: date.month };
+async function renderCal() {
+    $('cal-title').textContent = monthTitle(cal.year, cal.month);
+    $('cal-link').href = `calendar.html?year=${cal.year}&month=${cal.month}`;
+    await renderMonth($('cal'), { ...cal, selected: date });
+}
+const step = n => {
+    const m = cal.year * 12 + cal.month - 1 + n;
+    cal = { year: Math.floor(m / 12), month: m % 12 + 1 };
+    renderCal().catch(console.error);
+};
+$('cal-prev').addEventListener('click', () => step(-1));
+$('cal-next').addEventListener('click', () => step(1));
+document.addEventListener('ponomar:lang', () => renderCal().catch(console.error));
+renderCal().catch(console.error);
 
 new MutationObserver(render).observe(html, { attributeFilter: ['data-ui'] });
 render().catch(e => { $('date').textContent = '—'; console.error(e); });

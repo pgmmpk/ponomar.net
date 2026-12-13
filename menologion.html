@@ -30,6 +30,18 @@
   .saints { padding-left: 1.2rem; line-height: 1.5; }
   .readings dd { margin: 0 0 .6rem; }
   .source { color: var(--ink-2); }
+  .menologion { display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr); }
+  .minical { max-width: 22rem; }
+  @media (min-width: 60rem) {
+    .menologion { grid-template-columns: minmax(0, 1fr) 19rem; }
+    .minical { grid-column: 2; grid-row: 1 / span 20; }
+  }
+  .minical .calhead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 .4rem; }
+  .minical .calhead h2 { font-size: 1rem; margin: 0; }
+  .minical .month td { height: 2.3rem; }
+  .minical .month td a { font-size: .95rem; padding: .2rem .3rem; }
+  .minical .month td small { font-size: .6rem; }
+  .minical > a { font-size: .85rem; }
 </style>
 <script type="module" src="js/menologion.js"></script>
 </head>
@@ -57,6 +69,15 @@
 </header>
 
 <main id="main" class="menologion">
+  <aside class="minical" aria-label="Calendar">
+    <div class="calhead">
+      <button type="button" class="btn btn-ghost" id="cal-prev" aria-label="Previous month">←</button>
+      <h2 id="cal-title"></h2>
+      <button type="button" class="btn btn-ghost" id="cal-next" aria-label="Next month">→</button>
+    </div>
+    <table class="month" id="cal"></table>
+    <a href="calendar.html" id="cal-link"><span data-i18n="month-calendar">Month calendar</span></a>
+  </aside>
   <h1 id="date"></h1>
   <p class="civil" id="civil"></p>
   <nav class="daynav" aria-label="Dates">

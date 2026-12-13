@@ -192,3 +192,21 @@ button.btn { cursor: pointer; }
 .about h2 { font-size: 1.05rem; color: var(--ink); margin: 0 0 .5rem; }
 .colophon { text-align: center; padding: 1.5rem 1rem 2.5rem; font-size: .85rem; color: var(--ink-3); }
 .colophon p { margin: .25rem 0; }
+
+/* month calendar (js/month.js): calendar.html and the menologion */
+.month { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--paper); }
+.month th { padding: .4rem 0; font-weight: normal; color: var(--ink-2); font-size: .85rem; }
+.month th:first-child { color: var(--kinovar); }
+.month td { border: 1px solid var(--rule); height: 3.2rem; padding: 0; vertical-align: top; }
+.month td a { display: block; height: 100%; padding: .3rem .4rem; color: var(--ink); text-decoration: none; font-size: 1.1rem; }
+.month td a:hover, .month td a:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+.month td small { display: block; color: var(--ink-3); font-size: .7rem; }
+.month td.fast { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.month td.sun a { color: var(--kinovar); }
+.month td.feast { background: color-mix(in srgb, var(--kinovar) 22%, var(--paper)); }
+.month td.feast a { font-weight: bold; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--ink-2); }
+.legend span::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; border: 1px solid var(--rule); }
+.legend .fast::before { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.legend .feast::before { background: color-mix(in srgb, var(--kinovar) 22%, var(--paper)); }
+.month td.selected { outline: 2px solid var(--binding); outline-offset: -2px; }

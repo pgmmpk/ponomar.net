@@ -24,13 +24,18 @@ class Missing extends Error {
 
 /** Serves files from the chunks loaded so far (see js/chunks.js). */
 class ChunkEngine {
-    constructor(lang) { this.dir = `db/${lang.replace('/', '-')}/`; this.files = {}; this.loaded = {}; }
+    constructor(lang) { this.dir = `db/${lang.replace('/', '-')}/`; this.files = {}; this.loading = {}; this.loaded = new Set(); }
     load(chunk) {
-        return this.loaded[chunk] ??= json(this.dir + chunk + '.json').then(f => Object.assign(this.files, f));
+        return this.loading[chunk] ??= json(this.dir + chunk + '.json').then(f => {
+            Object.assign(this.files, f);
+            this.loaded.add(chunk);
+            return this.files;
+        });
     }
     has(name) {
+        // a chunk counts once its files are in: other computations may be fetching it right now
         const chunk = chunkOf(name);
-        if (chunk && !(chunk in this.loaded)) throw new Missing(chunk);
+        if (chunk && !this.loaded.has(chunk)) throw new Missing(chunk);
         return Object.hasOwn(this.files, name);
     }
     get(name) { return this.has(name) ? this.files[name] : undefined; }
