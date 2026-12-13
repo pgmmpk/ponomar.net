@@ -1,6 +1,6 @@
 // Lives of the saints: one saint, read in the browser with ponomar.js. Accepts the old
 // lives.cgi parameter ?id=<CId>.
-import { dataLang, iconOf, life, load, OLD, today } from './day.js';
+import { dataLang, iconOf, life, load, today } from './day.js';
 
 const $ = id => document.getElementById(id);
 const cid = new URLSearchParams(location.search).get('id') ?? '';
@@ -35,7 +35,7 @@ async function render() {
     $('icon').hidden = !icon;
     if (icon) {
         $('icon').querySelector('img').src = icon;
-        $('more-icons').href = `${OLD}iconviewer.cgi?id=${cid}`;
+        $('more-icons').href = `icons.html?id=${cid}`;
     }
 }
 

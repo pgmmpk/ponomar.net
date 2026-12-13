@@ -37,9 +37,17 @@ const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).
 const NEEDED = /^xml\/(\d\d\/\d\d|triodion\/\d+|pentecostarion\/\d+|lives\/\d+|Commands\/(Fasting|DivineLiturgy))\.xml$/;
 const bible = readFileSync(join(data, 'xml/bible.xml'), 'utf8');
 const locales = JSON.parse(readFileSync(join(root, 'scripts/locales.json'), 'utf8'));
-// Saints that have icons, per icon language (the icons themselves stay on the old server for now)
+// Icons: copied to icons/<cu|el>/<CId>/<n>.jpg; the core chunk says how many each saint has ("#icons")
 const icons = {};
-for (const l of ['cu', 'el']) icons[l] = readdirSync(join(data, l, 'icons')).filter(c => /^\d+$/.test(c));
+for (const l of ['cu', 'el']) {
+    icons[l] = {};
+    for (const cid of readdirSync(join(data, l, 'icons')).filter(c => /^\d+$/.test(c))) {
+        const n = readdirSync(join(data, l, 'icons', cid)).filter(f => /^\d+\.jpg$/.test(f)).length;
+        if (!n) continue;
+        icons[l][cid] = n;
+        cpSync(join(data, l, 'icons', cid), join(out, 'icons', l, cid), { recursive: true, filter: f => !/\.(?!jpg$)[^/]*$/.test(f) });
+    }
+}
 for (const lang of LANGS) {
     const parts = lang.split('/');
     const prefixes = parts.map((_, i) => parts.slice(0, i).join('/')).concat(lang);

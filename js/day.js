@@ -3,8 +3,6 @@ import { Database, JDate, Ponomar, readSaint } from './ponomar/index.js';
 import { chunkOf } from './chunks.js';
 
 const base = new URL('../', import.meta.url);
-// Pages not ported yet still live on the old server.
-export const OLD = 'https://www.ponomar.net/cgi-bin/';
 
 const json = async path => {
     const r = await fetch(new URL(path, base));
@@ -109,11 +107,14 @@ export async function describe(ctx, date) {
     };
 }
 
-/** Thumbnail of the saint's first icon (Slavonic icons first for Russian), or null. */
-export function iconOf({ lang, icons }, cid) {
-    const l = (lang === 'cu/ru' ? ['cu', 'el'] : ['el', 'cu']).find(l => icons[l].includes(String(cid)));
-    return l ? `${OLD}fetch.cgi?lang=${l}&saint=${cid}&icon=thumb` : null;
+/** All icons of a saint, as URLs (Slavonic ones first for Russian). */
+export function iconsOf({ lang, icons }, cid) {
+    return (lang === 'cu/ru' ? ['cu', 'el'] : ['el', 'cu'])
+        .flatMap(l => [...Array(icons[l][cid] ?? 0)].map((_, n) => new URL(`icons/${l}/${cid}/${n}.jpg`, base).href));
 }
+
+/** The saint's first icon, or null. */
+export const iconOf = (ctx, cid) => iconsOf(ctx, cid)[0] ?? null;
 
 /** One saint (name, life, ...) as of `date`, or null if the data does not have it. */
 export async function life(ctx, cid, date) {

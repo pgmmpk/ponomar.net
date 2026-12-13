@@ -130,5 +130,9 @@
  "lectionary-ponomar": "Лекционарий — Пономарь",
  "previous-chapter": "Предыдущая глава",
  "next-chapter": "Следующая глава",
- "whole-chapter": "Вся глава"
+ "whole-chapter": "Вся глава",
+ "icons-ponomar": "Иконы — Пономарь",
+ "icons": "Иконы",
+ "life-of-the-saint": "Житие святого",
+ "no-icons": "Икон этого святого пока нет."
 }
