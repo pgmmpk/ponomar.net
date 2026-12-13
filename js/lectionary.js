@@ -42,6 +42,13 @@ const chapter = chapters.includes(+q.get('chapter')) ? +q.get('chapter') : readi
 const url = (v, b, c) => `lectionary.html?version=${encodeURIComponent(v)}&book=${encodeURIComponent(b)}&chapter=${c}`;
 $('version').innerHTML = index.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
 $('version').value = version.id;
+// the address names the version (not lang=, which the language switch removes), so a reload keeps it
+if (!q.has('version') || q.has('lang')) {
+    const u = new URL(location.href);
+    u.searchParams.delete('lang');
+    u.searchParams.set('version', version.id);
+    history.replaceState(null, '', u);
+}
 $('book').innerHTML = version.books.map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
 $('book').value = bookId;
 $('chapter').innerHTML = chapters.map(c => `<option>${c}</option>`).join('');

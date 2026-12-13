@@ -47,6 +47,11 @@
     try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
     s.lang = l;
     try { localStorage.setItem("maktabah", JSON.stringify(s)); } catch (e) {}
+    // a ?lang= in the address would win over the saved choice on reload: drop it
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(history.state, "", u); }
+    } catch (e) {}
     apply();
   }
 
