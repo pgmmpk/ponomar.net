@@ -23,3 +23,10 @@ for v in "$SITE"/maktabah/pdfjs/web/viewer.mjs "$SITE"/english/pdfjs/web/viewer.
   sed -i "s#if (fileOrigin === viewerOrigin) {#if (fileOrigin === viewerOrigin || fileOrigin === \"$FILES\") {#" "$v"
   grep -q "fileOrigin === \"$FILES\"" "$v" || { echo "pdf.js patch failed: $v" >&2; exit 1; }
 done
+
+# 4. The pages load assets/maktabah.js?v=<hash of the unpatched file>: make it the patched file's
+#    hash, so browsers don't keep a cached unpatched copy.
+for lib in maktabah english; do
+  h=$(md5sum "$SITE/$lib/assets/maktabah.js" | cut -c1-8)
+  grep -rl 'assets/maktabah.js?v=' "$SITE/$lib" --include=*.html | xargs -r sed -i "s/assets\/maktabah.js?v=[0-9a-f]*/assets\/maktabah.js?v=$h/g"
+done
