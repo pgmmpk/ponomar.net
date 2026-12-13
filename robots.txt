@@ -1,0 +1,4 @@
+# Test copy of ponomar.net: keep it out of search engines.
+# Delete this file when the site moves to ponomar.net.
+User-agent: *
+Disallow: /

@@ -5,15 +5,17 @@
 <title>Not found — Ponomar</title>
 <script>
 // Old CGI links → their static replacements, keeping the query string.
-// On ponomar.net the site is at the root; on a test copy (e.g. user.github.io/ponomar.net/) under /<repo>/.
+// The site is at the root of its own domain, or under /ponomar.net/ when served as a project page.
 (function () {
-  var base = /(^|\.)ponomar\.net$/.test(location.hostname) ? '/' : '/' + location.pathname.split('/')[1] + '/';
+  var base = location.pathname.indexOf('/ponomar.net/') === 0 ? '/ponomar.net/' : '/';
   var path = location.pathname.slice(base.length);
   var moved = { 'cgi-bin/menologion.cgi': 'menologion.html', 'cgi-bin/lives.cgi': 'lives.html',
     'cgi-bin/calendar2.cgi': 'calendar.html', 'cgi-bin/paschalion.cgi': 'paschalion.html',
     'cgi-bin/bible.cgi': 'lectionary.html',
     'cgi-bin/iconviewer.cgi': 'icons.html' };
   if (moved[path]) location.replace(base + moved[path] + location.search + location.hash);
+  // large files (scans, the old /data/ and /files/ folders) are in a bucket, under the same paths
+  else if (/^(data|files|maktabah\/pdf|english\/pdf)\//.test(path)) location.replace('https://files.kroutikov.net/' + path);
 })();
 </script>
 </head>

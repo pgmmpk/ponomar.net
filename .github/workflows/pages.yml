@@ -4,8 +4,9 @@
 # Before deploying, the chunked data is checked against the full data; a mismatch stops the deploy.
 # The Library of Liturgical Texts (/maktabah/, slavonic/cu-md-sandbox) and the English library
 # (/english/, typiconman/english-md) are built from their own repositories with their own builder.
-# Their PDF scans are not on this site yet: --pdf-dir points at an empty folder, so the books get
-# no scan links. When the scans are served at maktabah/pdf/ and english/pdf/, drop --pdf-dir.
+# Their PDF scans (and the old /data/ files) are in an R2 bucket served at FILES, under the old
+# paths (maktabah/pdf/…, data/…); 404.html forwards old links there. Moving it = changing FILES
+# here and in 404.html.
 name: Deploy site
 
 on:
@@ -67,12 +68,15 @@ jobs:
           python-version: "3.12"
       - run: pip install -r cu-md-sandbox/scripts/requirements.txt -r english-md/scripts/requirements.txt
       - name: Build the libraries
+        env:
+          FILES: https://files.kroutikov.net
         run: |
-          mkdir -p no-scans
           (cd cu-md-sandbox && python scripts/build_library.py --out ../_site/maktabah --fonts-dir scripts/fonts \
-            --fetch-pdfjs --pdf-dir ../no-scans --base-url https://www.ponomar.net/maktabah/)
+            --fetch-pdfjs --pdf-url $FILES/maktabah/pdf --base-url https://www.ponomar.net/maktabah/)
           (cd english-md && python scripts/build_library.py --out ../_site/english \
-            --fetch-pdfjs --pdf-dir ../no-scans --base-url https://www.ponomar.net/english/)
+            --fetch-pdfjs --base-url https://www.ponomar.net/english/)
+          # the English scans are named /data/x.pdf (same server); the viewer fetches them, so point at FILES
+          grep -rl '"url":"/data/' _site/english | xargs -r sed -i "s#\"url\":\"/data/#\"url\":\"$FILES/data/#g"
           # The site's language setting can be fr, el or zh; the library shows only en and ru.
           # ponytail: patch until the builder's base.html does this itself (upstream fix)
           grep -rl 's.lang||"en"' _site/maktabah --include=*.html | xargs -r sed -i 's/(s.lang||"en")/(s.lang==="ru"?"ru":"en")/'
