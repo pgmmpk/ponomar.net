@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="paschalion-ponomar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paschalion — Ponomar</title>
+<script>
+(function () {
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
+  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
+  d.setAttribute("data-ui", l);
+  d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
+  if (s.theme) d.setAttribute("data-theme", s.theme);
+})();
+</script>
+<link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .paschalion { padding: 2rem 0; }
+  .paschalion h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+  .paschalion .lead { max-width: 46rem; color: var(--ink-2); }
+  .pform { display: grid; gap: .6rem; margin: 1rem 0 1.5rem; max-width: 46rem; }
+  .pform .years { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .pform input[type=number] { width: 6em; font: inherit; }
+  .pform fieldset { border: 1px solid var(--rule); padding: .5rem 1rem; margin: 0; }
+  .pform label { display: block; }
+  .pform .years label { display: inline; }
+  .tablewrap { overflow-x: auto; }
+  .ptable { border-collapse: collapse; background: var(--paper); font-size: .9rem; }
+  .ptable th, .ptable td { border: 1px solid var(--rule); padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .ptable thead th { font-weight: normal; color: var(--ink-2); }
+  .ptable small { color: var(--ink-2); }
+  .ptable .cu { font-size: 1.3rem; color: var(--kinovar); }
+  .note { max-width: 46rem; font-size: .85rem; color: var(--ink-2); }
+</style>
+<script type="module" src="js/paschalion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html" aria-current="page"><span data-i18n="menologion">Menologion</span></a>
+      <a href="cgi-bin/bible.cgi"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+    </nav>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
+  </div>
+</header>
+
+<main id="main" class="paschalion">
+  <h1><span data-i18n="perpetual-paschalion">Perpetual Paschalion</span></h1>
+  <p class="lead"><span data-i18n="paschalion-intro">Pascha and the feasts that depend on it for any years: as a table, as the paschalion at the back of the Slavonic Typikon, or compared with the astronomical Easter, the Gregorian Easter and the Jewish Passover.</span></p>
+  <form class="pform" action="paschalion.html">
+    <div class="years">
+      <label><span data-i18n="from-year">From year</span> <input type="number" id="start" name="start" min="313" max="9999" required></label>
+      <label><span data-i18n="to-year">to</span> <input type="number" id="stop" name="stop" min="313" max="9999" required></label>
+      <small data-i18n="at-most-100-years">At most 100 years.</small>
+    </div>
+    <fieldset>
+      <label><input type="radio" name="mode" value="calc"> <span data-i18n="mode-calc">Pascha and the moveable feasts</span></label>
+      <label><input type="radio" name="mode" value="typicon"> <span data-i18n="mode-typicon">Paschalion as in the Typikon</span></label>
+      <label><input type="radio" name="mode" value="compare"> <span data-i18n="mode-compare">Astronomical Easter, Gregorian Easter and Passover (years 1583–3000)</span></label>
+    </fieldset>
+    <div><button class="btn btn-primary" type="submit"><span data-i18n="calculate">Calculate</span></button></div>
+  </form>
+  <h2 class="section-head" id="result-title"></h2>
+  <div class="tablewrap"><table class="ptable" id="result"></table></div>
+  <p class="note" id="note"></p>
+</main>
+
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="js/lang.js"></script>
+</body>
+</html>

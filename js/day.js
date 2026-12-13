@@ -49,7 +49,7 @@ export function load(lang) {
 }
 
 /** Runs ponomar.js for `date`, fetching the chunks it asks for until it has them all. */
-async function compute(ctx, date) {
+export async function compute(ctx, date) {
     const pad = n => String(n).padStart(2, '0');
     await ctx.engine.load(`${pad(date.month)}-${pad(date.day)}`); // the chunk every date needs
     for (;;) {

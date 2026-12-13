@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="calendar-ponomar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar — Ponomar</title>
+<script>
+(function () {
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
+  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
+  d.setAttribute("data-ui", l);
+  d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
+  if (s.theme) d.setAttribute("data-theme", s.theme);
+})();
+</script>
+<link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .calendar { padding: 2rem 0; max-width: 46rem; }
+  .calendar h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+  .calnav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1rem; }
+  .calnav select, .calnav input { font: inherit; }
+  .calnav input { width: 5.5em; }
+  .month { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--paper); }
+  .month th { padding: .4rem 0; font-weight: normal; color: var(--ink-2); font-size: .85rem; }
+  .month th:first-child { color: var(--kinovar); }
+  .month td { border: 1px solid var(--rule); height: 3.2rem; padding: 0; vertical-align: top; }
+  .month td a { display: block; height: 100%; padding: .3rem .4rem; color: var(--ink); text-decoration: none; font-size: 1.1rem; }
+  .month td a:hover, .month td a:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .month td small { display: block; color: var(--ink-3); font-size: .7rem; }
+  .month td.fast { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+  .month td.sun a { color: var(--kinovar); }
+  .month td.feast { background: color-mix(in srgb, var(--kinovar) 22%, var(--paper)); }
+  .month td.feast a { font-weight: bold; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--ink-2); }
+  .legend span::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; border: 1px solid var(--rule); }
+  .legend .fast::before { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+  .legend .feast::before { background: color-mix(in srgb, var(--kinovar) 22%, var(--paper)); }
+</style>
+<script type="module" src="js/calendar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html" aria-current="page"><span data-i18n="menologion">Menologion</span></a>
+      <a href="cgi-bin/bible.cgi"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+    </nav>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
+  </div>
+</header>
+
+<main id="main" class="calendar">
+  <h1 id="title"></h1>
+  <form class="calnav" action="calendar.html">
+    <a class="btn btn-ghost" id="prev" href="#">←</a>
+    <select id="month" name="month" aria-label="Month">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+      <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+      <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+    </select>
+    <input id="year" name="year" type="number" min="1583" max="4000" aria-label="Year">
+    <select id="style" name="style" aria-label="Calendar">
+      <option value="julian" data-i18n="julian-calendar">Julian calendar</option>
+      <option value="gregorian" data-i18n="civil-calendar">Civil (Gregorian) calendar</option>
+    </select>
+    <button class="btn btn-ghost" type="submit"><span data-i18n="go">Go</span></button>
+    <a class="btn btn-ghost" id="next" href="#">→</a>
+  </form>
+  <table class="month">
+    <thead><tr id="head"></tr></thead>
+    <tbody id="days"></tbody>
+  </table>
+  <p class="legend"><span class="fast" data-i18n="fast-day">Fast day</span> <span class="feast" data-i18n="great-feast">Great feast</span>
+    <small data-i18n="small-numbers-other-calendar">Small numbers: the date on the other calendar.</small></p>
+</main>
+
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="js/lang.js"></script>
+</body>
+</html>
