@@ -126,5 +126,9 @@
  "passover": "Jewish Passover",
  "note-calc": "Dates on the Julian calendar, with the civil (Gregorian) date in parentheses. Apostles’ Fast: the number of fast days before the feast of Sts Peter and Paul.",
  "note-typicon": "* Not the Western epact: the date of the paschal full moon on the Coptic calendar (in parentheses, on the Julian calendar). The Key of Boundaries is followed by the date of Pascha (Julian calendar).",
- "note-compare": "Dates on the civil (Gregorian) calendar, with the Julian date in parentheses. Times are local mean solar time at Jerusalem (35.2298° E). Astronomy after J. Meeus, Astronomical Algorithms (2nd ed., 1998); times far in the future are uncertain because of ΔT (the slowing of the Earth’s rotation)."
+ "note-compare": "Dates on the civil (Gregorian) calendar, with the Julian date in parentheses. Times are local mean solar time at Jerusalem (35.2298° E). Astronomy after J. Meeus, Astronomical Algorithms (2nd ed., 1998); times far in the future are uncertain because of ΔT (the slowing of the Earth’s rotation).",
+ "lectionary-ponomar": "Lectionary — Ponomar",
+ "previous-chapter": "Previous chapter",
+ "next-chapter": "Next chapter",
+ "whole-chapter": "Whole chapter"
 }

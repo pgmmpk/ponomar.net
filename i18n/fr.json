@@ -126,5 +126,9 @@
  "passover": "Pâque juive",
  "note-calc": "Dates du calendrier julien ; la date civile (grégorienne) est entre parenthèses. Jeûne des Apôtres : nombre de jours de jeûne avant la fête des saints Pierre et Paul.",
  "note-typicon": "* Ce n’est pas l’épacte occidentale, mais la date de la pleine lune pascale dans le calendrier copte (entre parenthèses, dans le calendrier julien). La clé des limites est suivie de la date de Pâques (calendrier julien).",
- "note-compare": "Dates du calendrier civil (grégorien), avec la date julienne entre parenthèses. Heures en temps solaire moyen de Jérusalem (35,2298° E). Calculs astronomiques d’après J. Meeus, Astronomical Algorithms (2e éd., 1998) ; les heures lointaines sont incertaines à cause de ΔT (ralentissement de la rotation de la Terre)."
+ "note-compare": "Dates du calendrier civil (grégorien), avec la date julienne entre parenthèses. Heures en temps solaire moyen de Jérusalem (35,2298° E). Calculs astronomiques d’après J. Meeus, Astronomical Algorithms (2e éd., 1998) ; les heures lointaines sont incertaines à cause de ΔT (ralentissement de la rotation de la Terre).",
+ "lectionary-ponomar": "Lectionnaire — Ponomar",
+ "previous-chapter": "Chapitre précédent",
+ "next-chapter": "Chapitre suivant",
+ "whole-chapter": "Tout le chapitre"
 }

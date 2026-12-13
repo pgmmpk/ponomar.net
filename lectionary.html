@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="lectionary-ponomar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectionary — Ponomar</title>
+<script>
+(function () {
+  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
+  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  var n = (navigator.language || "").toLowerCase();
+  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
+  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
+  d.setAttribute("data-ui", l);
+  d.lang = l;
+  if (l !== "en") d.setAttribute("data-i18n-pending", "");
+  if (s.theme) d.setAttribute("data-theme", s.theme);
+})();
+</script>
+<link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .lectionary { padding: 2rem 0; max-width: 46rem; }
+  .lectionary h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+  .biblenav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+  .biblenav select { font: inherit; max-width: 100%; }
+  .text { line-height: 1.6; font-size: 1.05rem; }
+  .text p { margin: 0 0 .35rem; }
+  .text sup { color: var(--ink-3); font-size: .7rem; margin-inline-end: .15rem; }
+  .text.cu { font-size: 1.35rem; }
+  .text .rubric { color: var(--kinovar); font-size: .85em; }
+  .text .chapter-head { font-size: 1.1rem; color: var(--kinovar); margin: 1rem 0 .3rem; }
+  .pager { display: flex; gap: .5rem; margin-top: 1.5rem; }
+</style>
+<script type="module" src="js/lectionary.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html"><span data-i18n="menologion">Menologion</span></a>
+      <a href="lectionary.html" aria-current="page"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+    </nav>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
+  </div>
+</header>
+
+<main id="main" class="lectionary">
+  <h1 id="title"></h1>
+  <nav class="biblenav" aria-label="Bible">
+    <select id="version" aria-label="Version"></select>
+    <select id="book" aria-label="Book"></select>
+    <select id="chapter" aria-label="Chapter"></select>
+  </nav>
+  <div class="text" id="text"></div>
+  <nav class="pager">
+    <a class="btn btn-ghost" id="prev" href="#" hidden>← <span data-i18n="previous-chapter">Previous chapter</span></a>
+    <a class="btn btn-ghost" id="whole" href="#" hidden><span data-i18n="whole-chapter">Whole chapter</span></a>
+    <a class="btn btn-ghost" id="next" href="#" hidden><span data-i18n="next-chapter">Next chapter</span> →</a>
+  </nav>
+</main>
+
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="js/lang.js"></script>
+</body>
+</html>

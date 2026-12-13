@@ -79,3 +79,40 @@ for (const lang of LANGS) {
     console.log(relative(out, dir), Object.keys(chunks).length, 'chunks');
 }
 
+
+// The Bibles of the lectionary (lectionary.html): bible/index.json lists the versions and their books
+// (from xml/bible.xml, only books that have a text), and bible/<version>/<book>/<chapter>.json holds
+// one chapter as [[verse label, HTML], ...]. The text files are line-per-verse ("12| text", chapters
+// "#12"); lines without a verse number continue the previous verse. Only <i> is kept as HTML;
+// rubrics (**...** and *...*) become <span class="rubric">.
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const verseHtml = s => esc(s.trim())
+    .replace(/&lt;(\/?)i&gt;/g, '<$1i>')
+    .replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g, (_, a, b) => `<span class="rubric">${(a ?? b).trim()}</span>`);
+const versions = [];
+for (const block of bible.split('<BIBLE ').slice(1)) {
+    const id = block.match(/^Id="([^"]+)"/)[1];
+    const name = block.match(/^Id="[^"]+" Name="([^"]+)"/)?.[1] ?? id;
+    const rtl = /Orient="rtl"/.test(block);
+    const books = [];
+    for (const [, book, bookName, short] of block.matchAll(/<BOOK Id="([^"]+)" Name="([^"]*)"[^>]*? Short="([^"]*)"/g)) {
+        const file = join(data, id, book + '.text');
+        if (!existsSync(file)) continue;
+        const chapters = {};
+        let ch = null, verses = null;
+        for (const line of readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/)) {
+            const head = line.match(/^﻿?#\s*(\d+)/);
+            const verse = line.match(/^([^|]*)\|(.*)$/);
+            if (head) { ch = head[1]; verses = chapters[ch] = []; }
+            else if (verse && verses) verses.push([verse[1].trim(), verseHtml(verse[2])]);
+            else if (line.trim() && verses?.length) verses.at(-1)[1] += ' ' + verseHtml(line);
+        }
+        const dir = join(out, 'bible', id, book);
+        mkdirSync(dir, { recursive: true });
+        for (const [c, v] of Object.entries(chapters)) writeFileSync(join(dir, c + '.json'), JSON.stringify(v));
+        books.push([book, bookName, short, Object.keys(chapters).map(Number).sort((a, b) => a - b)]);
+    }
+    versions.push({ id, name, rtl, books });
+}
+writeFileSync(join(out, 'bible/index.json'), JSON.stringify(versions));
+console.log('bible', versions.length, 'versions', versions.reduce((n, v) => n + v.books.length, 0), 'books');
