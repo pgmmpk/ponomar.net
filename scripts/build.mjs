@@ -125,3 +125,16 @@ for (const block of bible.split('<BIBLE ').slice(1)) {
 }
 writeFileSync(join(out, 'bible/index.json'), JSON.stringify(versions));
 console.log('bible', versions.length, 'versions', versions.reduce((n, v) => n + v.books.length, 0), 'books');
+
+// Cache busting: browsers may keep files for 10 minutes (GitHub Pages), and a new page with old
+// scripts breaks. Every reference to our js/ and css/ files, in the pages and in the scripts'
+// imports, gets ?v=<build>, so each deploy is a fresh set of URLs.
+const v = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10);
+for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
+    const p = join(out, f);
+    writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:src|href)="(?:\.\/)?(?:js|css)\/[^"?#]+\.(?:js|css))"/g, `$1?v=${v}"`));
+}
+for (const p of walk(join(out, 'js')).filter(f => f.endsWith('.js'))) {
+    writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:from|import)\s*\(?\s*'\.{1,2}\/[^'?]+\.js)'/g, `$1?v=${v}'`));
+}
+console.log('version', v);

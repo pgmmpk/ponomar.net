@@ -1,7 +1,7 @@
 /* Ponomar Project home page.
-[hidden] { display: none !important; }
    Shares the palette and type of the Library of Liturgical Texts (maktabah/assets/maktabah.css):
    kinovar of the rubrics, the green of the bindings, a little gilt. */
+[hidden] { display: none !important; }
 
 :root {
   --kinovar: #cc0803;
