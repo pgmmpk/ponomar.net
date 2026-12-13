@@ -15,7 +15,8 @@ const LANGS = ['en', 'fr', 'cu/ru', 'zh/Hans', 'zh/Hant', 'el'];
 
 rmSync(out, { recursive: true, force: true });
 for (const f of readdirSync(root)) {
-    if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data'].includes(f)) {
+    if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data',
+        'cu-md-sandbox', 'english-md', 'no-scans'].includes(f)) {
         cpSync(join(root, f), join(out, f), { recursive: true });
     }
 }

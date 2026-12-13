@@ -2,6 +2,10 @@
 # The calendar data is taken straight from typiconman/ponomar: master by default, or any branch,
 # tag or commit given when running the workflow by hand. A weekly run picks up data changes.
 # Before deploying, the chunked data is checked against the full data; a mismatch stops the deploy.
+# The Library of Liturgical Texts (/maktabah/, slavonic/cu-md-sandbox) and the English library
+# (/english/, typiconman/english-md) are built from their own repositories with their own builder.
+# Their PDF scans are not on this site yet: --pdf-dir points at an empty folder, so the books get
+# no scan links. When the scans are served at maktabah/pdf/ and english/pdf/, drop --pdf-dir.
 name: Deploy site
 
 on:
@@ -44,14 +48,40 @@ jobs:
           repository: typiconman/ponomar
           ref: ${{ inputs.data_ref || 'master' }}
           path: ponomar-data
+      - name: Get the libraries (slavonic/cu-md-sandbox, typiconman/english-md)
+        uses: actions/checkout@v7
+        with:
+          repository: slavonic/cu-md-sandbox
+          path: cu-md-sandbox
+      - uses: actions/checkout@v7
+        with:
+          repository: typiconman/english-md
+          path: english-md
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci --prefix ponomar.js
       - run: node scripts/build.mjs ponomar.js ponomar-data
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r cu-md-sandbox/scripts/requirements.txt -r english-md/scripts/requirements.txt
+      - name: Build the libraries
+        run: |
+          mkdir -p no-scans
+          (cd cu-md-sandbox && python scripts/build_library.py --out ../_site/maktabah --fonts-dir scripts/fonts \
+            --fetch-pdfjs --pdf-dir ../no-scans --base-url https://www.ponomar.net/maktabah/)
+          (cd english-md && python scripts/build_library.py --out ../_site/english \
+            --fetch-pdfjs --pdf-dir ../no-scans --base-url https://www.ponomar.net/english/)
+          # The site's language setting can be fr, el or zh; the library shows only en and ru.
+          # ponytail: patch until the builder's base.html does this itself (upstream fix)
+          grep -rl 's.lang||"en"' _site/maktabah --include=*.html | xargs -r sed -i 's/(s.lang||"en")/(s.lang==="ru"?"ru":"en")/'
       - name: Check chunked data against the full data
         run: node scripts/check-chunks.mjs ponomar.js ponomar-data 2025 2027
-      - run: echo "data commit $(git -C ponomar-data rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          echo "data commit $(git -C ponomar-data rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "cu-md-sandbox commit $(git -C cu-md-sandbox rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "english-md commit $(git -C english-md rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
