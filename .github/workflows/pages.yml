@@ -75,11 +75,7 @@ jobs:
             --fetch-pdfjs --pdf-url $FILES/maktabah/pdf --base-url https://www.ponomar.net/maktabah/)
           (cd english-md && python scripts/build_library.py --out ../_site/english \
             --fetch-pdfjs --base-url https://www.ponomar.net/english/)
-          # the English scans are named /data/x.pdf (same server); the viewer fetches them, so point at FILES
-          grep -rl '"url":"/data/' _site/english | xargs -r sed -i "s#\"url\":\"/data/#\"url\":\"$FILES/data/#g"
-          # The site's language setting can be fr, el or zh; the library shows only en and ru.
-          # ponytail: patch until the builder's base.html does this itself (upstream fix)
-          grep -rl 's.lang||"en"' _site/maktabah --include=*.html | xargs -r sed -i 's/(s.lang||"en")/(s.lang==="ru"?"ru":"en")/'
+          sh scripts/patch-libraries.sh _site $FILES
       - name: Check chunked data against the full data
         run: node scripts/check-chunks.mjs ponomar.js ponomar-data 2025 2027
       - run: |
