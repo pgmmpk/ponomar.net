@@ -90,7 +90,7 @@ $('pick').addEventListener('change', e => {
 $('locate').addEventListener('click', () => navigator.geolocation?.getCurrentPosition(p => {
     localStorage.setItem('ponomar-location', JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude }));
     sun();
-}));
+}, () => { $('sun').textContent = window.ponomarT?.('location-unavailable') ?? 'Location unavailable'; }));
 
 // the calendar's arrows change its month, not the day
 const step = n => {
