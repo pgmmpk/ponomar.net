@@ -87,3 +87,7 @@ if (reading.length) {
     if (i > 0) { $('prev').hidden = false; $('prev').href = url(version.id, bookId, chapters[i - 1]); }
     if (i < chapters.length - 1) { $('next').hidden = false; $('next').href = url(version.id, bookId, chapters[i + 1]); }
 }
+// #v<chapter>-<verse> (from search): the verses arrive after the browser's own jump and :target
+const found = document.getElementById(location.hash.slice(1));
+found?.parentElement.classList.add('found');
+found?.scrollIntoView({ block: 'center' });

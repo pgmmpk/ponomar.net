@@ -15,7 +15,8 @@ const KINDS = {
     },
     bible: {
         languageOf: version => ({ 'cu/ru': 'ru', 'zh/Hans': 'zh-Hans', 'zh/Hant': 'zh-Hant' })[version.split('/bible/')[0]] ?? version.split('/')[0],
-        link: doc => `lectionary.html?version=${encodeURIComponent(doc.version)}&book=${doc.book}&chapter=${doc.chapter}`,
+        link: (doc, language, marked) => `lectionary.html?version=${encodeURIComponent(doc.version)}&book=${doc.book}&chapter=${doc.chapter}` +
+            (marked.includes('<mark>') ? `#v${doc.chapter}-${[...marked.split('<mark>')[0].matchAll(/\[(\d+)/g)].at(-1)?.[1] ?? 1}` : ''), // [n] starts verse n
     },
 };
 
@@ -55,7 +56,7 @@ async function run() {
     $('status').textContent = !query.trim() ? '' : total ? `${t('found', 'Found')}: ${total}` : t('nothing-found', 'Nothing found.');
     $('hits').innerHTML = hits.map(({ doc, snippet, group }) => {
         const l = KINDS[kind].languageOf(group);
-        return `<li lang="${l}"><a href="${KINDS[kind].link(doc, l)}">${ix.highlight(doc.title, clauses)}</a>
+        return `<li lang="${l}"><a href="${KINDS[kind].link(doc, l, kind === 'bible' ? ix.highlight(doc.text, clauses) : '')}">${ix.highlight(doc.title, clauses)}</a>
           ${snippet.includes('<mark>') ? `<p>${snippet}</p>` : ''}</li>`;
     }).join('');
 }

@@ -59,6 +59,6 @@ const SKIPPED_BIBLES = /^(la|ar)\//;
 const chapters = JSON.parse(readFileSync(join(out, 'bible/index.json'), 'utf8')).filter(v => !SKIPPED_BIBLES.test(v.id))
     .flatMap(({ id, books }) => books.flatMap(([book, name, , numbers]) => numbers.map(chapter => ({
         version: id, book, chapter, title: `${name} ${chapter}`,
-        text: JSON.parse(readFileSync(join(out, 'bible', id, book, `${chapter}.json`), 'utf8')).map(([n, html]) => `${n} ${plain(html)}`).join(' '),
+        text: JSON.parse(readFileSync(join(out, 'bible', id, book, `${chapter}.json`), 'utf8')).map(([n, html]) => `[${n}] ${plain(html)}`).join(' '),
     }))));
 write('bible', chapters, { fields: parseFields('title:2,text'), group: r => r.version });
