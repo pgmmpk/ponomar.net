@@ -65,13 +65,15 @@ export async function compute(ctx, date) {
 /** A long date in the interface language, the same style for both calendars: the order of the parts
     (and the weekday, if asked) from `civil`, the same day; day, month and year from `date`, Julian or
     civil. The month name comes from a leap year, so that a Julian Feb 29 formats too. */
-function longDate(date, civil, weekday = false) {
+const lowerFirst = s => s[0].toLocaleLowerCase() + s.slice(1);
+
+function longDate(date, civil) {
     const ui = globalThis.document?.documentElement.lang || 'en'; // no document in the build's chunk check
     const opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
     const month = new Intl.DateTimeFormat(ui, opts).formatToParts(Date.UTC(2000, date.month - 1, date.day))
         .find(p => p.type === 'month').value;
     const own = { day: String(date.day), month, year: String(date.year) };
-    const s = new Intl.DateTimeFormat(ui, weekday ? { ...opts, weekday: 'long' } : opts)
+    const s = new Intl.DateTimeFormat(ui, opts)
         .formatToParts(Date.UTC(civil.year, civil.month - 1, civil.day)).map(p => own[p.type] ?? p.value).join('');
     return s[0].toLocaleUpperCase(ui) + s.slice(1);
 }
@@ -107,9 +109,9 @@ export async function describe(ctx, date) {
     const icon = p.saints.map(s => iconOf(ctx, s.cid)).find(Boolean) ?? null;
 
     return {
-        date: `${longDate(date, civil, true)} (${am})`,
+        date: `${longDate(date, civil)} (${am})`,
         civil: longDate(civil, civil),
-        cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone > 0 ? `; ${t['tone' + p.tone]}` : '') : '',
+        cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}${p.tone > 0 ? (lang.startsWith('zh') ? '，' : ', ') + lowerFirst(t['tone' + p.tone]) : ''}</b>` : '',
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',
         readings, icon,
