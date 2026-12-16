@@ -66,7 +66,7 @@ export async function compute(ctx, date) {
     (and the weekday, if asked) from `civil`, the same day; day, month and year from `date`, Julian or
     civil. The month name comes from a leap year, so that a Julian Feb 29 formats too. */
 function longDate(date, civil, weekday = false) {
-    const ui = document.documentElement.lang || 'en';
+    const ui = globalThis.document?.documentElement.lang || 'en'; // no document in the build's chunk check
     const opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
     const month = new Intl.DateTimeFormat(ui, opts).formatToParts(Date.UTC(2000, date.month - 1, date.day))
         .find(p => p.type === 'month').value;
