@@ -65,7 +65,7 @@ export async function compute(ctx, date) {
 /** A long date in the interface language, the same style for both calendars: the order of the parts
     (and the weekday, if asked) from `civil`, the same day; day, month and year from `date`, Julian or
     civil. The month name comes from a leap year, so that a Julian Feb 29 formats too. */
-const lowerFirst = s => s[0].toLocaleLowerCase() + s.slice(1);
+export const lowerFirst = s => s[0].toLocaleLowerCase() + s.slice(1);
 
 function longDate(date, civil) {
     const ui = globalThis.document?.documentElement.lang || 'en'; // no document in the build's chunk check

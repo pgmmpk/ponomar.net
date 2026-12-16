@@ -1,6 +1,6 @@
 // Lives of the saints: one saint, read in the browser with ponomar.js. Accepts the old
 // lives.cgi parameter ?id=<CId>.
-import { dataLang, iconOf, life, load, today } from './day.js';
+import { dataLang, iconOf, life, load, lowerFirst, today } from './day.js';
 
 const $ = id => document.getElementById(id);
 const cid = new URLSearchParams(location.search).get('id') ?? '';
@@ -30,6 +30,10 @@ async function render() {
     $('source').hidden = !s?.life?.Copyright;
     $('copyright').textContent = s?.life?.Copyright ?? '';
     $('text').innerHTML = s?.life?.Text ? clean(s.life.Text) : '';
+    const hymnLang = lang === 'cu/ru' ? 'cu' : lang.replace('/', '-'); // Russian has no hymns of its own: Church Slavonic's
+    const title = h => h.Header ? `<h2 lang="${hymnLang}">${clean(h.Header).replace(/^<p>|<\/p>$/g, '')}</h2>`
+        : `<h2>${t(h.kind) ?? h.kind}${ctx.t['tone' + h.Tone] ? ', ' + lowerFirst(ctx.t['tone' + h.Tone]) : ''}</h2>`;
+    $('hymns').innerHTML = (s?.hymns ?? []).map(h => title(h) + `<div lang="${hymnLang}">${clean(h.Text)}</div>`).join('');
     $('missing').hidden = !s || !!s.life?.Text;
     const icon = s && iconOf(ctx, cid);
     $('icon').hidden = !icon;

@@ -32,12 +32,10 @@ for (const [group, lang] of Object.entries(GROUPS)) {
         records.push({ cid, group, title: plain(saint.name.Nominative), text: plain(saint.life?.Text ?? '') });
     }
 }
-const HYMN = /<(TROPARION|KONTAKION)\b[^>]*>([\s\S]*?)<\/\1>/g;
 const cuLives = readdirSync(join(data, 'cu/xml/lives')).map(f => f.replace('.xml', '').replace(/^0(?=\d$)/, ''));
 for (const { cid, saint } of saintsOf('cu', cuLives)) {
     nameOf(cid, saint.name.Nominative);
-    const file = join(data, 'cu/xml/lives', cid.padStart(2, '0') + '.xml');
-    const hymns = [...readFileSync(file, 'utf8').matchAll(HYMN)].map(m => plain(m[2]));
+    const hymns = (saint.hymns ?? []).map(h => plain(h.Text));
     if (hymns.length) records.push({ cid, group: 'cu', title: plain(saint.name.Nominative), text: hymns.join(' ¶ ') });
 }
 for (const r of records) r.names = [...new Set(names.get(r.cid))].join(' · ');

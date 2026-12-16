@@ -319,6 +319,7 @@ button.btn { cursor: pointer; }
   }
   .source { color: var(--ink-2); font-size: .9rem; }
   .text { line-height: 1.6; }
+  .hymns { line-height: 1.6; margin: 0 0 1.5rem; h2 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; } }
 }
 
 .menologion {
@@ -330,6 +331,8 @@ button.btn { cursor: pointer; }
     .btn { flex: none; font-size: 1.3rem; padding: 0 .6em; }
   }
   .civil { margin: 0 0 1.5rem; color: var(--ink-2); }
+  .section-head { margin: 2rem 0 .5rem; }
+  :is(.saints, .readings) { margin-top: 0; }
   .saints { padding-left: 1.2rem; line-height: 1.5; }
   .readings dd { margin: 0 0 .6rem; }
   .source { color: var(--ink-2); }
