@@ -10,7 +10,7 @@
   const base = location.pathname.startsWith('/ponomar.net/') ? '/ponomar.net/' : '/';
   const path = location.pathname.slice(base.length);
   const moved = { 'cgi-bin/menologion.cgi': 'menologion.html', 'cgi-bin/lives.cgi': 'lives.html',
-    'cgi-bin/calendar2.cgi': 'calendar.html', 'cgi-bin/paschalion.cgi': 'paschalion.html',
+    'cgi-bin/calendar2.cgi': 'menologion.html', 'cgi-bin/paschalion.cgi': 'paschalion.html',
     'cgi-bin/bible.cgi': 'lectionary.html',
     'cgi-bin/iconviewer.cgi': 'icons.html' };
   if (moved[path]) location.replace(base + moved[path] + location.search + location.hash);

@@ -1,13 +1,12 @@
 // Menologion page: one day, computed in the browser. Accepts the old menologion.cgi parameters:
 // ?year=&month=&day= (Julian calendar) or ?tmshft=<hours from now>; no parameters = today.
-// Moving to another day (links on the page, the month calendar, the date picker) happens in place:
+// Moving to another day (links on the page, the month calendar) happens in place:
 // the address changes (history), the page is not reloaded.
 import { dataLang, describe, load, today } from './day.js';
 import { JDate } from './ponomar/index.js';
-import { monthTitle, renderMonth } from './month.js';
+import { nameMonths, renderMonth } from './month.js';
 
 const $ = id => document.getElementById(id);
-const pad = n => String(n).padStart(2, '0');
 const link = d => `menologion.html?year=${d.year}&month=${d.month}&day=${d.day}`;
 
 /** The date a menologion address asks for. */
@@ -47,20 +46,19 @@ async function render() {
 }
 
 async function renderCal() {
-    $('cal-title').textContent = monthTitle(cal.year, cal.month);
-    $('cal-link').href = `calendar.html?year=${cal.year}&month=${cal.month}`;
+    nameMonths($('cal-month'));
+    $('cal-month').value = cal.month;
+    $('cal-year').value = cal.year;
     await renderMonth($('cal'), { ...cal, selected: date });
 }
 
-/** Shows `d`: links, date picker, sunrise, the day, the calendar on its month. */
+/** Shows `d`: links, sunrise, the day, the calendar on its month. */
 function show(d) {
     date = d;
     $('prev').href = link(d.add(-1));
     $('next').href = link(d.add(1));
     $('prev-year').href = link(sameDate(d, -1));
     $('next-year').href = link(sameDate(d, 1));
-    const civil = d.toGregorian();
-    $('pick').value = `${civil.year}-${pad(civil.month)}-${pad(civil.day)}`;
     sun();
     render().catch(e => { $('date').textContent = '—'; console.error(e); });
     cal = { year: d.year, month: d.month };
@@ -83,16 +81,12 @@ document.addEventListener('click', e => {
     go(dateOf(new URL(a.href).search));
 });
 window.addEventListener('popstate', () => show(dateOf(location.search)));
-$('pick').addEventListener('change', e => {
-    const [year, month, day] = e.target.value.split('-').map(Number);
-    if (year) go(JDate.fromGregorian({ year, month, day }));
-});
 $('locate').addEventListener('click', () => navigator.geolocation?.getCurrentPosition(p => {
     localStorage.setItem('ponomar-location', JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude }));
     sun();
 }, () => { $('sun').textContent = window.ponomarT?.('location-unavailable') ?? 'Location unavailable'; }));
 
-// the calendar's arrows change its month, not the day
+// the calendar's arrows, month and year change its month, not the day
 const step = n => {
     const m = cal.year * 12 + cal.month - 1 + n;
     cal = { year: Math.floor(m / 12), month: m % 12 + 1 };
@@ -100,6 +94,8 @@ const step = n => {
 };
 $('cal-prev').addEventListener('click', () => step(-1));
 $('cal-next').addEventListener('click', () => step(1));
+$('cal-month').addEventListener('change', e => step(e.target.value - cal.month));
+$('cal-year').addEventListener('change', e => e.target.value && e.target.checkValidity() ? step((e.target.value - cal.year) * 12) : renderCal());
 
 // a language change re-renders (the day on data-ui, the calendar once the wording is in)
 new MutationObserver(() => render().catch(console.error)).observe(document.documentElement, { attributeFilter: ['data-ui'] });

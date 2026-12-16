@@ -177,9 +177,14 @@ figure.verse {
   background: var(--primary); color: var(--on-primary);
   &:hover { background: var(--primary-hover); }
 }
-.btn-ghost {
+.btn-ghost, .calhead :is(select, input) {
   border-color: var(--rule);
   &:hover { border-color: var(--ink-3); }
+}
+/* month and year controls between ← → buttons: the same box as the buttons */
+.calhead :is(select, input) {
+  box-sizing: border-box; height: 36px; padding: 0 .5em; border: 1px solid var(--rule); border-radius: 3px;
+  font: inherit; font-size: .9rem; font-weight: 600; background: var(--paper); color: var(--ink);
 }
 
 /* ── sections of the project ──────────────────────────────────────────── */
@@ -254,7 +259,7 @@ button.btn { cursor: pointer; }
   p { margin: .25rem 0; }
 }
 
-/* ── month calendar (js/month.js): calendar.html and the menologion ───── */
+/* ── month calendar (js/month.js), beside the menologion's day ───────── */
 .month {
   width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--paper);
   th {
@@ -275,24 +280,7 @@ button.btn { cursor: pointer; }
     &.selected { outline: 2px solid var(--binding); outline-offset: -2px; }
   }
 }
-.legend {
-  display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--ink-2);
-  span::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .3em; vertical-align: -.1em; border: 1px solid var(--rule); }
-  .fast::before { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
-  .feast::before { background: color-mix(in srgb, var(--kinovar) 22%, var(--paper)); }
-}
-
 /* ── pages ────────────────────────────────────────────────────────────── */
-.calendar {
-  padding-top: 2rem; max-width: 46rem;
-  h1 { margin: 0 0 1rem; font-size: 1.6rem; }
-  .calnav {
-    display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1rem;
-    :is(select, input) { font: inherit; }
-    input { width: 5.5em; }
-  }
-}
-
 .icons {
   padding-top: 2rem;
   h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
@@ -349,7 +337,8 @@ button.btn { cursor: pointer; }
     @media (min-width: 60rem) { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
     .calhead {
       display: flex; align-items: center; justify-content: space-between; margin: 0 0 .4rem;
-      h2 { font-size: 1rem; margin: 0; }
+      h2 { display: flex; gap: .3rem; margin: 0; }
+      input { width: 4.8em; }
     }
     .month td {
       height: 2.3rem;

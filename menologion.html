@@ -53,11 +53,14 @@
   <aside class="minical" aria-label="Calendar">
     <div class="calhead">
       <button type="button" class="btn btn-ghost" id="cal-prev" aria-label="Previous month">←</button>
-      <h2 id="cal-title"></h2>
+      <h2><select id="cal-month" aria-label="Month">
+        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+        <option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+      </select> <input id="cal-year" type="number" min="1583" max="4000" aria-label="Year"></h2>
       <button type="button" class="btn btn-ghost" id="cal-next" aria-label="Next month">→</button>
     </div>
     <table class="month" id="cal"></table>
-    <a href="calendar.html" id="cal-link"><span data-i18n="month-calendar">Month calendar</span></a>
   </aside>
   <h1 id="date"></h1>
   <p class="civil" id="civil"></p>
@@ -67,8 +70,6 @@
     <a class="btn btn-ghost" id="next" href="#"><span data-i18n="next-day">Next day</span> →</a>
     <a class="btn btn-ghost" id="prev-year" href="#"><span data-i18n="same-date-last-year">Same date last year</span></a>
     <a class="btn btn-ghost" id="next-year" href="#"><span data-i18n="same-date-next-year">Same date next year</span></a>
-    <label><span data-i18n="civil-date">Civil date</span>
-      <input type="date" id="pick"></label>
   </nav>
 
   <p id="cycle"></p>
