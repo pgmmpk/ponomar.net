@@ -10,12 +10,10 @@ const LANGUAGES = [['all'], ['ru', 'Русский'], ['cu', 'Церковнос
 const pageLang = language => language === 'cu' ? 'ru' : language;
 const KINDS = {
     saints: {
-        placeholder: ['search-saints', 'Saints and their lives…'],
         languageOf: group => group,
         link: (doc, language) => `lives.html?id=${doc.cid}&lang=${pageLang(language)}`,
     },
     bible: {
-        placeholder: ['search-bible', 'Bible text…'],
         languageOf: version => ({ 'cu/ru': 'ru', 'zh/Hans': 'zh-Hans', 'zh/Hant': 'zh-Hant' })[version.split('/bible/')[0]] ?? version.split('/')[0],
         link: doc => `lectionary.html?version=${encodeURIComponent(doc.version)}&book=${doc.book}&chapter=${doc.chapter}`,
     },
@@ -41,7 +39,7 @@ function selectors(ix, counts = {}) {
         return `<option value="${l}">${esc(label ?? t('all-languages', 'All languages'))}${$('q').value.trim() ? ` (${n})` : ''}</option>`;
     }).join('');
     $('in').value = language;
-    $('q').placeholder = t(...KINDS[kind].placeholder);
+    $('q').placeholder = t('search', 'Search') + '…';
 }
 
 let latest = 0;
