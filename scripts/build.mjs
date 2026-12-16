@@ -133,7 +133,7 @@ console.log('bible', versions.length, 'versions', versions.reduce((n, v) => n + 
 
 // Cache busting: browsers may keep files for 10 minutes (GitHub Pages), and a new page with old
 // scripts breaks. Every reference to our js/ and css/ files, in the pages and in the scripts'
-// imports, gets ?v=<build>, so each deploy is a fresh set of URLs.
+// imports, and the translations, get ?v=<build>, so each deploy is a fresh set of URLs.
 const v = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10);
 for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
     const p = join(out, f);
@@ -142,4 +142,6 @@ for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
 for (const p of walk(join(out, 'js')).filter(f => f.endsWith('.js'))) {
     writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:from|import)\s*\(?\s*'\.{1,2}\/[^'?]+\.js)'/g, `$1?v=${v}'`));
 }
+const langJs = join(out, 'js/lang.js'); // and the translations it fetches
+writeFileSync(langJs, readFileSync(langJs, 'utf8').replace('i18n/${l}.json`', `i18n/\${l}.json?v=${v}\``));
 console.log('version', v);

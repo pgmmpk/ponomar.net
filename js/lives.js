@@ -5,7 +5,12 @@ import { dataLang, iconOf, life, load, lowerFirst, today } from './day.js';
 const $ = id => document.getElementById(id);
 const cid = new URLSearchParams(location.search).get('id') ?? '';
 
-/** The life text is HTML from the data repo: drop anything that could run code. */
+const MISSPELT_BOOKS = { Sirachs: 'Sirach', Mat: 'Mt', Phil: 'Philip', Isiah: 'Isa' }; // in some lives' links
+/** The old site's Bible links (href="bible=Lk#1:31-33,2:21") as lectionary links. */
+const bibleLink = href => href.trim().replace(/^bible=([^#]+)#?(.*)$/, (_, book, reading) =>
+    `lectionary.html?book=${MISSPELT_BOOKS[book] ?? book}` + (reading ? `&reading=${encodeURIComponent(reading)}` : ''));
+
+/** The life text is HTML from the data repo: drop anything that could run code; Bible links to the lectionary. */
 function clean(text) {
     if (!/<[a-z]/i.test(text)) return Object.assign(document.createElement('p'), { textContent: text }).outerHTML;
     const doc = new DOMParser().parseFromString(text, 'text/html');
@@ -13,6 +18,7 @@ function clean(text) {
     for (const e of doc.body.querySelectorAll('*')) {
         for (const a of [...e.attributes]) {
             if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+            else if (a.name === 'href' && /^\s*bible=/.test(a.value)) a.value = bibleLink(a.value);
         }
     }
     return doc.body.innerHTML;

@@ -29,7 +29,8 @@ const nameOf = (cid, name) => names.set(cid, [...(names.get(cid) ?? []), plain(n
 for (const [group, lang] of Object.entries(GROUPS)) {
     for (const { cid, saint } of saintsOf(lang)) {
         nameOf(cid, saint.name.Nominative);
-        records.push({ cid, group, title: plain(saint.name.Nominative), text: plain(saint.life?.Text ?? '') });
+        const hymns = lang === 'cu/ru' ? [] : (saint.hymns ?? []).map(h => plain(h.Text)); // Russian's are Church Slavonic: group cu below
+        records.push({ cid, group, title: plain(saint.name.Nominative), text: [plain(saint.life?.Text ?? ''), ...hymns].filter(Boolean).join(' ¶ ') });
     }
 }
 const cuLives = readdirSync(join(data, 'cu/xml/lives')).map(f => f.replace('.xml', '').replace(/^0(?=\d$)/, ''));
