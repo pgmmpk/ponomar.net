@@ -1,359 +1,222 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"> 
-<html>
-<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponomar Project :: Online Menologion</title>
+<script>
+{
+  const LANGS = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], d = document.documentElement;
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem("maktabah")) ?? {}; } catch {}
+  const n = (navigator.language ?? "").toLowerCase();
+  const nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.startsWith("zh") ? "zh-Hans" : n.slice(0, 2);
+  const l = [new URLSearchParams(location.search).get("lang"), s.lang, nav].find(x => LANGS.includes(x)) ?? "en";
+  d.dataset.ui = d.lang = l;
+  if (l !== "en") d.dataset.i18nPending = "";
+  if (s.theme) d.dataset.theme = s.theme;
+}
+</script>
+<link rel="stylesheet" href="css/home.css">
+<link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
+      <a href="menologion.html"><span data-i18n="menologion">Menologion</span></a>
+      <a href="lectionary.html"><span data-i18n="lectionary">Lectionary</span></a>
+      <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+    </nav>
+    <select class="lang-switch" data-lang-select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+    </select>
+  </div>
+</header>
+<main id="main" class="instructions" lang="en">
+<!--
 	PONOMAR PROJECT
 	Copyright 2004, 2005 ALEKSANDR ANDREEV.
 	Copyright 2006 - 2015 ALEKSANDR ANDREEV AND YURI SHARDT.
 	Portions Copyright 2010 - 2015 Orthodox Fellowship of All Saints of China.
 	Portions Copyright 2011 - 2015 Nikita Simmons.
-	
+
 	Permission is granted to copy, distribute and/or modify this
 	document under the terms of the GNU Free Documentation License,
 	Version 1.2 or any later version published by the Free Software
 	Foundation; with no Invariant Sections.  A copy of the license is
 	included in the section entitled "GNU Free Documentation
 	License".
-	
 -->
-<head>
-<TITLE>Ponomar Project :: Online Menologion</TITLE>
-<meta http-equiv="content-type" content="text/html; charset=utf-8">
-<meta name="description" content="Ponomar Project &ndash; Liturgical information at your fingertips">
-<meta name="keywords" content="Ponomar Project, liturgical texts, orthodox, orthodox church, liturgics, church slavonic, unicode, chinese orthodox, free, liturgical music, znamenny chant, lilypond, score">
-<meta name="Generator" content="Aleksandr Andreev">
-<link rel="stylesheet" type="text/css" title="Default style" href="css/new2.css">
-<!-- Google Tracking -->
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+<h1>Online Menologion on your site</h1>
+<p>We invite Orthodox webmasters to use the Menologion on your site service
+to add a multilingual calendar to their site. Currently, the Menologion
+is available in English, Russian, French and both Simplified and Traditional Chinese.
+Support for Greek is forthcoming.
+This service is perfect
+for churches, information portals, and even personal blogs. The service
+provides calendar information, daily Scripture readings, lives of the saints,
+and links to other liturgical information. The service requires minimal
+maintenance and programming.</p>
+<p>Unlike our competition, <a href="http://www.canto.ru/calendar/" target="_blank">canto.ru</a>,
+the service is fully configurable and perpetual. Additionally, as the Ponomar
+project expands, you will be able to take advantage of additional information
+offered by Ponomar, such as linking to liturgical texts, liturgical instructions, and music.</p>
 
-  ga('create', 'UA-12187460-2', 'auto', {'allowLinker': true});
-  ga('require', 'linker');
-  ga('linker:autoLink', ['sci.ponomar.net'] );
-  ga('send', 'pageview');
-</script>
-<script language="JavaScript" src="js/new.js"></script>
-</HEAD>
-<body topmargin="0" bottommargin="0" leftmargin="0" rightmargin="0" marginheight="0" marginwidth="0">
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="1000" id="maintable">
-	<tr>
-		<td width="1000" height="100" colspan="5" valign="top" align="right" id="banner">
-		<br><br><br><br>English | français | русский | 中文（简）| 中文（繁）
-		</td>
-	</tr>
-	<tr>
-		<td height="25" valign="center" align="center" class="bar"><a href="news.html">News and Goals</a></td>
-		<td height="25" valign="center" align="center" class="bar"><A href="cgi-bin/menologion.cgi">Menologion</a></td>
-		<td height="25" valign="center" align="center" class="bar"><a href="paschalion.html">Paschalion</a></td>
-		<td height="25" valign="center" align="center" class="bar"><a href="lectionary.html">Lectionary</a></td>
-		<td height="25" valign="center" align="center" class="bar"><a href="cgi-bin/maktabah.cgi">Liturgical Texts</a></td>
-	</tr>
-	<tr>
-		<td height="25" valign="center" align="center" class="bar"><a href="music.html">Liturgical Music</a></td>
-		<td height="25" colspan="2" valign="center" align="center" class="bar"><A Href="cu_support.html">Slavonic Computing Initiative</A></td>
-		<td height="25" valign="center" align="center" class="bar"><a href="https://github.com/typiconman/" Target="_blank">Downloads & APIs</a></td>
-		<td height="25" valign="center" align="center" class="bar"><A href="about.html">About Us</a></td>
-	</tr>
-	<tr>
-		<td height="25" colspan="2" valign="center" align="center" class="bar">
-		&nbsp;
-		</td>
-		<td height="25" colspan="3" valign="center" align="center" class="bar">
-		<input type="text" name="search" value="" size="10">
-		<input type="button" name="button1" value="Search">
-		<small><a href="cgi-bin/search.cgi">Advanced Search</a></small></td>
-	</tr>
-	<tr>
-		<td width="1000" height="5" colspan="5" valign="center" class="border"> &nbsp; </td>
-	</tr>
-	<tr>
-		<td width="1000" colspan="5" valign="center" class="maintd">
-		<h3>Online Menologion on your site</h3>
-			<!-- MAIN CONTENT GOES HERE --->
-	<p>We invite Orthodox webmasters to use the Menologion on your site service
-	to add a multilingual calendar to their site. Currently, the Menologion
-	is available in English, Russian, French and both Simplified and Traditional Chinese.
-	Support for Greek  is forthcoming.
-	This service is perfect
-	for churches, information portals, and even personal blogs. The service 
-	provides calendar information, daily Scripture readings, lives of the saints,
-	and links to other liturgical information. The service requires minimal 
-	maintenance and programming.</p>
-	<p>
-	Unlike our competition, <A Href="http://www.canto.ru/calendar/" Target="_new">
-	canto.ru</A>,
-	the service is fully configurable and perpetual. Additionally, as the Ponomar
-	project expands, you will be able to take advantage of additional information
-	offered by Ponomar, such as linking to liturgical texts, liturgical instructions, and music.
-	</p>	
-	<h4>Fancy legal stuff</h4>
-	
-	<p>&quot;Menologion on your site&quot; is provided in AS-IS condition. The software comes with ABSOLUTELY NO WARRANTY, not even the implied warranties of merchantability or fitness for a particular purpose. By installing the service on your site, you agree that in no event will Ponomar Technologies, Inc. be liable to any party (i) for any direct, indirect, special, punitive or consequential damages (including, but not limited to, damages for loss of business profits, business interruption, loss of programs or information, and the like), or any other damages arising in any way out of the availability, use, reliance on, or inability to use this service even if Ponomar Technologies, Inc., has been advised of the possibility of such damages, and regardless of the form of action, whether in contract, tort, or otherwise; or (ii) for any claim attributable to errors, omissions, or other inaccuracies in, or destructive properties of any information provided by this service or any of its associated documents, diagrams, images, or data. <b>You hereby recognize that there is no agreement, contract, or understanding between you and Ponomar Technologies, Inc., beyond the terms of the <a href="javascript:openWindow('https://www.ponomar.net/legal.html');">GNU Free Documentation License</a></b>.</p>
-	
-	<h4>Instructions: Simple Usage (no programming)</h4>
-	<p>
-	In the required place on your web page, place the following command:<BR>
-<CODE>
-&lt;SCRIPT Language=&quot;JavaScript&quot;
-Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi?mode=simple&quot;&gt;&lt;/SCRIPT&gt;
-</CODE>
-	<br><br>
-	Result:<BR>
-	<SCRIPT Language="JavaScript" Src="https://www.ponomar.net/cgi-bin/julian.cgi?mode=simple"></SCRIPT>
-	</p>
-	
-	<h4>Localization (foreign language support)</h4>
+<h2>Fancy legal stuff</h2>
+<p>&quot;Menologion on your site&quot; is provided in AS-IS condition. The software comes with ABSOLUTELY NO WARRANTY, not even the implied warranties of merchantability or fitness for a particular purpose. By installing the service on your site, you agree that in no event will Ponomar Technologies, Inc. be liable to any party (i) for any direct, indirect, special, punitive or consequential damages (including, but not limited to, damages for loss of business profits, business interruption, loss of programs or information, and the like), or any other damages arising in any way out of the availability, use, reliance on, or inability to use this service even if Ponomar Technologies, Inc., has been advised of the possibility of such damages, and regardless of the form of action, whether in contract, tort, or otherwise; or (ii) for any claim attributable to errors, omissions, or other inaccuracies in, or destructive properties of any information provided by this service or any of its associated documents, diagrams, images, or data. <b>You hereby recognize that there is no agreement, contract, or understanding between you and Ponomar Technologies, Inc., beyond the terms of the <a href="https://www.gnu.org/licenses/old-licenses/fdl-1.2.html">GNU Free Documentation License</a></b>.</p>
 
-	<p>
-	You may obtain Menologion in other languages by setting the LS flag:<BR>
-	<CODE>
-&lt;SCRIPT Language=&quot;JavaScript&quot;
-Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi?LS=x&quot;&gt;&lt;/SCRIPT&gt;
-	</CODE><BR>
-	where <I>x</I> is a language code. Use 0 for English (default), 1 for French, 3 for Russian,
-	5 for Simplified Chinese and 6 for Traditional Chinese.</p>
-	
-	<h4>Advanced Usage (some programming)</h4>
-	<p>
-	For advanced usage and greater configurability, place the following 
-	in the &lt;HEAD&gt; section of your document: <br>
-	<CODE>
-&lt;SCRIPT Language=&quot;JavaScript&quot;
-Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi&quot;&gt;&lt;/SCRIPT&gt;
-	</CODE>
-	<br><BR>
-	Then, you can access any of the following commands from <em>Menologion</em>
-on your website.<br>
-<div align="left">
+<h2>Instructions: Simple Usage (no programming)</h2>
+<p>In the required place on your web page, place the following command:</p>
+<pre><code>&lt;SCRIPT Language=&quot;JavaScript&quot;
+Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi?mode=simple&quot;&gt;&lt;/SCRIPT&gt;</code></pre>
+<p>Result:</p>
+<div class="result"><script src="https://www.ponomar.net/cgi-bin/julian.cgi?mode=simple"></script></div>
 
-<table border="0" cellpadding="2" cellspacing="0">
-    <tr>
-        <td bgcolor="#FFFF00"><p align="center"><strong>Command</strong></p>
-        </td>
-        <td bgcolor="#FFFF00"><p align="center"><strong>Result</strong></p>
-        </td>
-    </tr>
-    <tr>
-        <td>printDateDefault()</td>
-        <td><script language="JavaScript">
+<h2>Localization (foreign language support)</h2>
+<p>You may obtain Menologion in other languages by setting the LS flag:</p>
+<pre><code>&lt;SCRIPT Language=&quot;JavaScript&quot;
+Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi?LS=x&quot;&gt;&lt;/SCRIPT&gt;</code></pre>
+<p>where <i>x</i> is a language code. Use 0 for English (default), 1 for French, 3 for Russian,
+5 for Simplified Chinese and 6 for Traditional Chinese.</p>
+
+<h2>Advanced Usage (some programming)</h2>
+<p>For advanced usage and greater configurability, place the following
+in the &lt;HEAD&gt; section of your document:</p>
+<pre><code>&lt;SCRIPT Language=&quot;JavaScript&quot;
+Src=&quot;https://www.ponomar.net/cgi-bin/julian.cgi&quot;&gt;&lt;/SCRIPT&gt;</code></pre>
+<p>Then, you can access any of the following commands from <em>Menologion</em>
+on your website.</p>
+<table class="api-table">
+<thead><tr><th scope="col">Command</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td><code>printDateDefault()</code></td><td><script>
 printDateDefault()
-</script></td>
-    </tr>
-    <tr>
-        <td>printPaschalCycle()</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>printPaschalCycle()</code></td><td><script>
 printPaschalCycle()
-</script></td>
-    </tr>
-    <tr>
-        <td>printSaints()</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>printSaints()</code></td><td><script>
 printSaints()
-</script></td>
-    </tr>
-    <tr>
-        <td>printReadings()</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>printReadings()</code></td><td><script>
 printReadings()
-</script></td>
-    </tr>
-    <tr>
-        <td>&lt;A
-        Href=&quot;JavaScript:doSaintsLink();&quot;&gt;click here
-        to get lives of saints&lt;/A&gt;.</td>
-        <td><a href="JavaScript:doSaintsLink()">click here to get
-        lives of saints</a></td>
-    </tr>
-    <tr>
-        <td>printIcon()</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>&lt;A
+Href=&quot;JavaScript:doSaintsLink();&quot;&gt;click here
+to get lives of saints&lt;/A&gt;.</code></td><td><a href="javascript:doSaintsLink()">click here to get
+lives of saints</a></td></tr>
+<tr><td><code>printIcon()</code></td><td><script>
 printIcon();
-</script></td>
-    </tr>
+</script></td></tr>
+</tbody>
 </table>
-</div>
-<br>To call any of these commands, just insert them into a script
-tag. Example:<br>
-<div align="left">
-
-<table border="0" cellpadding="2" cellspacing="0">
-    <tr>
-        <td align="center" bgcolor="#FFFF00"><strong>Code</strong></td>
-        <td align="center" bgcolor="#FFFF00"><strong>Result</strong></td>
-    </tr>
-    <tr>
-        <td>&lt;SCRIPT Language=&quot;JavaScript&quot;&gt;<br>
-        printSaints();<br>
-        &lt;/SCRIPT&gt;</td>
-        <td><script language="JavaScript">
+<p>To call any of these commands, just insert them into a script
+tag. Example:</p>
+<table class="api-table">
+<thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td><pre><code>&lt;SCRIPT Language=&quot;JavaScript&quot;&gt;
+printSaints();
+&lt;/SCRIPT&gt;</code></pre></td><td><script>
 printSaints()
-</script></td>
-    </tr>
+</script></td></tr>
+</tbody>
 </table>
-</div>
-<br><br>
-<strong>Alternatively</strong>, you may use the global
+<p><strong>Alternatively</strong>, you may use the global
 variables of the <em>menologion</em> to gain even greater
-configuration ability.<br><BR>
-
-<div align="left">
-
-<table border="0" cellpadding="2" cellspacing="0">
-    <tr>
-        <td bgcolor="#FFFF00"><p align="center"><strong>Variable</strong></p>
-        </td>
-        <td bgcolor="#FFFF00"><p align="center"><strong>Description</strong></p>
-        </td>
-        <td bgcolor="#FFFF00"><p align="center"><strong>Example
-        of Variable Data</strong></p>
-        </td>
-    </tr>
-    <tr>
-        <td>old_calendar</td>
-        <td>Today's date on the Old Calendar</td>
-        <td><script language="JavaScript">
+configuration ability.</p>
+<table class="api-table">
+<thead><tr><th scope="col">Variable</th><th scope="col">Description</th><th scope="col">Example
+of Variable Data</th></tr></thead>
+<tbody>
+<tr><td><code>old_calendar</code></td><td>Today's date on the Old Calendar</td><td><script>
 document.write(old_calendar);
-</script></td>
-    </tr>
-    <tr>
-        <td>new_calendar</td>
-        <td>Today's date on the New Calendar</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>new_calendar</code></td><td>Today's date on the New Calendar</td><td><script>
 document.write(new_calendar);
-</script></td>
-    </tr>
-    <tr>
-        <td>x_year</td>
-        <td>Today's year (<em>Anno Domini)</em></td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>x_year</code></td><td>Today's year (<em>Anno Domini)</em></td><td><script>
 document.write(x_year);
-</script></td>
-    </tr>
-    <tr>
-        <td>ad_creatio</td>
-        <td>Today's year from the Creation of the World (<em>Anno
-        Mundi</em>)</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>ad_creatio</code></td><td>Today's year from the Creation of the World (<em>Anno Mundi</em>)</td><td><script>
 document.write(ad_creatio);
-</script></td>
-    </tr>
-    <tr>
-        <td>n_day</td>
-        <td>Today's day (old calendar)</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>n_day</code></td><td>Today's day (old calendar)</td><td><script>
 document.write(n_day);
-</script></td>
-    </tr>
-    <tr>
-        <td>n_month</td>
-        <td><strong>One less</strong> than today's month (old
-        calendar) (Because arrays start from 0)</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>n_month</code></td><td><strong>One less</strong> than today's month (old calendar) (Because arrays start from 0)</td><td><script>
 document.write(n_month);
-</script></td>
-    </tr>
-    <tr>
-        <td>w_day</td>
-        <td>Today's day of the week</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>w_day</code></td><td>Today's day of the week</td><td><script>
 document.write(w_day);
-</script></td>
-    </tr>
-    <tr>
-        <td>m_saints</td>
-        <td>Listing of the day's saints</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>m_saints</code></td><td>Listing of the day's saints</td><td><script>
 document.write(m_saints);
-</script></td>
-    </tr>
-    <tr>
-        <td>paschalcycle</td>
-        <td>Feast on the Pentecost cycle (if any)</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>paschalcycle</code></td><td>Feast on the Pentecost cycle (if any)</td><td><script>
 document.write(paschalcycle);
-</script></td>
-    </tr>
-    <tr>
-        <td>readings</td>
-        <td>Scripture readings</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>readings</code></td><td>Scripture readings</td><td><script>
 document.write(readings);
-</script></td>
-    </tr>
-    <tr>
-        <td>fastinfo</td>
-        <td>Fasting regulations</td>
-        <td><script language="JavaScript">
+</script></td></tr>
+<tr><td><code>fastinfo</code></td><td>Fasting regulations</td><td><script>
 document.write(fastinfo);
-</script></td>
-    </tr>
+</script></td></tr>
+</tbody>
 </table>
-</div>
-<BR><BR>
-To print a variable, just call a command like this:</p>
-<div align="left">
-
-<table border="0" cellpadding="2" cellspacing="0">
-    <tr>
-        <td align="center" bgcolor="#FFFF00"><strong>Command</strong></td>
-        <td align="center" bgcolor="#FFFF00"><strong>Result</strong></td>
-    </tr>
-    <tr>
-        <td>&lt;SCRIPT Language=&quot;JavaScript&quot;&gt;<br>
-        document.write(w_day);<br>
-        &lt;/SCRIPT&gt;</td>
-        <td><script language="JavaScript">
+<p>To print a variable, just call a command like this:</p>
+<table class="api-table">
+<thead><tr><th scope="col">Command</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td><pre><code>&lt;SCRIPT Language=&quot;JavaScript&quot;&gt;
 document.write(w_day);
-</script></td>
-    </tr>
+&lt;/SCRIPT&gt;</code></pre></td><td><script>
+document.write(w_day);
+</script></td></tr>
+</tbody>
 </table>
-</div>
-<BR><BR>
-<strong>Technical note:</strong> you
+<p><strong>Technical note:</strong> you
 must convert variables to Integers before doing math operations.
-E.g.:
-<BR><BR>
-<CODE>
-var int_day = new Number(n_day);<br>
-new_calendar_day = int_day + 13;
-</CODE>
-<BR><BR>
-Running n_day + 13 will give you a
-string like '2513'
-</p>
-<h4>Frequently Asked Questions</h4>
-<p>
-<B>Q: Is Menologion available on the new calendar?</B><BR>
-A: No.<BR><BR>
-<B>Q: Can I get access to the source XML files?</B><BR>
-A: You can download the Ponomar software package from the <a href="https://github.com/typiconman/ponomar/" Target="_blank">GitHub repository</a> and use the source XML files available there
+E.g.:</p>
+<pre><code>var int_day = new Number(n_day);
+new_calendar_day = int_day + 13;</code></pre>
+<p>Running n_day + 13 will give you a
+string like '2513'</p>
+
+<h2>Frequently Asked Questions</h2>
+<dl class="faq">
+<dt>Q: Is Menologion available on the new calendar?</dt>
+<dd>A: No.</dd>
+<dt>Q: Can I get access to the source XML files?</dt>
+<dd>A: You can download the Ponomar software package from the <a href="https://github.com/typiconman/ponomar/" target="_blank">GitHub repository</a> and use the source XML files available there
 in any way you wish (under the terms of the GNU General Public License). Because our bandwith
-is limited, we do not provide real-time access to XML files stored on our server.<BR><BR>
-<B>Q: Why do the Typicon symbols not display properly?</B><BR>
-A: The Typicon symbols have been added to version 6.0 of the <a href="http://www.unicode.org/" Target="_blank">Unicode standard</a>. However,
+is limited, we do not provide real-time access to XML files stored on our server.</dd>
+<dt>Q: Why do the Typicon symbols not display properly?</dt>
+<dd>A: The Typicon symbols have been added to version 6.0 of the <a href="http://www.unicode.org/" target="_blank">Unicode standard</a>. However,
 some legacy operating systems (e.g., Microsoft Windows) may not support the latest version of Unicode. We suggest installing the available
 updates for your operating system and / or browser, which should provide the latest Unicode-compliant system fonts. If this does not resolve the issue, you may install our Ponomar Unicode font, available
-from the <a href="https://sci.ponomar.net/">Slavonic Computing page</a>.<br><br>
-<B>Q: Can you add the life of Saint X or some other feature?</B><BR>
-A: The biggest limitation of the Ponomar Project is the lack of human resources. We encourage you to join the <a href="mailme.html">development team</a> and help improve Ponomar by contributing the necessary information. Most of the tasks require no knownledge of computer programming.
-</p>
+from the <a href="https://sci.ponomar.net/">Slavonic Computing page</a>.</dd>
+<dt>Q: Can you add the life of Saint X or some other feature?</dt>
+<dd>A: The biggest limitation of the Ponomar Project is the lack of human resources. We encourage you to join the <a href="mailme.html">development team</a> and help improve Ponomar by contributing the necessary information. Most of the tasks require no knownledge of computer programming.</dd>
+</dl>
+<p class="copyright">Ponomar Project is &copy; 2005-2015 Aleksandr Andreev, Yuri Shardt and others.</p>
+</main>
 
-		<p> &nbsp; </p>
-		</td>
-	</tr>
-	<tr>
-		<td width="1000" height="50" colspan="5" valign="top" class="copyright">
-		Ponomar Project is &copy; 2005-2015 Aleksandr Andreev, Yuri Shardt and others.
-		<br>
-		All information on this website is provided with absolutely no warranty.
-		<br>
-		<center><a href="javascript:openWindow('legal.html');">Legal information</a>
-		| <a href="javascript:openWindow('mailme.html');">Contact us</a></center>
-		</td>
-	</tr>
-</table>
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="js/lang.js"></script>
 </body>
-</html> 
-
+</html>

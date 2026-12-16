@@ -5,45 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menologion — Ponomar</title>
 <script>
-(function () {
-  var L = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], s = {}, q = null, d = document.documentElement;
-  try { s = JSON.parse(localStorage.getItem("maktabah")) || {}; } catch (e) {}
-  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
-  var n = (navigator.language || "").toLowerCase();
-  var nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.indexOf("zh") === 0 ? "zh-Hans" : n.slice(0, 2);
-  var l = [q, s.lang, nav].filter(function (x) { return L.indexOf(x) >= 0; })[0] || "en";
-  d.setAttribute("data-ui", l);
-  d.lang = l;
-  if (l !== "en") d.setAttribute("data-i18n-pending", "");
-  if (s.theme) d.setAttribute("data-theme", s.theme);
-})();
+{
+  const LANGS = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], d = document.documentElement;
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem("maktabah")) ?? {}; } catch {}
+  const n = (navigator.language ?? "").toLowerCase();
+  const nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.startsWith("zh") ? "zh-Hans" : n.slice(0, 2);
+  const l = [new URLSearchParams(location.search).get("lang"), s.lang, nav].find(x => LANGS.includes(x)) ?? "en";
+  d.dataset.ui = d.lang = l;
+  if (l !== "en") d.dataset.i18nPending = "";
+  if (s.theme) d.dataset.theme = s.theme;
+}
 </script>
 <link rel="preconnect" href="https://sci.ponomar.net" crossorigin>
 <link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="icon" href="maktabah/assets/favicon.svg" type="image/svg+xml">
-<style>
-  .menologion { padding-top: 2rem; }
-  .menologion h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
-  .civil { margin: 0 0 1rem; color: var(--ink-2); }
-  .daynav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; align-items: center; }
-  .daynav input { font: inherit; }
-  .saints { padding-left: 1.2rem; line-height: 1.5; }
-  .readings dd { margin: 0 0 .6rem; }
-  .source { color: var(--ink-2); }
-  .menologion { display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr); }
-  .minical { max-width: 22rem; order: 1; margin-top: 2rem; } /* below the day on narrow screens */
-  @media (min-width: 60rem) {
-    .menologion { grid-template-columns: minmax(0, 1fr) 19rem; }
-    .minical { grid-column: 2; grid-row: 1 / span 20; margin-top: 0; }
-  }
-  .minical .calhead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 .4rem; }
-  .minical .calhead h2 { font-size: 1rem; margin: 0; }
-  .minical .month td { height: 2.3rem; }
-  .minical .month td a { font-size: .95rem; padding: .2rem .3rem; }
-  .minical .month td small { font-size: .6rem; }
-  .minical > a { font-size: .85rem; }
-</style>
 <script type="module" src="js/menologion.js"></script>
 </head>
 <body>

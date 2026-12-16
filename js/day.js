@@ -9,9 +9,6 @@ const json = async path => {
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
 };
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
-    'september', 'october', 'november', 'december'];
-const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 // Typikon signs by rank, as in the data's LanguagePacks.xml (ranks 0 and 1 have none)
 const SIGNS = ['', '', '🕃', '🕃', '🕂', '🕁', '🕀', '🕀', '🕀'];
 const SERVICES = ['vespers', 'matins', 'prime', 'terce', 'sexte', 'none', 'liturgy'];
@@ -65,16 +62,24 @@ export async function compute(ctx, date) {
     }
 }
 
-const format = (fmt, t, { year, month, day }, weekday) => fmt.replace(/%(.)/g, (_, c) => ({
-    Y: year, m: String(month).padStart(2, '0'), d: String(day).padStart(2, '0'), e: day,
-    A: t[WEEKDAYS[weekday]], B: t[MONTHS[month - 1]],
-})[c] ?? '');
+/** A long date in the interface language, the same style for both calendars: the order of the parts
+    (and the weekday, if asked) from `civil`, the same day; day, month and year from `date`, Julian or
+    civil. The month name comes from a leap year, so that a Julian Feb 29 formats too. */
+function longDate(date, civil, weekday = false) {
+    const ui = document.documentElement.lang || 'en';
+    const opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
+    const month = new Intl.DateTimeFormat(ui, opts).formatToParts(Date.UTC(2000, date.month - 1, date.day))
+        .find(p => p.type === 'month').value;
+    const own = { day: String(date.day), month, year: String(date.year) };
+    const s = new Intl.DateTimeFormat(ui, weekday ? { ...opts, weekday: 'long' } : opts)
+        .formatToParts(Date.UTC(civil.year, civil.month - 1, civil.day)).map(p => own[p.type] ?? p.value).join('');
+    return s[0].toLocaleUpperCase(ui) + s.slice(1);
+}
 
 /** Everything shown for one Julian date, as HTML-ready strings. */
 export async function describe(ctx, date) {
     const { lang, t, books, icons } = ctx;
     const p = await compute(ctx, date);
-    const julian = { year: date.year, month: date.month, day: date.day };
     const civil = date.toGregorian();
     const am = date.year + (date.month >= 9 ? 5509 : 5508);
     const cycle = p.saints.find(s => s.src !== 'menaion');
@@ -101,10 +106,8 @@ export async function describe(ctx, date) {
     const icon = p.saints.map(s => iconOf(ctx, s.cid)).find(Boolean) ?? null;
 
     return {
-        // the short format has the year in some languages (fr: %d/%m/%Y), not in others (en: %d %B)
-        date: `${t[WEEKDAYS[date.dayOfWeek]]}, ${format(t.date_format_short, t, julian)}` +
-            (t.date_format_short.includes('%Y') ? '' : ` ${date.year}`) + ` (${am})`,
-        civil: format(t.date_format_full.replace(/^%A,?\s*/, ''), t, civil), // the weekday is already in `date`
+        date: `${longDate(date, civil, true)} (${am})`,
+        civil: longDate(civil, civil),
         cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone ? `; ${t['tone' + p.tone]}` : '') : '',
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',
