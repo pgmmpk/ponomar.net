@@ -1,4 +1,5 @@
-// Search index of saints, all languages in one (hayfind groups), after build.mjs: _site/search/.
+// Search indexes, after build.mjs: saints (names, lives, hymns) in _site/search/saints/, the Bibles in
+// _site/search/bible/. All languages in one index each, as hayfind groups.
 // Usage: node scripts/search.mjs [path/to/ponomar.js] [path/to/ponomar-data] [path/to/hayfind]
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -41,14 +42,23 @@ for (const { cid, saint } of saintsOf('cu', cuLives)) {
 }
 for (const r of records) r.names = [...new Set(names.get(r.cid))].join(' · ');
 
-const t = performance.now();
-const files = build(records, {
-    lang: mixed, fields: parseFields('title:3,text,names:2'), group: r => r.group, store: ['cid', 'title', 'text'],
-});
-for (const [path, content] of Object.entries(files)) {
-    mkdirSync(dirname(join(out, 'search', path)), { recursive: true });
-    writeFileSync(join(out, 'search', path), content);
+function write(name, records, options) {
+    const t = performance.now(), files = build(records, { lang: mixed, ...options });
+    for (const [path, content] of Object.entries(files)) {
+        mkdirSync(dirname(join(out, 'search', name, path)), { recursive: true });
+        writeFileSync(join(out, 'search', name, path), content);
+    }
+    const mb = Object.values(files).reduce((a, c) => a + Buffer.byteLength(c), 0) / 1e6;
+    const counts = Object.entries(Object.groupBy(records, options.group)).map(([g, rs]) => `${g} ${rs.length}`).join(', ');
+    console.log(`search/${name}: ${records.length} records (${counts}), ${Object.keys(files).length} files, ${mb.toFixed(1)} MB, ${((performance.now() - t) / 1000).toFixed(1)} s`);
 }
-const mb = Object.values(files).reduce((a, c) => a + Buffer.byteLength(c), 0) / 1e6;
-const counts = Object.entries(Object.groupBy(records, r => r.group)).map(([g, rs]) => `${g} ${rs.length}`).join(', ');
-console.log(`search: ${records.length} records (${counts}), ${Object.keys(files).length} files, ${mb.toFixed(1)} MB, ${((performance.now() - t) / 1000).toFixed(1)} s`);
+
+write('saints', records, { fields: parseFields('title:3,text,names:2'), group: r => r.group, store: ['cid', 'title', 'text'] });
+
+const SKIPPED_BIBLES = /^(la|ar)\//;
+const chapters = JSON.parse(readFileSync(join(out, 'bible/index.json'), 'utf8')).filter(v => !SKIPPED_BIBLES.test(v.id))
+    .flatMap(({ id, books }) => books.flatMap(([book, name, , numbers]) => numbers.map(chapter => ({
+        version: id, book, chapter, title: `${name} ${chapter}`,
+        text: JSON.parse(readFileSync(join(out, 'bible', id, book, `${chapter}.json`), 'utf8')).map(([n, html]) => `${n} ${plain(html)}`).join(' '),
+    }))));
+write('bible', chapters, { fields: parseFields('title:2,text'), group: r => r.version });

@@ -4,47 +4,69 @@ const $ = id => document.getElementById(id);
 const t = (key, fallback) => window.ponomarT?.(key) ?? fallback;
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const ui = () => document.documentElement.dataset.ui ?? 'en';
-const zh = () => ui() === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'; // one Chinese script at a time: they hold the same saints
+const zh = () => ui() === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'; // one Chinese script at a time: they hold the same texts
 
-const CHOICES = [['all'], ['ru', 'Русский'], ['cu', 'Церковнославянский'], ['en', 'English'], ['fr', 'Français'], ['el', 'Ελληνικά'], ['zh', '中文']];
-const groupsOf = choice => choice === 'all' ? ['ru', 'cu', 'en', 'fr', 'el', zh()] : [choice === 'zh' ? zh() : choice];
-const preferred = () => ui().startsWith('zh') ? [zh()] : ui() === 'ru' ? ['ru', 'cu'] : [ui()];
-const pageLang = group => group === 'cu' ? 'ru' : group;
-
-const params = new URLSearchParams(location.search);
-$('q').value = params.get('q') ?? '';
-let choice = params.get('in') ?? localStorage.getItem('ponomar-search-in') ?? 'all';
-if (!CHOICES.some(([c]) => c === choice)) choice = 'all';
-
-const options = (counts = {}) => {
-    $('in').innerHTML = CHOICES.map(([c, label]) => {
-        const n = groupsOf(c).reduce((a, g) => a + (counts[g] ?? 0), 0);
-        return `<option value="${c}">${esc(label ?? t('all-languages', 'All languages'))}${$('q').value.trim() ? ` (${n})` : ''}</option>`;
-    }).join('');
-    $('in').value = choice;
+const LANGUAGES = [['all'], ['ru', 'Русский'], ['cu', 'Церковнославянский'], ['en', 'English'], ['fr', 'Français'], ['el', 'Ελληνικά'], ['zh', '中文']];
+const pageLang = language => language === 'cu' ? 'ru' : language;
+const KINDS = {
+    saints: {
+        placeholder: ['search-saints', 'Saints and their lives…'],
+        languageOf: group => group,
+        link: (doc, language) => `lives.html?id=${doc.cid}&lang=${pageLang(language)}`,
+    },
+    bible: {
+        placeholder: ['search-bible', 'Bible text…'],
+        languageOf: version => ({ 'cu/ru': 'ru', 'zh/Hans': 'zh-Hans', 'zh/Hant': 'zh-Hant' })[version.split('/bible/')[0]] ?? version.split('/')[0],
+        link: doc => `lectionary.html?version=${encodeURIComponent(doc.version)}&book=${doc.book}&chapter=${doc.chapter}`,
+    },
 };
 
-const index = open(new URL('search/', location.href));
+const params = new URLSearchParams(location.search);
+const remembered = (key, valid, fallback) => [params.get(key), localStorage.getItem(`ponomar-search-${key}`)].find(v => valid(v)) ?? fallback;
+let kind = remembered('kind', v => v in KINDS, 'saints');
+let language = remembered('in', v => LANGUAGES.some(([l]) => l === v), 'all');
+$('q').value = params.get('q') ?? '';
+
+const indexes = {};
+const indexOf = k => indexes[k] ??= open(new URL(`search/${k}/`, location.href));
+const matchesLanguage = (l, wanted) => wanted === 'all' ? l !== (zh() === 'zh-Hans' ? 'zh-Hant' : 'zh-Hans') : l === (wanted === 'zh' ? zh() : wanted);
+const groupsFor = (ix, wanted) => ix.meta.groups.map(g => g.name).filter(g => matchesLanguage(KINDS[kind].languageOf(g), wanted));
+const preferred = ix => groupsFor(ix, ui().startsWith('zh') ? 'zh' : ui()).concat(ui() === 'ru' ? groupsFor(ix, 'cu') : []);
+
+function selectors(ix, counts = {}) {
+    $('kind').innerHTML = Object.keys(KINDS).map(k => `<option value="${k}">${esc(t(k, k))}</option>`).join('');
+    $('kind').value = kind;
+    $('in').innerHTML = LANGUAGES.map(([l, label]) => {
+        const n = ix ? groupsFor(ix, l).reduce((a, g) => a + (counts[g] ?? 0), 0) : 0;
+        return `<option value="${l}">${esc(label ?? t('all-languages', 'All languages'))}${$('q').value.trim() ? ` (${n})` : ''}</option>`;
+    }).join('');
+    $('in').value = language;
+    $('q').placeholder = t(...KINDS[kind].placeholder);
+}
+
 let latest = 0;
 async function run() {
     const query = $('q').value, ticket = ++latest;
-    history.replaceState(null, '', '?' + new URLSearchParams({ ...(query && { q: query }), ...(choice !== 'all' && { in: choice }) }));
-    const ix = await index;
+    history.replaceState(null, '', '?' + new URLSearchParams({ ...(query && { q: query }), kind, ...(language !== 'all' && { in: language }) }));
+    const ix = await indexOf(kind);
     const { total, hits, clauses, counts } = query.trim()
-        ? await ix.search(query, { prefixLast: true, snippetFields: ['text'], groups: groupsOf(choice), prefer: preferred() })
+        ? await ix.search(query, { prefixLast: true, snippetFields: ['text'], groups: groupsFor(ix, language), prefer: preferred(ix) })
         : { total: 0, hits: [], counts: {} };
     if (ticket !== latest) return;
-    options(counts);
+    selectors(ix, counts);
     $('status').textContent = !query.trim() ? '' : total ? `${t('found', 'Found')}: ${total}` : t('nothing-found', 'Nothing found.');
-    $('hits').innerHTML = hits.map(({ doc, snippet, group }) => `<li lang="${group === 'cu' ? 'cu' : pageLang(group)}">
-      <a href="lives.html?id=${doc.cid}&lang=${pageLang(group)}">${ix.highlight(doc.title, clauses)}</a>
-      ${snippet.includes('<mark>') ? `<p>${snippet}</p>` : ''}</li>`).join('');
+    $('hits').innerHTML = hits.map(({ doc, snippet, group }) => {
+        const l = KINDS[kind].languageOf(group);
+        return `<li lang="${l}"><a href="${KINDS[kind].link(doc, l)}">${ix.highlight(doc.title, clauses)}</a>
+          ${snippet.includes('<mark>') ? `<p>${snippet}</p>` : ''}</li>`;
+    }).join('');
 }
 
 const rerun = () => run().catch(console.error);
+const remember = (key, value) => { localStorage.setItem(`ponomar-search-${key}`, value); rerun(); };
 $('q').addEventListener('input', rerun);
-$('in').addEventListener('change', () => { choice = $('in').value; localStorage.setItem('ponomar-search-in', choice); rerun(); });
-document.addEventListener('ponomar:lang', () => { $('q').placeholder = t('search-saints', 'Saints and their lives…'); rerun(); });
-$('q').placeholder = t('search-saints', 'Saints and their lives…');
-options();
-if ($('q').value) rerun();
+$('kind').addEventListener('change', () => remember('kind', kind = $('kind').value));
+$('in').addEventListener('change', () => remember('in', language = $('in').value));
+document.addEventListener('ponomar:lang', rerun);
+selectors();
+rerun();
