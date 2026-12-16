@@ -106,7 +106,8 @@ figure.verse figcaption { font-family: var(--ui); clear: both; margin-top: .5rem
   grid-template-columns: minmax(0, 1fr);
 }
 .today-icon img { display: block; width: 7.5rem; border-radius: 2px; box-shadow: 0 1px 1px rgb(0 0 0 / .18), 0 6px 14px -6px rgb(0 0 0 / .35); }
-.today-date { margin: 0 0 .5rem; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--kinovar); font-weight: 700; }
+.today-date { margin: 0; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--kinovar); font-weight: 700; }
+.today-civil { margin: 0 0 .5rem; font-size: .85rem; color: var(--ink-2); }
 .today-cycle { margin: 0 0 .75rem; font-size: 1.1rem; }
 .today-saints { margin: 0 0 1rem; line-height: 1.45; }
 .today-saints a, .today-readings a { text-decoration-color: var(--rule); text-underline-offset: 3px; }

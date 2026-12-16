@@ -82,6 +82,12 @@
     <div><button class="btn btn-primary" type="submit"><span data-i18n="calculate">Calculate</span></button></div>
   </form>
   <h2 class="section-head" id="result-title"></h2>
+  <p class="calswitch" id="calswitch" hidden>
+    <select id="cal" aria-label="Calendar">
+      <option value="civil" data-i18n="civil-calendar">Civil (Gregorian) calendar</option>
+      <option value="julian" data-i18n="julian-calendar">Julian calendar</option>
+    </select>
+  </p>
   <div class="tablewrap"><table class="ptable" id="result"></table></div>
   <p class="note" id="note"></p>
 </main>

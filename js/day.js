@@ -104,7 +104,7 @@ export async function describe(ctx, date) {
         // the short format has the year in some languages (fr: %d/%m/%Y), not in others (en: %d %B)
         date: `${t[WEEKDAYS[date.dayOfWeek]]}, ${format(t.date_format_short, t, julian)}` +
             (t.date_format_short.includes('%Y') ? '' : ` ${date.year}`) + ` (${am})`,
-        civil: format(t.date_format_full, t, civil, date.dayOfWeek),
+        civil: format(t.date_format_full.replace(/^%A,?\s*/, ''), t, civil), // the weekday is already in `date`
         cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone ? `; ${t['tone' + p.tone]}` : '') : '',
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',

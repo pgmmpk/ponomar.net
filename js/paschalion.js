@@ -1,10 +1,12 @@
-// Paschalion (replaces paschalion.cgi): ?start=&stop=&mode=calc|typicon|compare, at most 100 years.
+// Paschalion (replaces paschalion.cgi): ?start=&stop=&mode=calc|typicon|compare, at most 100 years;
+// the comparison shows one calendar at a time, chosen in a dropdown (civil by default) and remembered.
 import * as P from './ponomar/index.js';
 
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const thisYear = new Date().getFullYear();
 const mode = ['calc', 'typicon', 'compare'].includes(q.get('mode')) ? q.get('mode') : 'calc';
+let julian = localStorage.getItem('ponomar-paschalion-cal') === 'julian';
 const MIN = mode === 'compare' ? 1583 : 313, MAX = mode === 'compare' ? 3000 : 9999;
 const clamp = y => Math.min(MAX, Math.max(MIN, y));
 const start = clamp(+q.get('start') || thisYear), stop = clamp(Math.min(start + 100, +q.get('stop') || start + 9));
@@ -12,6 +14,12 @@ const start = clamp(+q.get('start') || thisYear), stop = clamp(Math.min(start + 
 $('start').value = start;
 $('stop').value = stop;
 document.querySelector(`input[name=mode][value=${mode}]`).checked = true;
+$('cal').value = julian ? 'julian' : 'civil';
+$('cal').addEventListener('change', e => {
+    julian = e.target.value === 'julian';
+    localStorage.setItem('ponomar-paschalion-cal', e.target.value);
+    render();
+});
 
 function render() {
     const ui = document.documentElement.lang || 'en';
@@ -19,7 +27,7 @@ function render() {
     const md = new Intl.DateTimeFormat(ui, { month: 'long', day: 'numeric', timeZone: 'UTC' });
     const fmt = ({ year, month, day }) => md.format(Date.UTC(2001, month - 1, day)); // month and day names only
     const both = d => `${fmt(d)} <small>(${fmt(d.toGregorian())})</small>`;            // Julian (Gregorian)
-    const civil = d => `${fmt(d.toGregorian())} <small>(${fmt(d)})</small>`;           // Gregorian (Julian)
+    const one = d => fmt(julian ? d : d.toGregorian());                                  // the chosen calendar
     const time = jd => { const m = Math.floor(P.moment.hours(jd) * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 
     const cols = {
@@ -40,12 +48,13 @@ function render() {
                 `<span class="cu">${p.keyOfBoundaries}</span> <small>(${fmt(pascha)})</small>`]);
         } else {
             const a = P.getAstronomicalEaster(y);
-            const moment = jd => { const d = P.moment.day(jd); return `${fmt(d.toGregorian())}, ${time(jd)} <small>(${fmt(d)})</small>`; };
-            rows.push([y, moment(a.equinox), moment(a.fullMoon), civil(a.easter), civil(P.getGregorianEaster(y)), civil(pascha), civil(P.getPassover(y))]);
+            const moment = jd => `${one(P.moment.day(jd))}, ${time(jd)}`;
+            rows.push([y, moment(a.equinox), moment(a.fullMoon), ...[a.easter, P.getGregorianEaster(y), pascha, P.getPassover(y)].map(one)]);
         }
     }
     $('result-title').textContent = `${t('paschalion')} ${start}–${stop}`;
     $('note').innerHTML = t(`note-${mode}`);
+    $('calswitch').hidden = mode !== 'compare';
     $('result').innerHTML = `<thead><tr>${cols.map(c => `<th scope="col">${t(c)}</th>`).join('')}</tr></thead><tbody>` +
         rows.map(r => `<tr>${r.map((v, i) => i ? `<td>${v}</td>` : `<th scope="row">${v}</th>`).join('')}</tr>`).join('') + '</tbody>';
 }

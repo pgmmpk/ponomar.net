@@ -9,6 +9,7 @@ async function render() {
     const d = await describe(await load(lang), today());
     if (lang !== dataLang()) return; // switched meanwhile
     $('today-date').innerHTML = d.date;
+    $('today-civil').innerHTML = d.civil;
     $('today-cycle').innerHTML = d.cycle;
     $('today-saints').innerHTML = d.saints.join('; ');
     $('today-fasting').innerHTML = d.fasting;
