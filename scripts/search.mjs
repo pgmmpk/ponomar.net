@@ -1,0 +1,54 @@
+// Search index of saints, all languages in one (hayfind groups), after build.mjs: _site/search/.
+// Usage: node scripts/search.mjs [path/to/ponomar.js] [path/to/ponomar-data] [path/to/hayfind]
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname, out = join(root, '_site');
+const pjs = resolve(process.argv[2] ?? join(root, '../ponomar.js'));
+const data = resolve(process.argv[3] ?? join(pjs, 'ponomar'), 'Ponomar/languages');
+const hayfind = resolve(process.argv[4] ?? join(root, '../hayfind'));
+
+globalThis.DOMParser = (await import(join(pjs, 'node_modules/@xmldom/xmldom/lib/index.js'))).DOMParser;
+const { readSaint, JDate } = await import(join(pjs, 'src/index.js'));
+const { DatabaseFs } = await import(join(pjs, 'src/DatabaseFs.js'));
+const { build, parseFields, mixed } = await import(join(hayfind, 'src/index.js'));
+
+
+const GROUPS = { ru: 'cu/ru', en: 'en', fr: 'fr', el: 'el', 'zh-Hans': 'zh/Hans', 'zh-Hant': 'zh/Hant' };
+const now = new Date(), today = JDate.fromGregorian({ year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() });
+const plain = html => html.replace(/<\/?(sup|sub|i|b|em|strong|span|a|small)\b[^>]*>/gi, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const onSite = lang => Object.keys(JSON.parse(readFileSync(join(out, 'db', lang.replace('/', '-'), 'lives.json'), 'utf8')));
+const saintsOf = (lang, cids = onSite(lang)) => {
+    const db = new DatabaseFs(data).lang(lang);
+    return cids.map(cid => ({ cid, saint: readSaint(db, today, cid) })).filter(({ saint }) => saint?.name?.Nominative);
+};
+
+const records = [], names = new Map(); // cid → its names in every language, so any of them finds the saint
+const nameOf = (cid, name) => names.set(cid, [...(names.get(cid) ?? []), plain(name)]);
+for (const [group, lang] of Object.entries(GROUPS)) {
+    for (const { cid, saint } of saintsOf(lang)) {
+        nameOf(cid, saint.name.Nominative);
+        records.push({ cid, group, title: plain(saint.name.Nominative), text: plain(saint.life?.Text ?? '') });
+    }
+}
+const HYMN = /<(TROPARION|KONTAKION)\b[^>]*>([\s\S]*?)<\/\1>/g;
+const cuLives = readdirSync(join(data, 'cu/xml/lives')).map(f => f.replace('.xml', '').replace(/^0(?=\d$)/, ''));
+for (const { cid, saint } of saintsOf('cu', cuLives)) {
+    nameOf(cid, saint.name.Nominative);
+    const file = join(data, 'cu/xml/lives', cid.padStart(2, '0') + '.xml');
+    const hymns = [...readFileSync(file, 'utf8').matchAll(HYMN)].map(m => plain(m[2]));
+    if (hymns.length) records.push({ cid, group: 'cu', title: plain(saint.name.Nominative), text: hymns.join(' ¶ ') });
+}
+for (const r of records) r.names = [...new Set(names.get(r.cid))].join(' · ');
+
+const t = performance.now();
+const files = build(records, {
+    lang: mixed, fields: parseFields('title:3,text,names:2'), group: r => r.group, store: ['cid', 'title', 'text'],
+});
+for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(out, 'search', path)), { recursive: true });
+    writeFileSync(join(out, 'search', path), content);
+}
+const mb = Object.values(files).reduce((a, c) => a + Buffer.byteLength(c), 0) / 1e6;
+const counts = Object.entries(Object.groupBy(records, r => r.group)).map(([g, rs]) => `${g} ${rs.length}`).join(', ');
+console.log(`search: ${records.length} records (${counts}), ${Object.keys(files).length} files, ${mb.toFixed(1)} MB, ${((performance.now() - t) / 1000).toFixed(1)} s`);

@@ -1,6 +1,6 @@
 // Builds the site into _site/: the repo's pages, ponomar.js for the browser, and one
 // data split into small chunks per language (js/chunks.js).
-// Usage: node scripts/build.mjs [path/to/ponomar.js] [path/to/ponomar-data]
+// Usage: node scripts/build.mjs [path/to/ponomar.js] [path/to/ponomar-data] [path/to/hayfind]
 //   ponomar.js (code) defaults to ../ponomar.js; the data (a typiconman/ponomar checkout)
 //   defaults to ponomar.js's own data submodule.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,13 +10,14 @@ import { chunkOf } from '../js/chunks.js';
 const root = new URL('..', import.meta.url).pathname;
 const pjs = process.argv[2] ?? join(root, '../ponomar.js');
 const data = join(process.argv[3] ?? join(pjs, 'ponomar'), 'Ponomar/languages');
+const hayfind = process.argv[4] ?? join(root, '../hayfind');
 const out = join(root, '_site');
 const LANGS = ['en', 'fr', 'cu/ru', 'zh/Hans', 'zh/Hant', 'el'];
 
 rmSync(out, { recursive: true, force: true });
 for (const f of readdirSync(root)) {
     if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data',
-        'cu-md-sandbox', 'english-md', 'README.md'].includes(f)) {
+        'cu-md-sandbox', 'english-md', 'hayfind', 'README.md'].includes(f)) {
         cpSync(join(root, f), join(out, f), { recursive: true });
     }
 }
@@ -28,6 +29,8 @@ for (const f of readdirSync(join(pjs, 'src'))) {
         cpSync(join(pjs, 'src', f), join(out, 'js/ponomar', f));
     }
 }
+
+cpSync(join(hayfind, 'src'), join(out, 'js/hayfind'), { recursive: true }); // search (scripts/search.mjs builds its index)
 
 const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap(e =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]) : [];

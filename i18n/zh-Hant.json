@@ -135,5 +135,11 @@
  "icons-ponomar": "聖像 — 波諾馬里",
  "icons": "聖像",
  "life-of-the-saint": "聖人傳記",
- "no-icons": "暫無此聖人的聖像。"
+ "no-icons": "暫無此聖人的聖像。",
+ "search": "搜尋",
+ "search-ponomar": "搜尋 — 波諾馬里",
+ "search-saints": "聖人及其生平…",
+ "found": "找到",
+ "nothing-found": "沒有找到結果。",
+ "all-languages": "所有語言"
 }

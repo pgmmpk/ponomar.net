@@ -58,11 +58,16 @@ jobs:
         with:
           repository: typiconman/english-md
           path: english-md
+      - uses: actions/checkout@v7
+        with:
+          repository: pgmmpk/hayfind
+          path: hayfind
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci --prefix ponomar.js
-      - run: node scripts/build.mjs ponomar.js ponomar-data
+      - run: node scripts/build.mjs ponomar.js ponomar-data hayfind
+      - run: node scripts/search.mjs ponomar.js ponomar-data hayfind
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

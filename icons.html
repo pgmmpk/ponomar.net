@@ -29,11 +29,14 @@
 <header class="masthead">
   <div class="masthead-in">
     <a class="brand" href="index.html"><span data-i18n="ponomar">Ponomar</span></a>
-    <nav class="topnav" aria-label="Main">
+    <a class="search-icon" href="search.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="visually-hidden" data-i18n="search">Search</span></a>
+    <button class="burger" popovertarget="topnav" aria-label="Menu">☰</button>
+    <nav class="topnav" id="topnav" aria-label="Main" popover>
       <a href="maktabah/index.html"><span data-i18n="library">Library</span></a>
       <a href="menologion.html"><span data-i18n="menologion">Menologion</span></a>
       <a href="lectionary.html"><span data-i18n="lectionary">Lectionary</span></a>
       <a href="https://sci.ponomar.net/"><span data-i18n="church-slavonic">Church Slavonic</span></a>
+      <a href="search.html"><span data-i18n="search">Search</span></a>
     </nav>
     <select class="lang-switch" data-lang-select aria-label="Language">
       <option value="en" lang="en">English</option>

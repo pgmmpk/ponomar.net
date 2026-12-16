@@ -135,5 +135,11 @@
  "icons-ponomar": "Icons — Ponomar",
  "icons": "Icons",
  "life-of-the-saint": "Life of the saint",
- "no-icons": "There are no icons of this saint yet."
+ "no-icons": "There are no icons of this saint yet.",
+ "search": "Search",
+ "search-ponomar": "Search — Ponomar",
+ "search-saints": "Saints and their lives…",
+ "found": "Found",
+ "nothing-found": "Nothing found.",
+ "all-languages": "All languages"
 }
