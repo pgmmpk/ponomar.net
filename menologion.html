@@ -61,16 +61,14 @@
       <button type="button" class="btn btn-ghost" id="cal-next" aria-label="Next month">→</button>
     </div>
     <table class="month" id="cal"></table>
-  </aside>
-  <h1 id="date"></h1>
-  <p class="civil" id="civil"></p>
-  <nav class="daynav" aria-label="Dates">
-    <a class="btn btn-ghost" id="prev" href="#">← <span data-i18n="previous-day">Previous day</span></a>
     <a class="btn btn-ghost" href="menologion.html"><span data-i18n="today">Today</span></a>
-    <a class="btn btn-ghost" id="next" href="#"><span data-i18n="next-day">Next day</span> →</a>
-    <a class="btn btn-ghost" id="prev-year" href="#"><span data-i18n="same-date-last-year">Same date last year</span></a>
-    <a class="btn btn-ghost" id="next-year" href="#"><span data-i18n="same-date-next-year">Same date next year</span></a>
-  </nav>
+  </aside>
+  <div class="dayhead">
+    <a class="btn btn-ghost" id="prev" href="#"><span aria-hidden="true">‹</span><span class="visually-hidden" data-i18n="previous-day">Previous day</span></a>
+    <h1 id="date"></h1>
+    <a class="btn btn-ghost" id="next" href="#"><span aria-hidden="true">›</span><span class="visually-hidden" data-i18n="next-day">Next day</span></a>
+  </div>
+  <p class="civil" id="civil"></p>
 
   <p id="cycle"></p>
   <dl class="today-meta">

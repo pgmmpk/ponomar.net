@@ -109,7 +109,7 @@ export async function describe(ctx, date) {
     return {
         date: `${longDate(date, civil, true)} (${am})`,
         civil: longDate(civil, civil),
-        cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone ? `; ${t['tone' + p.tone]}` : '') : '',
+        cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}</b>` + (p.tone > 0 ? `; ${t['tone' + p.tone]}` : '') : '',
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',
         readings, icon,

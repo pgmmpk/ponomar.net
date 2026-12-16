@@ -20,9 +20,6 @@ function dateOf(search) {
 let date = dateOf(location.search);
 let cal = { year: date.year, month: date.month }; // the month shown beside the day
 
-/** Same date in another year (Julian Feb 29 → Feb 28). */
-const sameDate = (d, years) => new JDate({ year: d.year + years, month: d.month, day: d.month === 2 && d.day === 29 ? 28 : d.day });
-
 function sun() {
     let loc = null;
     try { loc = JSON.parse(localStorage.getItem('ponomar-location')); } catch {}
@@ -57,8 +54,6 @@ function show(d) {
     date = d;
     $('prev').href = link(d.add(-1));
     $('next').href = link(d.add(1));
-    $('prev-year').href = link(sameDate(d, -1));
-    $('next-year').href = link(sameDate(d, 1));
     sun();
     render().catch(e => { $('date').textContent = '—'; console.error(e); });
     cal = { year: d.year, month: d.month };
