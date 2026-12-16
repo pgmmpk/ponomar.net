@@ -43,8 +43,8 @@ const cache = {};
 export function load(lang) {
     return cache[lang] ??= (async () => {
         const engine = new ChunkEngine(lang);
-        const { '#t': t, '#books': books, '#icons': icons } = await engine.load('core');
-        return { lang, engine, db: new Database(engine).lang(lang), t, books, icons };
+        const { '#t': t, '#books': books, '#icons': icons, '#lives': lives } = await engine.load('core');
+        return { lang, engine, db: new Database(engine).lang(lang), t, books, icons, lives: new Set(lives) };
     })();
 }
 
@@ -78,7 +78,7 @@ function longDate(date, civil, weekday = false) {
 
 /** Everything shown for one Julian date, as HTML-ready strings. */
 export async function describe(ctx, date) {
-    const { lang, t, books, icons } = ctx;
+    const { lang, t, books, icons, lives } = ctx;
     const p = await compute(ctx, date);
     const civil = date.toGregorian();
     const am = date.year + (date.month >= 9 ? 5509 : 5508);
@@ -88,7 +88,8 @@ export async function describe(ctx, date) {
     const saintHtml = s => {
         const rank = Number(s.type) || 0;
         const sign = SIGNS[Math.min(rank, 8)];
-        const name = `<a href="${new URL('lives.html?id=' + s.cid, base)}">${s.name?.Nominative ?? s.cid}</a>`;
+        const text = s.name?.Nominative ?? s.cid;
+        const name = lives.has(s.cid) || iconOf(ctx, s.cid) ? `<a href="${new URL('lives.html?id=' + s.cid, base)}">${text}</a>` : text;
         return (sign ? `<span class="typikon${rank >= 3 ? ' red' : ''}">${sign}</span> ` : '') +
             (rank >= 4 ? `<b>${name}</b>` : rank >= 2 ? `<i>${name}</i>` : name);
     };

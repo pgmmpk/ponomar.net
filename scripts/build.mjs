@@ -37,7 +37,7 @@ const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).
 
 // Everything Database reads (see ponomar.js src/Database.js), at every level of the language path,
 // split into chunks (js/chunks.js). The core chunk also carries the language's wording ("#t"),
-// the Bible short names ("#books") and the saints that have icons ("#icons").
+// the Bible short names ("#books"), the saints that have icons ("#icons") and those with a life ("#lives"): only saints with either get a link.
 const NEEDED = /^xml\/(\d\d\/\d\d|triodion\/\d+|pentecostarion\/\d+|lives\/\d+|Commands\/(Fasting|DivineLiturgy))\.xml$/;
 const bible = readFileSync(join(data, 'xml/bible.xml'), 'utf8');
 const locales = JSON.parse(readFileSync(join(root, 'scripts/locales.json'), 'utf8'));
@@ -68,7 +68,7 @@ for (const lang of LANGS) {
     }
     // Lives go into the chunks of the days that name them; lives.json says where each saint is
     // (the first such chunk), for the lives of saints page.
-    const where = {};
+    const where = {}, lives = new Set();
     for (const [c, chunk] of Object.entries(chunks)) {
         if (c === 'core') continue;
         const cids = Object.values(chunk).flatMap(t => [...t.matchAll(/CId="(\d+)"/g)].map(m => m[1]));
@@ -77,12 +77,14 @@ for (const lang of LANGS) {
             for (const prefix of prefixes) {
                 const path = join(prefix, 'xml/lives', cid.padStart(2, '0') + '.xml');
                 if (files[path]) chunk[path] = files[path];
+                if (files[path]?.includes('<LIFE')) lives.add(cid);
             }
         }
     }
     const version = bible.split('<BIBLE ').find(b => b.startsWith(`Id="${lang}/bible/`)) ?? '';
     chunks.core['#t'] = locales[lang];
     chunks.core['#icons'] = icons;
+    chunks.core['#lives'] = [...lives];
     chunks.core['#books'] = Object.fromEntries([...version.matchAll(/<BOOK Id="([^"]+)"[^>]*? Short="([^"]*)"/g)].map(m => [m[1], m[2]]));
     const dir = join(out, 'db', lang.replace('/', '-'));
     mkdirSync(dir, { recursive: true });
