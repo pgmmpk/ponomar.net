@@ -55,7 +55,7 @@ export function buildLibrary(data, out, page) {
             const [prev, next] = [chapters[i - 1], chapters[i + 1]];
             render(`${b.id}/${c.file}.html`, `${c.name} — ${title}`, `
 <main id="main" class="chapter">
-  <p class="crumbs"><a href="index.html#contents">${both(b.title)}: ${t('contents', 'Contents')}</a></p>
+  <p class="crumbs"><a href="index.html#contents">← ${both(b.title)}</a></p>
   <article class="text" lang="${c.lang}">
     <h1 class="chapter-title">${esc(c.name)}</h1>
     <div class="${textClass(c.lang)}">
