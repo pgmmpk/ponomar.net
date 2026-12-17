@@ -154,5 +154,15 @@
  "find-a-book": "Trouver un livre",
  "no-book-matches": "Aucun livre ne correspond. Essayez un mot plus court.",
  "texts-on-github": "Textes sur GitHub",
- "report-an-error": "Signaler une erreur"
+ "report-an-error": "Signaler une erreur",
+ "reading-settings": "Réglages de lecture",
+ "text-size": "Taille du texte",
+ "typeface": "Police",
+ "theme": "Thème",
+ "theme-light": "Clair",
+ "theme-sepia": "Sépia",
+ "theme-dark": "Sombre",
+ "page-numbers": "Numéros de page",
+ "pages-shown": "Affichés",
+ "pages-hidden": "Masqués"
 }

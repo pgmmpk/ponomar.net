@@ -15,6 +15,9 @@
   d.dataset.ui = d.lang = l;
   if (l !== "en") d.dataset.i18nPending = "";
   if (s.theme) d.dataset.theme = s.theme;
+  if (s.size) d.style.setProperty("--text-size", s.size + "px"); // the reading settings, js/reader.js
+  for (const k of ["cu", "en"]) if (s["face-" + k]) d.style.setProperty(`--${k}-face`, `"${s["face-" + k]}"`);
+  if (s.pages) d.dataset.pages = s.pages;
 }
 </script>
 <link rel="preconnect" href="https://sci.ponomar.net" crossorigin>

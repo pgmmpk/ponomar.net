@@ -154,5 +154,15 @@
  "find-a-book": "查找書籍",
  "no-book-matches": "沒有符合的書籍。請嘗試更短的詞。",
  "texts-on-github": "GitHub 上的文本",
- "report-an-error": "回報錯誤"
+ "report-an-error": "回報錯誤",
+ "reading-settings": "閱讀設定",
+ "text-size": "字號",
+ "typeface": "字體",
+ "theme": "主題",
+ "theme-light": "淺色",
+ "theme-sepia": "棕褐色",
+ "theme-dark": "深色",
+ "page-numbers": "頁碼",
+ "pages-shown": "顯示",
+ "pages-hidden": "隱藏"
 }

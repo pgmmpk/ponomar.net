@@ -437,6 +437,22 @@ button.btn { cursor: pointer; }
 [data-l10n="ru"], html[data-ui="ru"] [data-l10n="en"] { display: none; }
 html[data-ui="ru"] [data-l10n="ru"] { display: inline; }
 .crumbs { margin: .6rem 0 1rem; font-size: .9rem; color: var(--ink-3); a { color: var(--ink-2); } }
+html[data-pages="hidden"] .chapter .pg { display: none; }
+.chapter .crumbs { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.aa { font: 600 1rem/1 Georgia, serif; color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .3rem .55rem; cursor: pointer; }
+.reader-settings {
+  position: fixed; inset: 3.5rem 1rem auto auto; margin: 0;
+  @supports (position-area: bottom) { inset: auto; margin: .4rem 0; position-area: bottom span-left; position-try-fallbacks: flip-block; }
+  width: min(20rem, 92vw); padding: .75rem 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); font-size: .9rem;
+  p { margin: 0 0 .6rem; display: flex; align-items: center; gap: .5rem; span { flex: 1; } }
+  button { font: inherit; background: none; border: 1px solid var(--rule); border-radius: 3px; padding: .2rem .5rem; cursor: pointer; }
+  output { min-width: 2ch; text-align: center; }
+  fieldset { border: 0; margin: 0 0 .5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+  legend { color: var(--ink-3); margin-bottom: .2rem; padding: 0; }
+  label { display: flex; align-items: center; gap: .3rem; cursor: pointer; }
+  label span[style] { font-size: 1.3rem; }
+}
 .btn .ext { font-weight: normal; color: var(--ink-3); }
 
 .library {
@@ -511,9 +527,9 @@ html[data-ui="ru"] [data-l10n="ru"] { display: inline; }
 }
 
 .chapter {
-  --cu-size: 22px; --measure: 34em;
+  --cu-size: var(--text-size, 22px); --measure: 34em;
   .text { max-width: var(--measure); margin: 0 auto; font-size: var(--cu-size); line-height: 1.55; background: var(--paper); padding: 1rem 1.5rem 2rem; }
-  .text:not([lang="cu"]) { --cu-face: "EBGaramond"; }
+  .text:not([lang="cu"]) { --cu-face: var(--en-face, "EBGaramond"); }
   .body { font-family: var(--cu-face), "EBGaramond", Georgia, serif; }
   .chapter-title {
     margin: 1rem 0 1.4rem; text-align: center; font-family: var(--ui); font-weight: 600; color: var(--kinovar); font-size: 1.1em; line-height: 1.25; text-wrap: balance;

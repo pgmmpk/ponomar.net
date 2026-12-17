@@ -154,5 +154,15 @@
  "find-a-book": "Εύρεση βιβλίου",
  "no-book-matches": "Δεν βρέθηκε βιβλίο. Δοκιμάστε μια συντομότερη λέξη.",
  "texts-on-github": "Κείμενα στο GitHub",
- "report-an-error": "Αναφορά σφάλματος"
+ "report-an-error": "Αναφορά σφάλματος",
+ "reading-settings": "Ρυθμίσεις ανάγνωσης",
+ "text-size": "Μέγεθος κειμένου",
+ "typeface": "Γραμματοσειρά",
+ "theme": "Θέμα",
+ "theme-light": "Φωτεινό",
+ "theme-sepia": "Σέπια",
+ "theme-dark": "Σκοτεινό",
+ "page-numbers": "Αριθμοί σελίδων",
+ "pages-shown": "Εμφάνιση",
+ "pages-hidden": "Απόκρυψη"
 }

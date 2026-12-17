@@ -154,5 +154,15 @@
  "find-a-book": "Find a book",
  "no-book-matches": "No book matches. Try a shorter word.",
  "texts-on-github": "Texts on GitHub",
- "report-an-error": "Report an error"
+ "report-an-error": "Report an error",
+ "reading-settings": "Reading settings",
+ "text-size": "Text size",
+ "typeface": "Typeface",
+ "theme": "Theme",
+ "theme-light": "Light",
+ "theme-sepia": "Sepia",
+ "theme-dark": "Dark",
+ "page-numbers": "Page numbers",
+ "pages-shown": "Shown",
+ "pages-hidden": "Hidden"
 }
