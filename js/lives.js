@@ -5,21 +5,31 @@ import { dataLang, iconOf, life, load, lowerFirst, today } from './day.js';
 const $ = id => document.getElementById(id);
 const cid = new URLSearchParams(location.search).get('id') ?? '';
 
-const MISSPELT_BOOKS = { Sirachs: 'Sirach', Mat: 'Mt', Phil: 'Philip', Isiah: 'Isa' }; // in some lives' links
-/** The old site's Bible links (href="bible=Lk#1:31-33,2:21") as lectionary links. */
-const bibleLink = href => href.trim().replace(/^bible=([^#]+)#?(.*)$/, (_, book, reading) =>
-    `lectionary.html?book=${MISSPELT_BOOKS[book] ?? book}` + (reading ? `&reading=${encodeURIComponent(reading)}` : ''));
+const MISSPELT_BOOKS = { Sirachs: 'Sirach', Mat: 'Mt', Phil: 'Philip', Isiah: 'Isa', Isaiah: 'Isa' }; // in some lives' links
+const TAGS = new Set(['P', 'BR', 'I', 'B', 'SUP', 'A', 'UL', 'OL', 'LI', 'H3']); // all the lives use
 
-/** The life text is HTML from the data repo: drop anything that could run code; Bible links to the lectionary. */
+/** The old site's links: Bible (bible=Lk#1:31-33, also bibe= or bare Lk#2:25) to the lectionary,
+ *  another saint (com=, comm=, commemoration=<CId>) to his life; null for anything else. */
+function link(href) {
+    const h = href.replace(/^\W+|\W+$/g, ''); // stray quotes and marks: »bible=…", ; bible=…
+    const bible = h.match(/^(?:bibl?e=)?(\w+)(?:#(.*))?$/);
+    if (bible && (h.includes('=') || h.includes('#'))) {
+        const [, book, reading] = bible;
+        return `lectionary.html?book=${MISSPELT_BOOKS[book] ?? book}` + (reading ? `&reading=${encodeURIComponent(reading)}` : '');
+    }
+    const saint = h.match(/^comm?(?:emoration)?=(\d+)$/);
+    return saint ? `lives.html?id=${saint[1]}` : null;
+}
+
+/** The life text is HTML from the data repo: only the tags above, no attributes but our links. */
 function clean(text) {
     if (!/<[a-z]/i.test(text)) return Object.assign(document.createElement('p'), { textContent: text }).outerHTML;
     const doc = new DOMParser().parseFromString(text, 'text/html');
-    doc.querySelectorAll('script, style, iframe, object, embed, form, link, meta').forEach(e => e.remove());
     for (const e of doc.body.querySelectorAll('*')) {
-        for (const a of [...e.attributes]) {
-            if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
-            else if (a.name === 'href' && /^\s*bible=/.test(a.value)) a.value = bibleLink(a.value);
-        }
+        const href = e.tagName === 'A' && link(e.getAttribute('href') ?? '');
+        if (!TAGS.has(e.tagName) || (e.tagName === 'A' && !href)) { e.replaceWith(...e.childNodes); continue; }
+        for (const a of [...e.attributes]) e.removeAttribute(a.name);
+        if (href) e.setAttribute('href', href);
     }
     return doc.body.innerHTML;
 }
