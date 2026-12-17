@@ -5,27 +5,32 @@
 [hidden] { display: none !important; }
 
 :root {
-  --kinovar: #cc0803;
-  --ink: #1e1c1a;
-  --ink-2: #5c5852;
-  --ink-3: #706c65;
-  --paper: #ffffff;
-  --stone: #eef0eb;
-  --rule: #d8dbd3;
-  --binding: #1f3a32;
-  --binding-2: #2d5245;
-  --on-binding: #f2efe6;
-  --gilt: #a98236;
-  --focus: #2e6be6;
-  --primary: var(--binding);       /* primary buttons */
-  --on-primary: var(--on-binding);
+  /* light and dark in one: light-dark() follows color-scheme, which is the device's setting
+     unless the reader chose a theme (data-theme, from the header menu) */
+  --kinovar: light-dark(#cc0803, #ff6f5c);
+  --ink: light-dark(#1e1c1a, #e7e3da);
+  --ink-2: light-dark(#5c5852, #b2ada3);
+  --ink-3: light-dark(#706c65, #8d8982);
+  --paper: light-dark(#ffffff, #17191a);
+  --stone: light-dark(#eef0eb, #202325);
+  --rule: light-dark(#d8dbd3, #34383a);
+  --binding: light-dark(#1f3a32, #10201b);
+  --binding-2: light-dark(#2d5245, #9cc8b4);
+  --on-binding: light-dark(#f2efe6, #e7e3da);
+  --gilt: light-dark(#a98236, #d1ac5f);
+  --focus: light-dark(#2e6be6, #8db2ff);
+  --primary: light-dark(var(--binding), var(--binding-2));       /* primary buttons */
+  --on-primary: light-dark(var(--on-binding), var(--binding));
   --primary-hover: var(--binding-2);
   --shadow: 0 1px 1px rgb(0 0 0 / .18), 0 6px 14px -6px rgb(0 0 0 / .35);
   --ui: Arial, Verdana, Helvetica, sans-serif;
   --cu-face: "Triodion";
-  color-scheme: light;
+  color-scheme: light dark;
 
+  &[data-theme="light"] { color-scheme: light; }
+  &[data-theme="dark"] { color-scheme: dark; }
   &[data-theme="sepia"] {
+    color-scheme: light;
     --paper: #f5eedc;
     --stone: #ebe2cb;
     --ink: #3a2e22;
@@ -33,25 +38,6 @@
     --ink-3: #706351;
     --rule: #d9cdb1;
     --kinovar: #b30d06;
-  }
-
-  &[data-theme="dark"] {
-    --paper: #17191a;
-    --stone: #202325;
-    --ink: #e7e3da;
-    --ink-2: #b2ada3;
-    --ink-3: #8d8982;
-    --rule: #34383a;
-    --kinovar: #ff6f5c;
-    --binding: #10201b;
-    --binding-2: #9cc8b4;
-    --on-binding: #e7e3da;
-    --gilt: #d1ac5f;
-    --focus: #8db2ff;
-    --primary: var(--binding-2);
-    --on-primary: var(--binding);
-    --primary-hover: var(--binding-2);
-    color-scheme: dark;
   }
 }
 
@@ -108,11 +94,29 @@ html[data-i18n-pending] [data-i18n] { visibility: hidden; } /* until js/lang.js 
   order: 4; font: inherit; font-size: 1.4rem; line-height: 1; color: inherit; background: none; border: 0; padding: .1rem .3rem; cursor: pointer;
   @media (min-width: 720px) { display: none; }
 }
-.lang-switch {
-  margin-left: auto; font: inherit; font-size: .8rem; font-weight: 600; color: inherit; background: transparent;
-  border: 1px solid currentColor; border-radius: 3px; padding: .2em .4em; min-height: 28px; opacity: .9; cursor: pointer;
-  option { color: var(--ink); background: var(--paper); }
+.theme-button {
+  display: flex; padding: .2rem; color: inherit; background: none; border: 0; cursor: pointer; opacity: .9;
+  &:hover { opacity: 1; }
+  .ti { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: none; }
 }
+html:not([data-theme]) .ti-auto, html[data-theme="light"] .ti-light, html[data-theme="sepia"] .ti-sepia, html[data-theme="dark"] .ti-dark { display: block; }
+.header-menu {
+  position: fixed; inset: 3.2rem 1rem auto auto; margin: 0;
+  @supports (position-area: bottom) { inset: auto; margin: .4rem 0; position-area: bottom span-left; }
+  padding: .4rem 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); font-size: .9rem;
+  label { display: flex; align-items: center; gap: .5rem; padding: .35rem 1rem; cursor: pointer; &:hover { background: var(--stone); } }
+}
+.lang-button {
+  margin-left: auto; font: inherit; font-size: .8rem; font-weight: 600; color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 3px; padding: .2em .5em; min-height: 28px; min-width: 2.6em; opacity: .9; cursor: pointer;
+  &:hover { opacity: 1; }
+  &::before { content: "EN"; } /* the current language, from <html data-ui> (set before the first paint) */
+}
+html[data-ui="fr"] .lang-button::before { content: "FR"; }
+html[data-ui="ru"] .lang-button::before { content: "RU"; }
+html[data-ui="el"] .lang-button::before { content: "EL"; }
+html[data-ui="zh-Hans"] .lang-button::before { content: "简"; }
+html[data-ui="zh-Hant"] .lang-button::before { content: "繁"; }
 
 /* ── page ─────────────────────────────────────────────────────────────── */
 main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
