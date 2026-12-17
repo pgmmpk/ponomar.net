@@ -117,7 +117,6 @@ html[data-ui="ru"] .lang-button::before { content: "RU"; }
 html[data-ui="el"] .lang-button::before { content: "EL"; }
 html[data-ui="zh-Hans"] .lang-button::before { content: "简"; }
 html[data-ui="zh-Hant"] .lang-button::before { content: "繁"; }
-}
 
 /* ── page ─────────────────────────────────────────────────────────────── */
 main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
