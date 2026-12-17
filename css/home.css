@@ -430,6 +430,7 @@ button.btn { cursor: pointer; }
     p { margin: .2rem 0 0; }
   }
   mark { background: color-mix(in srgb, var(--gilt) 40%, transparent); color: inherit; }
+  .book { color: var(--ink-3); font-size: .9rem; font-family: var(--ui); }
 }
 
 /* ── the libraries (scripts/library.mjs): shelf, book, chapter ─────────── */

@@ -18,6 +18,10 @@ const KINDS = {
         link: (doc, language, marked) => `lectionary.html?version=${encodeURIComponent(doc.version)}&book=${doc.book}&chapter=${doc.chapter}` +
             (marked.includes('<mark>') ? `#v${doc.chapter}-${[...marked.split('<mark>')[0].matchAll(/\[(\d+)/g)].at(-1)?.[1] ?? 1}` : ''), // [n] starts verse n
     },
+    library: { // the found word: the browser scrolls to it (a text fragment)
+        languageOf: group => group,
+        link: (doc, language, snippet) => doc.url + (snippet.match(/<mark>([^<]+)<\/mark>/) ? `#:~:text=${encodeURIComponent(snippet.match(/<mark>([^<]+)<\/mark>/)[1])}` : ''),
+    },
 };
 
 const params = new URLSearchParams(location.search);
@@ -56,7 +60,8 @@ async function run() {
     $('status').textContent = !query.trim() ? '' : total ? `${t('found', 'Found')}: ${total}` : t('nothing-found', 'Nothing found.');
     $('hits').innerHTML = hits.map(({ doc, snippet, group }) => {
         const l = KINDS[kind].languageOf(group);
-        return `<li lang="${l}"><a href="${KINDS[kind].link(doc, l, kind === 'bible' ? ix.highlight(doc.text, clauses) : '')}">${ix.highlight(doc.title, clauses)}</a>
+        const marked = kind === 'bible' ? ix.highlight(doc.text, clauses) : kind === 'library' ? snippet : '';
+        return `<li lang="${l}"><a href="${KINDS[kind].link(doc, l, marked)}">${ix.highlight(doc.title, clauses)}</a>${doc.book ? ` <span class="book">${esc(doc.book)}</span>` : ''}
           ${snippet.includes('<mark>') ? `<p>${snippet}</p>` : ''}</li>`;
     }).join('');
 }
