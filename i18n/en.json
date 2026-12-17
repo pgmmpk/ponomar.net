@@ -5,8 +5,6 @@
  "menologion": "Menologion",
  "lectionary": "Lectionary",
  "church-slavonic": "Church Slavonic",
- "we-are-moving-to-a": "We are moving to a new server.",
- "in-the-coming-days-you": "In the coming days you may notice temporary downtime or missing pages. Thank you for your patience.",
  "the-ponomar-project": "The Ponomar Project",
  "orthodox-liturgy-at-your-fingertips": "Orthodox liturgy at your fingertips: the service books in Unicode, the perpetual calendar of feasts, saints and readings, and free tools for working with Church Slavonic.",
  "psalm-150-1-sung-at": "Psalm 150:1, sung at Matins",
@@ -165,5 +163,7 @@
  "page-numbers": "Page numbers",
  "pages-shown": "Shown",
  "pages-hidden": "Hidden",
- "theme-auto": "Automatic"
+ "theme-auto": "Automatic",
+ "this-is-a-demo-site": "This is a demo site.",
+ "it-explores-ideas-for": "It explores ideas for a new look and feel of the Ponomar Project."
 }

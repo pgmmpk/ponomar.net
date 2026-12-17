@@ -5,8 +5,6 @@
  "menologion": "月书",
  "lectionary": "经课",
  "church-slavonic": "教会斯拉夫语",
- "we-are-moving-to-a": "本站正在迁往新服务器。",
- "in-the-coming-days-you": "近日内网站可能暂时无法访问，或有部分页面缺失。感谢您的耐心。",
  "the-ponomar-project": "波诺马里项目",
  "orthodox-liturgy-at-your-fingertips": "东正教礼仪触手可及：Unicode 版礼仪书籍，涵盖节期、圣人与经课的永久教历，以及处理教会斯拉夫语的免费工具。",
  "psalm-150-1-sung-at": "圣咏 150:1，于晨时课中咏唱",
@@ -165,5 +163,7 @@
  "page-numbers": "页码",
  "pages-shown": "显示",
  "pages-hidden": "隐藏",
- "theme-auto": "自动"
+ "theme-auto": "自动",
+ "this-is-a-demo-site": "这是一个演示网站。",
+ "it-explores-ideas-for": "这里探索波诺马里项目外观与使用体验的新构想。"
 }

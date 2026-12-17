@@ -5,8 +5,6 @@
  "menologion": "月書",
  "lectionary": "經課",
  "church-slavonic": "教會斯拉夫語",
- "we-are-moving-to-a": "本站正在遷往新伺服器。",
- "in-the-coming-days-you": "近日內網站可能暫時無法存取，或有部分頁面缺失。感謝您的耐心。",
  "the-ponomar-project": "波諾馬里項目",
  "orthodox-liturgy-at-your-fingertips": "東正教禮儀觸手可及：Unicode 版禮儀書籍，涵蓋節期、聖人與經課的永久教曆，以及處理教會斯拉夫語的免費工具。",
  "psalm-150-1-sung-at": "聖詠 150:1，於晨時課中詠唱",
@@ -165,5 +163,7 @@
  "page-numbers": "頁碼",
  "pages-shown": "顯示",
  "pages-hidden": "隱藏",
- "theme-auto": "自動"
+ "theme-auto": "自動",
+ "this-is-a-demo-site": "這是一個示範網站。",
+ "it-explores-ideas-for": "這裡探索波諾馬里項目外觀與使用體驗的新構想。"
 }
