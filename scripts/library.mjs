@@ -55,7 +55,7 @@ export function buildLibrary(data, out, page) {
             const [prev, next] = [chapters[i - 1], chapters[i + 1]];
             render(`${b.id}/${c.file}.html`, `${c.name} — ${title}`, `
 <main id="main" class="chapter">
-  <p class="crumbs"><a href="../index.html">${t('library', 'Library')}</a> / <a href="index.html">${both(b.title)}</a></p>
+  <p class="crumbs"><a href="index.html#contents">${both(b.title)}: ${t('contents', 'Contents')}</a></p>
   <article class="text" lang="${c.lang}">
     <h1 class="chapter-title">${esc(c.name)}</h1>
     <div class="${textClass(c.lang)}">
@@ -64,14 +64,13 @@ ${c.html}
   </article>
   <nav class="pager">
     ${prev ? `<a class="pager-prev" href="${prev.file}.html" rel="prev"><span class="pager-dir">← ${t('previous', 'Previous')}</span><span class="pager-name">${esc(prev.name)}</span></a>` : '<span></span>'}
-    <a class="pager-next" href="${next ? next.file + '.html" rel="next' : 'index.html'}"><span class="pager-dir">${next ? t('next', 'Next') + ' →' : t('contents', 'Contents')}</span><span class="pager-name">${esc(next ? next.name : title)}</span></a>
+    <a class="pager-next" href="${next ? next.file + '.html" rel="next' : 'index.html#contents'}"><span class="pager-dir">${next ? t('next', 'Next') + ' →' : t('contents', 'Contents')}</span><span class="pager-name">${esc(next ? next.name : title)}</span></a>
   </nav>
 </main>`);
         });
         const range = c => c.labels.length ? `<span class="toc-pages" lang="${b.lang}">${esc(c.labels[0])}${c.labels.at(-1) !== c.labels[0] ? '–' + esc(c.labels.at(-1)) : ''}</span>` : '';
         render(`${b.id}/index.html`, title, `
 <main id="main" class="book-page">
-  <p class="crumbs"><a href="../index.html">${t('library', 'Library')}</a></p>
   <div class="book-head">
     <div class="book-cover">${cover(b, '../', 'cover.jpg')}</div>
     <div class="book-meta">
@@ -89,7 +88,7 @@ ${c.html}
       ${chapters.length ? '' : `<p class="text-pending">${b.volumes.length ? t('text-pending', 'The text of this book is not in the library yet, only the page scans.') : t('text-pending-plain', 'The text of this book is not in the library yet.')}</p>`}
     </div>
   </div>
-  ${chapters.length ? `<section class="toc">
+  ${chapters.length ? `<section class="toc" id="contents">
     <h2>${t('contents', 'Contents')}</h2>
     <ol class="toc-list${chapters.length > 12 ? ' toc-cols' : ''}">
 ${chapters.map(c => `      <li><a href="${c.file}.html"><span class="toc-name">${esc(c.name)}</span>${range(c)}</a></li>`).join('\n')}

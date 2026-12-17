@@ -484,7 +484,7 @@ html[data-ui="ru"] [data-l10n="ru"] { display: inline; }
 }
 
 .book-page {
-  .book-head { display: grid; gap: 1.5rem 2.5rem; padding: 1.5rem 0 2rem; @media (min-width: 700px) { grid-template-columns: 220px 1fr; } }
+  .book-head { display: grid; gap: 1.5rem 2.5rem; padding: 2rem 0; @media (min-width: 700px) { grid-template-columns: 220px 1fr; } }
   .book-cover { width: min(220px, 55vw); }
   h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; }
   dl { margin: 1.25rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .92rem; max-width: 44rem; }
