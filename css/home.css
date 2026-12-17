@@ -94,8 +94,19 @@ html[data-i18n-pending] [data-i18n] { visibility: hidden; } /* until js/lang.js 
   order: 4; font: inherit; font-size: 1.4rem; line-height: 1; color: inherit; background: none; border: 0; padding: .1rem .3rem; cursor: pointer;
   @media (min-width: 720px) { display: none; }
 }
-.theme-switch { margin-left: auto; }
-.lang-switch, .theme-switch {
+.theme-button {
+  margin-left: auto; display: flex; padding: .2rem; color: inherit; background: none; border: 0; cursor: pointer; opacity: .9;
+  &:hover { opacity: 1; }
+  .ti { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: none; }
+}
+html:not([data-theme]) .ti-auto, html[data-theme="light"] .ti-light, html[data-theme="sepia"] .ti-sepia, html[data-theme="dark"] .ti-dark { display: block; }
+.theme-menu {
+  position: fixed; inset: 3.2rem 1rem auto auto; margin: 0;
+  @supports (position-area: bottom) { inset: auto; margin: .4rem 0; position-area: bottom span-left; }
+  padding: .4rem 0; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); font-size: .9rem;
+  label { display: flex; align-items: center; gap: .5rem; padding: .35rem 1rem; cursor: pointer; &:hover { background: var(--stone); } }
+}
+.lang-switch {
   font: inherit; font-size: .8rem; font-weight: 600; color: inherit; background: transparent;
   border: 1px solid currentColor; border-radius: 3px; padding: .2em .4em; min-height: 28px; opacity: .9; cursor: pointer;
   option { color: var(--ink); background: var(--paper); }

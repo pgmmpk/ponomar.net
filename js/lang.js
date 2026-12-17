@@ -1,7 +1,7 @@
 /* Ponomar: interface language (en, fr, ru, el, zh-Hans, zh-Hant). Elements with data-i18n="key"
    (data-i18n-placeholder: their placeholder) get their text from i18n/<lang>.json (English is in the
    HTML and in i18n/en.json, used when a key is missing). <html data-i18n-title="key"> sets the window
-   title. A <select data-lang-select> switches language, a <select data-theme-select> the theme. The
+   title. A <select data-lang-select> switches language, the radios name="site-theme" (header) the theme. The
    choice is stored under the same localStorage key as the Library of Liturgical Texts ("maktabah").
    Each page picks the language in a tiny inline script in <head> (copy it from index.html) and hides
    text until it is translated. After each change the document gets a "ponomar:lang" event;
@@ -52,18 +52,19 @@
     apply();
   }
 
-  // the theme (header menu): "" follows the device (css/home.css), else light, sepia or dark
+  // the theme (header menu, radios name="site-theme"): "" follows the device (css/home.css), else light, sepia or dark
   function setTheme(t) {
     let s = {};
     try { s = JSON.parse(localStorage.getItem("maktabah")) ?? {}; } catch {}
     if (t) s.theme = html.dataset.theme = t; else { delete s.theme; delete html.dataset.theme; }
     try { localStorage.setItem("maktabah", JSON.stringify(s)); } catch {}
   }
-  for (const el of document.querySelectorAll("[data-theme-select]")) el.value = html.dataset.theme ?? "";
+  const showTheme = () => { for (const el of document.querySelectorAll("input[name=site-theme]")) el.checked = el.value === (html.dataset.theme ?? ""); };
+  showTheme();
 
   document.addEventListener("change", e => {
     if (e.target.matches?.("[data-lang-select]")) setLang(e.target.value);
-    if (e.target.matches?.("[data-theme-select]")) setTheme(e.target.value);
+    if (e.target.matches?.("input[name=site-theme]")) { setTheme(e.target.value); e.target.closest("[popover]")?.hidePopover(); }
   });
 
   window.ponomarLang = lang;
