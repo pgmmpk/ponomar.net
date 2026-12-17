@@ -1,7 +1,8 @@
 // Search indexes, after build.mjs: saints (names, lives, hymns) in _site/search/saints/, the Bibles in
-// _site/search/bible/. All languages in one index each, as hayfind groups.
+// _site/search/bible/, the libraries' chapters (from _data/, see library-data.py) in _site/search/library/.
+// All languages in one index each, as hayfind groups.
 // Usage: node scripts/search.mjs [path/to/ponomar.js] [path/to/ponomar-data] [path/to/hayfind]
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname, out = join(root, '_site');
@@ -61,3 +62,12 @@ const chapters = JSON.parse(readFileSync(join(out, 'bible/index.json'), 'utf8'))
         text: JSON.parse(readFileSync(join(out, 'bible', id, book, `${chapter}.json`), 'utf8')).map(([n, html]) => `[${n}] ${plain(html)}`).join(' '),
     }))));
 write('bible', chapters, { fields: parseFields('title:2,text'), group: r => r.version });
+
+const libs = join(root, '_data');
+const books = (existsSync(libs) ? readdirSync(libs) : []).flatMap(lib =>
+    JSON.parse(readFileSync(join(libs, lib, 'catalog.json'), 'utf8')).books.map(b => ({ lib, ...b })));
+const sections = books.flatMap(b => b.chapters.map(c => ({
+    url: `${b.lib}/${b.id}/${c.file}.html`, lang: c.lang, title: c.name, book: b.title.en ?? b.title.ru,
+    text: plain(JSON.parse(readFileSync(join(libs, b.lib, b.id, c.file + '.json'), 'utf8')).html.replace(/<div class="footnote">[\s\S]*$/, '')),
+})));
+write('library', sections, { fields: parseFields('title:3,book,text'), group: r => r.lang, store: ['url', 'title', 'book', 'text'] });
