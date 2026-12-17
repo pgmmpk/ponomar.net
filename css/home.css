@@ -435,7 +435,7 @@ button.btn { cursor: pointer; }
 /* ── the libraries (scripts/library.mjs): shelf, book, chapter ─────────── */
 [data-l10n="ru"], html[data-ui="ru"] [data-l10n="en"] { display: none; }
 html[data-ui="ru"] [data-l10n="ru"] { display: inline; }
-.crumbs { margin: 1.25rem 0 0; font-size: .9rem; color: var(--ink-3); a { color: var(--ink-2); } }
+.crumbs { margin: .6rem 0 1rem; font-size: .9rem; color: var(--ink-3); a { color: var(--ink-2); } }
 .btn .ext { font-weight: normal; color: var(--ink-3); }
 
 .library {
