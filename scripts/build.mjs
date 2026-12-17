@@ -2,10 +2,12 @@
 // data split into small chunks per language (js/chunks.js).
 // Usage: node scripts/build.mjs [path/to/ponomar.js] [path/to/ponomar-data] [path/to/hayfind]
 //   ponomar.js (code) defaults to ../ponomar.js; the data (a typiconman/ponomar checkout)
-//   defaults to ponomar.js's own data submodule.
+//   defaults to ponomar.js's own data submodule. The libraries are built from _data/<lib>/, made by
+//   scripts/library-data.py, when it is there.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { chunkOf } from '../js/chunks.js';
+import { buildLibrary, libraries } from './library.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const pjs = process.argv[2] ?? join(root, '../ponomar.js');
@@ -16,7 +18,7 @@ const LANGS = ['en', 'fr', 'cu/ru', 'zh/Hans', 'zh/Hant', 'el'];
 
 rmSync(out, { recursive: true, force: true });
 for (const f of readdirSync(root)) {
-    if (!['.git', '.github', '.gitignore', '_site', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data',
+    if (!['.git', '.github', '.gitignore', '_site', '_data', 'scripts', 'node_modules', 'ponomar.js', 'ponomar-data',
         'cu-md-sandbox', 'english-md', 'hayfind', 'README.md'].includes(f)) {
         cpSync(join(root, f), join(out, f), { recursive: true });
     }
@@ -28,6 +30,18 @@ for (const f of readdirSync(join(pjs, 'src'))) {
     if (f.endsWith('.js') && !f.endsWith('.test.js') && f !== 'DatabaseFs.js') {
         cpSync(join(pjs, 'src', f), join(out, 'js/ponomar', f));
     }
+}
+
+// The masthead is in scripts/masthead.html; a page has <!-- masthead [its own link] -->.
+const masthead = (up, current) => readFileSync(join(root, 'scripts/masthead.html'), 'utf8')
+    .replace(/href="(?!https?:)/g, `href="${up}`).replace(`href="${up}${current}"`, '$& aria-current="page"');
+for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
+    const p = join(out, f);
+    writeFileSync(p, readFileSync(p, 'utf8').replace(/<!-- masthead ?(\S*) -->/, (_, current) => masthead('', current)));
+}
+const page = readFileSync(join(root, 'scripts/library-page.html'), 'utf8');
+for (const lib of libraries(join(root, '_data'))) {
+    buildLibrary(lib, out, o => page.replace(/\{(\w+)\}/g, (_, k) => k === 'masthead' ? masthead(o.root, o.current) : o[k]));
 }
 
 cpSync(join(hayfind, 'src'), join(out, 'js/hayfind'), { recursive: true }); // search (scripts/search.mjs builds its index)
@@ -135,9 +149,8 @@ console.log('bible', versions.length, 'versions', versions.reduce((n, v) => n + 
 // scripts breaks. Every reference to our js/ and css/ files, in the pages and in the scripts'
 // imports, and the translations, get ?v=<build>, so each deploy is a fresh set of URLs.
 const v = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10);
-for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
-    const p = join(out, f);
-    writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:src|href)="(?:\.\/)?(?:js|css)\/[^"?#]+\.(?:js|css))"/g, `$1?v=${v}"`));
+for (const p of walk(out).filter(f => f.endsWith('.html'))) {
+    writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:src|href)="(?:\.\/|(?:\.\.\/)+)?(?:js|css)\/[^"?#]+\.(?:js|css))"/g, `$1?v=${v}"`));
 }
 for (const p of walk(join(out, 'js')).filter(f => f.endsWith('.js'))) {
     writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:from|import)\s*\(?\s*'\.{1,2}\/[^'?]+\.js)'/g, `$1?v=${v}'`));

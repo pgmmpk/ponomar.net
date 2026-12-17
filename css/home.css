@@ -1,6 +1,6 @@
 /* Ponomar Project: the site's one stylesheet (each page's own rules are at the end, under its
    <main> class). Shares the palette and type of the Library of Liturgical Texts
-   (maktabah/assets/maktabah.css): kinovar of the rubrics, the green of the bindings, a little gilt.
+   (slavonic/cu-md-sandbox scripts/static/maktabah.css): kinovar of the rubrics, the green of the bindings, a little gilt.
    Colours come only from the variables below; the themes override them. */
 [hidden] { display: none !important; }
 
@@ -430,4 +430,126 @@ button.btn { cursor: pointer; }
     p { margin: .2rem 0 0; }
   }
   mark { background: color-mix(in srgb, var(--gilt) 40%, transparent); color: inherit; }
+}
+
+/* ── the libraries (scripts/library.mjs): shelf, book, chapter ─────────── */
+[data-l10n="ru"], html[data-ui="ru"] [data-l10n="en"] { display: none; }
+html[data-ui="ru"] [data-l10n="ru"] { display: inline; }
+.crumbs { margin: 1.25rem 0 0; font-size: .9rem; color: var(--ink-3); a { color: var(--ink-2); } }
+.btn .ext { font-weight: normal; color: var(--ink-3); }
+
+.library {
+  .finder {
+    position: sticky; top: 0; z-index: 5; background: var(--stone); padding: .9rem 0 .7rem;
+    display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; align-items: center; border-bottom: 1px solid var(--rule);
+    label { flex: 1 1 16rem; max-width: 22rem; }
+    input { width: 100%; height: 40px; padding: 0 .75rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink); font: inherit; }
+  }
+  .shelf-index {
+    display: flex; gap: .25rem 1rem; overflow-x: auto; scrollbar-width: none; flex: 1 1 28rem; font-size: .9rem;
+    a { white-space: nowrap; text-decoration: none; color: var(--ink-2); padding: .3rem 0; border-bottom: 2px solid transparent; &:hover { color: var(--ink); border-bottom-color: var(--gilt); } }
+  }
+  .no-match { margin: 2rem 0; color: var(--ink-2); }
+  .shelf { padding: 2rem 0 .5rem; scroll-margin-top: 4.5rem; h2 { font-size: 1.2rem; margin: 0 0 1.1rem; } }
+  .books { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .shelf-compact .books { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 1.5rem 1rem; }
+  .book { display: flex; flex-direction: column; min-width: 0; }
+  .book-title { font-size: .98rem; line-height: 1.25; margin: .8rem 0 .15rem; a { text-decoration: none; &:hover { text-decoration: underline; } } }
+  .book-edition { margin: 0; font-size: .8rem; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .book-actions { margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .book .btn { min-height: 32px; padding: .25em .7em; font-size: .82rem; }
+  .about-links { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  @media (min-width: 900px) { /* small shelves share a row */
+    .shelves { display: flex; flex-wrap: wrap; column-gap: 3rem; }
+    .shelf { flex: var(--n) 1 calc(min(var(--n), 6) * 160px); min-width: 0; }
+    .shelf-compact { flex-basis: 100%; }
+  }
+  @media (max-width: 560px) { /* phones: a list with small covers */
+    .books, .shelf-compact .books { grid-template-columns: 1fr; gap: 0; }
+    .book { display: grid; grid-template-columns: 62px 1fr; grid-template-rows: auto auto 1fr; column-gap: .9rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+    .book .cover { grid-row: 1 / span 3; align-self: start; }
+    .book .cover-blank { font-size: .5rem; padding: 6%; }
+    .book-title { margin-top: 0; }
+  }
+}
+:is(.library, .book-page) {
+  .cover, .book-cover { display: block; position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 1px 3px 3px 1px; background: var(--binding); box-shadow: var(--shadow); }
+  .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-blank {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem;
+    padding: 12% 14%; text-align: center; color: #e9d7a6; font-size: 1.05rem; line-height: 1.2;
+    border: 1px solid rgb(233 215 166 / .5); outline: 1px solid rgb(233 215 166 / .35); outline-offset: -8px;
+  }
+  .cover-year { font-family: var(--ui); font-size: .75rem; opacity: .8; }
+}
+
+.book-page {
+  .book-head { display: grid; gap: 1.5rem 2.5rem; padding: 1.5rem 0 2rem; @media (min-width: 700px) { grid-template-columns: 220px 1fr; } }
+  .book-cover { width: min(220px, 55vw); }
+  h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; }
+  dl { margin: 1.25rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .92rem; max-width: 44rem; }
+  dt { color: var(--ink-3); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .book-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .book-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+  .text-pending { margin-top: 1.5rem; color: var(--ink-2); max-width: 34em; }
+  .toc {
+    background: var(--paper); border-radius: 4px; padding: 1.5rem 1.25rem; border: 1px solid var(--rule);
+    h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+  }
+  .toc-list { margin: 0; padding: 0; list-style: none; counter-reset: ch; }
+  .toc-cols { columns: 2 22rem; column-gap: 2.5rem; }
+  .toc-list li { break-inside: avoid; counter-increment: ch; }
+  .toc-list a {
+    display: flex; gap: .75rem; align-items: baseline; padding: .4rem 0; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent);
+    &::before { content: counter(ch); min-width: 1.6em; color: var(--ink-3); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    &:hover .toc-name { text-decoration: underline; }
+  }
+  .toc-name { flex: 1; }
+  .toc-pages { color: var(--kinovar); font-size: 1.05rem; white-space: nowrap; }
+}
+
+.chapter {
+  --cu-size: 22px; --measure: 34em;
+  .text { max-width: var(--measure); margin: 0 auto; font-size: var(--cu-size); line-height: 1.55; background: var(--paper); padding: 1rem 1.5rem 2rem; }
+  .text:not([lang="cu"]) { --cu-face: "EBGaramond"; }
+  .body { font-family: var(--cu-face), "EBGaramond", Georgia, serif; }
+  .chapter-title {
+    margin: 1rem 0 1.4rem; text-align: center; font-family: var(--ui); font-weight: 600; color: var(--kinovar); font-size: 1.1em; line-height: 1.25; text-wrap: balance;
+    &::after { content: ""; display: block; width: 3rem; margin: 1rem auto 0; border-bottom: 1px solid var(--rule); }
+  }
+  .body {
+    p { margin: 0 0 .62em; overflow-wrap: break-word; }
+    p::after { content: ""; display: table; clear: both; } /* holds the floated bukvitsa */
+    :is(h1, h2, h3, h4) { font-weight: 400; color: var(--kinovar); text-align: center; font-size: 1.12em; line-height: 1.3; margin: 1.6em 0 .7em; }
+    img { display: block; margin: 1em auto; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 2em auto; width: 30%; }
+  }
+  .red { color: var(--kinovar); }
+  .wide { letter-spacing: .1em; }
+  .verse { color: var(--kinovar); font-size: .7em; vertical-align: .4em; margin-right: .15em; }
+  /* page markers: the label is drawn by CSS, so copying the text leaves it out */
+  .pg {
+    text-decoration: none; user-select: none; scroll-margin-top: 3em;
+    &::before {
+      content: attr(data-l); font-size: .62em; line-height: 1; color: var(--ink-3); white-space: nowrap;
+      display: inline-block; padding: .1em .25em; margin: 0 .1em; border: 1px solid var(--rule); border-radius: 2px; vertical-align: .25em;
+    }
+    &:is(a:hover, :target)::before { color: var(--kinovar); }
+  }
+  .footnote-ref { text-decoration: none; color: var(--kinovar); font-family: var(--ui); font-size: .62em; font-weight: 600; padding: 0 .12em; }
+  sup { line-height: 0; }
+  .footnote {
+    margin-top: 2.5em; font-size: .82em; color: var(--ink-2);
+    hr { width: 4rem; margin: 0 0 1em; }
+    li::marker { font-family: var(--ui); font-size: .8em; color: var(--kinovar); }
+  }
+  .footnote-backref { text-decoration: none; font-family: var(--ui); color: var(--ink-3); }
+  .pager {
+    max-width: var(--measure); margin: 2rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: var(--cu-size);
+    a { display: flex; flex-direction: column; gap: .2rem; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; min-width: 0; background: var(--paper); &:hover { border-color: var(--ink-3); } }
+  }
+  .pager-next { text-align: right; align-items: flex-end; }
+  .pager-dir { font-family: var(--ui); font-size: .8rem; color: var(--ink-3); }
+  .pager-name { font-family: var(--cu-face), "EBGaramond", Georgia, serif; color: var(--kinovar); font-size: .8em; line-height: 1.25; overflow-wrap: anywhere; }
 }

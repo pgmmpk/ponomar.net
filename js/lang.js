@@ -1,5 +1,5 @@
 /* Ponomar: interface language (en, fr, ru, el, zh-Hans, zh-Hant).
-   Elements with data-i18n="key" get their text from i18n/<lang>.json (English is in the HTML and
+   Elements with data-i18n="key" (data-i18n-placeholder: their placeholder) get their text from i18n/<lang>.json (English is in the HTML and
    in i18n/en.json, used when a key is missing). <html data-i18n-title="key"> sets the window title.
    A <select data-lang-select> switches language. The choice is stored under the same localStorage
    key as the Library of Liturgical Texts ("maktabah"). Each page picks the language in a tiny
@@ -27,6 +27,7 @@
         const t = current[el.dataset.i18n];
         if (t !== undefined) el.innerHTML = t;
       }
+      for (const el of document.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = current[el.dataset.i18nPlaceholder] ?? el.placeholder;
       const title = current[html.dataset.i18nTitle];
       if (title) document.title = title;
       for (const el of document.querySelectorAll("[data-lang-select], input[name=lang]")) el.value = l;
