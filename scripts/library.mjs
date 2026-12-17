@@ -46,7 +46,6 @@ export function buildLibrary(data, out, page) {
     const settings = script => `<div id="reader-settings" class="reader-settings" popover>
     <p><span data-i18n="text-size">Text size</span> <button type="button" data-size="-2">A−</button> <output></output> <button type="button" data-size="2">A+</button></p>
     <fieldset><legend data-i18n="typeface">Typeface</legend>${radios('face-' + script, FACES[script].map(f => [f, script === 'cu' ? 'Бг҃ъ' : 'Blessed', ` style="font-family:'${f}'" title="${f}"`]))}</fieldset>
-    <fieldset><legend data-i18n="theme">Theme</legend>${radios('theme', [['light', t('theme-light', 'Light')], ['sepia', t('theme-sepia', 'Sepia')], ['dark', t('theme-dark', 'Dark')]])}</fieldset>
     <fieldset><legend data-i18n="page-numbers">Page numbers</legend>${radios('pages', [['shown', t('pages-shown', 'Shown')], ['hidden', t('pages-hidden', 'Hidden')]])}</fieldset>
   </div>`;
 

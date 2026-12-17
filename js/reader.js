@@ -1,4 +1,5 @@
-/* The library's reading settings (chapter pages): text size, typeface, theme, page numbers.
+/* The library's reading settings (chapter pages): text size, typeface, page numbers (the theme is
+   in the header, js/lang.js).
    Saved with the language in localStorage "maktabah"; scripts/library-page.html applies them
    before the first paint, this keeps the settings box and the page in step. */
 {
@@ -8,7 +9,6 @@
   function apply(s) {
     d.style.setProperty('--text-size', (s.size ?? SIZE) + 'px');
     for (const l of ['cu', 'en']) if (s['face-' + l]) d.style.setProperty(`--${l}-face`, `"${s['face-' + l]}"`);
-    if (s.theme && s.theme !== 'light') d.dataset.theme = s.theme; else delete d.dataset.theme;
     d.dataset.pages = s.pages ?? 'shown';
     box.querySelector('output').textContent = s.size ?? SIZE;
     for (const i of box.querySelectorAll('input')) i.checked = i.value === (s[i.name] ?? first(i.name));

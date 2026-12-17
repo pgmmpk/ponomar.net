@@ -164,5 +164,6 @@
  "theme-dark": "Sombre",
  "page-numbers": "Numéros de page",
  "pages-shown": "Affichés",
- "pages-hidden": "Masqués"
+ "pages-hidden": "Masqués",
+ "theme-auto": "Automatique"
 }

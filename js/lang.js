@@ -1,12 +1,12 @@
-/* Ponomar: interface language (en, fr, ru, el, zh-Hans, zh-Hant).
-   Elements with data-i18n="key" (data-i18n-placeholder: their placeholder) get their text from i18n/<lang>.json (English is in the HTML and
-   in i18n/en.json, used when a key is missing). <html data-i18n-title="key"> sets the window title.
-   A <select data-lang-select> switches language. The choice is stored under the same localStorage
-   key as the Library of Liturgical Texts ("maktabah"). Each page picks the language in a tiny
-   inline script in <head> (copy it from index.html) and hides text until it is translated.
-   After each change the document gets a "ponomar:lang" event; window.ponomarLang() names the
-   language and window.ponomarT(key) translates.
-   A classic script, not a module: it must run before the page modules, which use ponomarT. */
+/* Ponomar: interface language (en, fr, ru, el, zh-Hans, zh-Hant). Elements with data-i18n="key"
+   (data-i18n-placeholder: their placeholder) get their text from i18n/<lang>.json (English is in the
+   HTML and in i18n/en.json, used when a key is missing). <html data-i18n-title="key"> sets the window
+   title. A <select data-lang-select> switches language, a <select data-theme-select> the theme. The
+   choice is stored under the same localStorage key as the Library of Liturgical Texts ("maktabah").
+   Each page picks the language in a tiny inline script in <head> (copy it from index.html) and hides
+   text until it is translated. After each change the document gets a "ponomar:lang" event;
+   window.ponomarLang() names the language and window.ponomarT(key) translates. A classic script, not a
+   module: it must run before the page modules, which use ponomarT. */
 {
   const LANGS = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"];
   const html = document.documentElement;
@@ -52,8 +52,18 @@
     apply();
   }
 
+  // the theme (header menu): "" follows the device (css/home.css), else light, sepia or dark
+  function setTheme(t) {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem("maktabah")) ?? {}; } catch {}
+    if (t) s.theme = html.dataset.theme = t; else { delete s.theme; delete html.dataset.theme; }
+    try { localStorage.setItem("maktabah", JSON.stringify(s)); } catch {}
+  }
+  for (const el of document.querySelectorAll("[data-theme-select]")) el.value = html.dataset.theme ?? "";
+
   document.addEventListener("change", e => {
     if (e.target.matches?.("[data-lang-select]")) setLang(e.target.value);
+    if (e.target.matches?.("[data-theme-select]")) setTheme(e.target.value);
   });
 
   window.ponomarLang = lang;
