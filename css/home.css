@@ -423,9 +423,9 @@ button.btn { cursor: pointer; }
 .search {
   padding-top: 2rem; max-width: 48rem;
   h1 { color: var(--kinovar); margin: 0 0 1rem; }
-  .searchbar { display: flex; gap: .5rem; }
+  .searchbar { display: flex; flex-wrap: wrap; gap: .5rem; }
   :is(input, select) { font: inherit; font-size: 1.05rem; padding: .5rem .7rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
-  input { flex: 1; min-width: 0; }
+  input { flex: 1 1 20rem; min-width: 0; }
   .status { color: var(--ink-2); font-size: .9rem; min-height: 1.4em; }
   .hits {
     list-style: none; padding: 0;
