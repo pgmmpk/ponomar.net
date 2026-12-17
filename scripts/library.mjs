@@ -40,6 +40,15 @@ export function buildLibrary(data, out, page) {
         : `<span class="cover-blank" aria-hidden="true"><span class="cu">${esc(plain(b.title))}</span><span class="cover-year">${esc(b.year)}</span></span>`;
     const volLabel = (b, v, i) => b.volumes.length > 1 ? `: ${both(v.label.en || v.label.ru ? v.label : { en: `Volume ${i + 1}`, ru: `Том ${i + 1}` })}` : '';
     let nChapters = 0;
+    const radios = (name, options) => options.map(([v, label, style = '']) =>
+        `<label><input type="radio" name="${name}" value="${v}"><span${style}>${label}</span></label>`).join('');
+    const FACES = { cu: ['Triodion', 'Ponomar', 'Pochaevsk', 'Monomakh'], en: ['EBGaramond', 'Georgia'] };
+    const settings = script => `<div id="reader-settings" class="reader-settings" popover>
+    <p><span data-i18n="text-size">Text size</span> <button type="button" data-size="-2">A−</button> <output></output> <button type="button" data-size="2">A+</button></p>
+    <fieldset><legend data-i18n="typeface">Typeface</legend>${radios('face-' + script, FACES[script].map(f => [f, script === 'cu' ? 'Бг҃ъ' : 'Blessed', ` style="font-family:'${f}'" title="${f}"`]))}</fieldset>
+    <fieldset><legend data-i18n="theme">Theme</legend>${radios('theme', [['light', t('theme-light', 'Light')], ['sepia', t('theme-sepia', 'Sepia')], ['dark', t('theme-dark', 'Dark')]])}</fieldset>
+    <fieldset><legend data-i18n="page-numbers">Page numbers</legend>${radios('pages', [['shown', t('pages-shown', 'Shown')], ['hidden', t('pages-hidden', 'Hidden')]])}</fieldset>
+  </div>`;
 
     for (const b of books) {
         cpSync(join(data, b.id), join(dst, b.id), { recursive: true, filter: f => !f.endsWith('.json') });
@@ -55,7 +64,9 @@ export function buildLibrary(data, out, page) {
             const [prev, next] = [chapters[i - 1], chapters[i + 1]];
             render(`${b.id}/${c.file}.html`, `${c.name} — ${title}`, `
 <main id="main" class="chapter">
-  <p class="crumbs"><a href="index.html#contents">← ${both(b.title)}</a></p>
+  <div class="crumbs"><a href="index.html#contents">← ${both(b.title)}</a>
+    <button type="button" class="aa" popovertarget="reader-settings"><span aria-hidden="true">Aa</span><span class="visually-hidden" data-i18n="reading-settings">Reading settings</span></button></div>
+  ${settings(c.lang === 'cu' ? 'cu' : 'en')}
   <article class="text" lang="${c.lang}">
     <h1 class="chapter-title">${esc(c.name)}</h1>
     <div class="${textClass(c.lang)}">
@@ -66,7 +77,8 @@ ${c.html}
     ${prev ? `<a class="pager-prev" href="${prev.file}.html" rel="prev"><span class="pager-dir">← ${t('previous', 'Previous')}</span><span class="pager-name">${esc(prev.name)}</span></a>` : '<span></span>'}
     <a class="pager-next" href="${next ? next.file + '.html" rel="next' : 'index.html#contents'}"><span class="pager-dir">${next ? t('next', 'Next') + ' →' : t('contents', 'Contents')}</span><span class="pager-name">${esc(next ? next.name : title)}</span></a>
   </nav>
-</main>`);
+</main>
+<script src="../../js/reader.js"></script>`);
         });
         const range = c => c.labels.length ? `<span class="toc-pages" lang="${b.lang}">${esc(c.labels[0])}${c.labels.at(-1) !== c.labels[0] ? '–' + esc(c.labels.at(-1)) : ''}</span>` : '';
         render(`${b.id}/index.html`, title, `
