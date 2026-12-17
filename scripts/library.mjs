@@ -84,7 +84,7 @@ ${c.html}
         ${chapters.length ? `<a class="btn btn-primary" href="${chapters[0].file}.html">${t('start-reading', 'Start reading')}</a>` : ''}
         ${b.volumes.map((v, i) => scanLink(v, t('page-scans', 'Page scans') + volLabel(b, v, i))).join('\n        ')}
       </p>
-      ${b.links.length ? `<ul class="book-links">${b.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
+      ${b.links.length ? `<ul class="book-links">${b.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
       ${chapters.length ? '' : `<p class="text-pending">${b.volumes.length ? t('text-pending', 'The text of this book is not in the library yet, only the page scans.') : t('text-pending-plain', 'The text of this book is not in the library yet.')}</p>`}
     </div>
   </div>
@@ -130,7 +130,7 @@ ${chapters.map(c => `      <li><a href="${c.file}.html"><span class="toc-name">$
       </ul>
     </section>`).join('')}
   </div>
-  <p class="about-links"><a href="${esc(site.repository)}">${t('texts-on-github', 'Texts on GitHub')}</a> <a href="${esc(site.report_issue)}">${t('report-an-error', 'Report an error')}</a></p>
+  <p class="about-links"><a href="${esc(site.repository)}" target="_blank" rel="noopener">${t('texts-on-github', 'Texts on GitHub')}</a> <a href="${esc(site.report_issue)}" target="_blank" rel="noopener">${t('report-an-error', 'Report an error')}</a></p>
 </main>
 <script>
   const input = document.getElementById('book-filter');
