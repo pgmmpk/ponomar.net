@@ -5,8 +5,6 @@
  "menologion": "Ménologe",
  "lectionary": "Lectionnaire",
  "church-slavonic": "Slavon d’Église",
- "we-are-moving-to-a": "Nous déménageons sur un nouveau serveur.",
- "in-the-coming-days-you": "Dans les prochains jours, le site pourra être momentanément indisponible ou certaines pages manquer. Merci de votre patience.",
  "the-ponomar-project": "Le projet Ponomar",
  "orthodox-liturgy-at-your-fingertips": "La liturgie orthodoxe à portée de main : les livres liturgiques en Unicode, le calendrier perpétuel des fêtes, des saints et des lectures, et des outils libres pour le slavon d’Église.",
  "psalm-150-1-sung-at": "Psaume 150, 1, chanté aux Matines",
@@ -165,5 +163,7 @@
  "page-numbers": "Numéros de page",
  "pages-shown": "Affichés",
  "pages-hidden": "Masqués",
- "theme-auto": "Automatique"
+ "theme-auto": "Automatique",
+ "this-is-a-demo-site": "Ceci est un site de démonstration.",
+ "it-tries-out-ideas": "Il met à l’essai des idées de changements possibles de l’interface de"
 }
