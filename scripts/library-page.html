@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<script>
+{
+  const LANGS = ["en", "fr", "ru", "el", "zh-Hans", "zh-Hant"], d = document.documentElement;
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem("maktabah")) ?? {}; } catch {}
+  const n = (navigator.language ?? "").toLowerCase();
+  const nav = /^zh-(tw|hk|mo|hant)/.test(n) ? "zh-Hant" : n.startsWith("zh") ? "zh-Hans" : n.slice(0, 2);
+  const l = [new URLSearchParams(location.search).get("lang"), s.lang, nav].find(x => LANGS.includes(x)) ?? "en";
+  d.dataset.ui = d.lang = l;
+  if (l !== "en") d.dataset.i18nPending = "";
+  if (s.theme) d.dataset.theme = s.theme;
+}
+</script>
+<link rel="preconnect" href="https://sci.ponomar.net" crossorigin>
+<link rel="stylesheet" href="https://sci.ponomar.net/css/fonts.css">
+{head}
+<link rel="stylesheet" href="{root}css/home.css">
+<link rel="icon" href="{root}images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main"><span data-i18n="skip-to-content">Skip to content</span></a>
+
+{masthead}
+{body}
+
+<footer class="colophon">
+  <p><span data-i18n="all-information-on-this-website">All information on this website is provided with absolutely no warranty.</span></p>
+  <p><a href="{root}mailme.html"><span data-i18n="contact-us">Contact us</span></a></p>
+</footer>
+
+<script src="{root}js/lang.js"></script>
+</body>
+</html>

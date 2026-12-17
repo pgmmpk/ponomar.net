@@ -3,7 +3,7 @@
 # tag or commit given when running the workflow by hand. A weekly run picks up data changes.
 # Before deploying, the chunked data is checked against the full data; a mismatch stops the deploy.
 # The Library of Liturgical Texts (/maktabah/, slavonic/cu-md-sandbox) and the English library
-# (/english/, typiconman/english-md) are built from their own repositories with their own builder.
+# (/english/, typiconman/english-md) are made into data by scripts/library-data.py and rendered by build.mjs.
 # Their PDF scans (and the old /data/ files) are in an R2 bucket served at FILES, under the old
 # paths (maktabah/pdf/…, data/…); 404.html forwards old links there. Moving it = changing FILES
 # here and in 404.html.
@@ -62,25 +62,22 @@ jobs:
         with:
           repository: pgmmpk/hayfind
           path: hayfind
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install 'cumd>=1.5' 'markdown>=3.8' pillow
+      - name: The libraries as data
+        env:
+          FILES: https://files.kroutikov.net
+        run: |
+          python scripts/library-data.py cu-md-sandbox _data/maktabah $FILES
+          python scripts/library-data.py english-md _data/english $FILES
       - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: npm ci --prefix ponomar.js
       - run: node scripts/build.mjs ponomar.js ponomar-data hayfind
       - run: node scripts/search.mjs ponomar.js ponomar-data hayfind
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install -r cu-md-sandbox/scripts/requirements.txt -r english-md/scripts/requirements.txt
-      - name: Build the libraries
-        env:
-          FILES: https://files.kroutikov.net
-        run: |
-          (cd cu-md-sandbox && python scripts/build_library.py --out ../_site/maktabah --fonts-dir scripts/fonts \
-            --fetch-pdfjs --pdf-url $FILES/maktabah/pdf --base-url https://www.ponomar.net/maktabah/)
-          (cd english-md && python scripts/build_library.py --out ../_site/english \
-            --fetch-pdfjs --base-url https://www.ponomar.net/english/)
-          sh scripts/patch-libraries.sh _site $FILES
       - name: Check chunked data against the full data
         run: node scripts/check-chunks.mjs ponomar.js ponomar-data 2025 2027
       - run: |
