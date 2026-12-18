@@ -534,6 +534,7 @@ html[data-pages="hidden"] .chapter .pg { display: none; }
   --cu-size: var(--text-size, 22px); --measure: 34em;
   .text { max-width: var(--measure); margin: 0 auto; font-size: var(--cu-size); line-height: 1.55; background: var(--paper); padding: 1rem 1.5rem 2rem; }
   .text:not([lang="cu"]) { --cu-face: var(--en-face, "EBGaramond"); }
+  @media (max-width: 600px) { .text { margin-inline: -1rem; padding-inline: 1rem; } }
   .body { font-family: var(--cu-face), "EBGaramond", Georgia, serif; }
   .chapter-title {
     margin: 1rem 0 1.4rem; text-align: center; font-family: var(--ui); font-weight: 600; color: var(--kinovar); font-size: 1.1em; line-height: 1.25; text-wrap: balance;
