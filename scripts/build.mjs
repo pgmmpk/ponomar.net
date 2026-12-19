@@ -127,6 +127,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const verseHtml = s => esc(s.trim())
     .replace(/&lt;(\/?)i&gt;/g, '<$1i>')
     .replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g, (_, a, b) => `<span class="rubric">${(a ?? b).trim()}</span>`);
+// a composite reading's heading starts "Composite 3: …" (Composé 3 :, 合成的經文 3:, مركب ٣:): the page titles it
+const untitled = s => s.replace(/^(\s*\*\*)[^*:：]*?[\d٠-٩]+\s*[:：]\s*/, '$1');
 const versions = [];
 for (const block of bible.split('<BIBLE ').slice(1)) {
     const id = block.match(/^Id="([^"]+)"/)[1];
@@ -142,7 +144,7 @@ for (const block of bible.split('<BIBLE ').slice(1)) {
             const head = line.match(/^﻿?#\s*(\d+)/);
             const verse = line.match(/^([^|]*)\|(.*)$/);
             if (head) { ch = head[1]; verses = chapters[ch] = []; }
-            else if (verse && verses) verses.push([verse[1].trim(), verseHtml(verse[2])]);
+            else if (verse && verses) verses.push([verse[1].trim(), verseHtml(book === 'Composite' ? untitled(verse[2]) : verse[2])]);
             else if (line.trim() && verses?.length) verses.at(-1)[1] += ' ' + verseHtml(line);
         }
         const dir = join(out, 'bible', id, book);
