@@ -166,5 +166,7 @@
  "theme-auto": "Automatique",
  "this-is-a-demo-site": "Ceci est un site de démonstration.",
  "it-explores-ideas-for": "Il explore de nouvelles idées pour l’apparence et l’ergonomie du projet Ponomar.",
- "update-location": "Mettre à jour la position"
+ "update-location": "Mettre à jour la position",
+ "sunrise": "Lever du soleil",
+ "sunset": "Coucher du soleil"
 }
