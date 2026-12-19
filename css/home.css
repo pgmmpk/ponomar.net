@@ -89,6 +89,7 @@ html[data-i18n-pending] [data-i18n] { visibility: hidden; } /* until js/lang.js 
   &:hover { opacity: 1; }
   @media (min-width: 720px) { display: none; }
 }
+.nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .burger {
   order: 4; font: inherit; font-size: 1.4rem; line-height: 1; color: inherit; background: none; border: 0; padding: .1rem .3rem; cursor: pointer;
