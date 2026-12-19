@@ -24,6 +24,9 @@ function sun() {
     let loc = null;
     try { loc = JSON.parse(localStorage.getItem('ponomar-location')); } catch {}
     if (!loc) return;
+    $('sun').hidden = false;
+    $('sun').title = window.ponomarT?.('update-location') ?? 'Update location';
+    $('locate').hidden = true; // the times themselves update the location
     const civil = date.toGregorian();
     const tzoffset = -new Date(civil.year, civil.month - 1, civil.day, 12).getTimezoneOffset() / 60;
     $('sun').textContent = date.getSunriseSunset(loc.lon, loc.lat, { tzoffset }).join(' / ');
@@ -76,10 +79,12 @@ document.addEventListener('click', e => {
     go(dateOf(new URL(a.href).search));
 });
 window.addEventListener('popstate', () => show(dateOf(location.search)));
-$('locate').addEventListener('click', () => navigator.geolocation?.getCurrentPosition(p => {
+const locate = () => navigator.geolocation?.getCurrentPosition(p => {
     localStorage.setItem('ponomar-location', JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude }));
     sun();
-}, () => { $('sun').textContent = window.ponomarT?.('location-unavailable') ?? 'Location unavailable'; }));
+}, () => { $('sun').hidden = false; $('sun').textContent = window.ponomarT?.('location-unavailable') ?? 'Location unavailable'; });
+$('locate').addEventListener('click', locate);
+$('sun').addEventListener('click', locate);
 
 // the calendar's arrows, month and year change its month, not the day
 const step = n => {
