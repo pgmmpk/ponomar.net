@@ -8,7 +8,7 @@ const zh = () => ui() === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'; // one Chinese scri
 
 const LANGUAGES = [['all'], ['ru', 'Русский'], ['cu', 'Церковнославянский'], ['en', 'English'], ['fr', 'Français'], ['el', 'Ελληνικά'], ['zh', '中文']];
 const pageLang = language => language === 'cu' ? 'ru' : language;
-const plain = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/…/g, ' ');
+const plain = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/^\s*…|…\s*$/g, ''); // only the snippet's cut marks: "forth…:" stays
 const words = h => plain(h).split(/\s+/).filter(Boolean);
 /** url#:~:text=prefix-,found,-suffix: "found" runs from the snippet's first marked word to its last, if close. */
 export function fragment(url, snippet) {
@@ -18,7 +18,8 @@ export function fragment(url, snippet) {
     let found = words(snippet.slice(first, last));
     if (found.length > 8) found = words(snippet.slice(first, snippet.indexOf('</mark>')));
     const prefix = words(snippet.slice(0, first)).slice(-4), suffix = words(snippet.slice(found.length > 1 ? last : snippet.indexOf('</mark>'))).slice(0, 4);
-    return url + '#:~:text=' + (prefix.length ? enc(prefix.join(' ')) + '-,' : '') + enc(found.join(' ')) + (suffix.length ? ',-' + enc(suffix.join(' ')) : '');
+    // the bare words as a fallback, should the context not match the page
+    return url + '#:~:text=' + (prefix.length ? enc(prefix.join(' ')) + '-,' : '') + enc(found.join(' ')) + (suffix.length ? ',-' + enc(suffix.join(' ')) : '') + '&text=' + enc(found.join(' '));
 }
 
 const KINDS = {
