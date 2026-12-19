@@ -169,5 +169,7 @@
  "update-location": "Обновить местоположение",
  "sunrise": "Восход",
  "sunset": "Заход",
- "full-services-for-tomorrow": "Подробнее о завтрашнем дне"
+ "full-services-for-tomorrow": "Подробнее о завтрашнем дне",
+ "composite-readings": "Сборные паремии",
+ "and-others": "и др."
 }

@@ -49,8 +49,19 @@ if (!q.has('version') || q.has('lang')) {
     u.searchParams.set('version', version.id);
     history.replaceState(null, '', u);
 }
-$('book').innerHTML = version.books.map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
-$('book').value = bookId;
+// a composite reading ("Composite 3") is titled by its first passage, as the menologion names it
+const composite = bookId === 'Composite' && (await json('composite.json'))[reading.length ? q.get('reading') : chapter];
+const t = (key, fallback) => window.ponomarT?.(key) ?? fallback;
+const nameOf = id => version.books.find(b => b[0] === id)?.[1] ?? id;
+function labels() {
+    $('book').innerHTML = version.books.map(([id, name]) =>
+        `<option value="${id}">${id === 'Composite' ? t('composite-readings', name) : name}</option>`).join('');
+    $('book').value = bookId;
+    $('title').textContent = composite ? `${nameOf(composite[0])} ${composite[1]} ${t('and-others', 'etc.')}`
+        : `${bookName} ${reading.length ? q.get('reading') : chapter}`;
+}
+labels();
+document.addEventListener('ponomar:lang', labels);
 $('chapter').innerHTML = chapters.map(c => `<option>${c}</option>`).join('');
 $('chapter').value = chapter;
 $('version').addEventListener('change', e => {
@@ -68,9 +79,15 @@ text.dir = version.rtl ? 'rtl' : 'ltr';
 text.lang = version.id.split('/bible/')[0].replace('cu/ru', 'ru').replace('/', '-');
 if (version.id.startsWith('cu/bible/')) text.classList.add('cu');
 
-const verseRow = (c, [label, html]) => `<p><sup id="v${c}-${parseInt(label)}">${label}</sup> ${html}</p>`;
+// a composite reading's verses are numbered 1, 2, … and each begins with its source, "[Prov 10:7]":
+// the source is a line above its verse, the occasion (the first verse's rubric) a line above all
+const verseRow = (c, [label, html]) => {
+    const [, rubric = '', source] = bookId === 'Composite' && html.match(/^(<span class="rubric">.*?<\/span>)?\s*\[([^\]]+)\]\s*/) || [];
+    if (source !== undefined) html = html.replace(/^(<span class="rubric">.*?<\/span>)?\s*\[[^\]]+\]\s*/, '');
+    if (source === undefined) return `<p><sup id="v${c}-${parseInt(label)}">${label}</sup> ${html}</p>`;
+    return (rubric && `<p>${rubric}</p>`) + `<p class="source-line" id="v${c}-${parseInt(label)}">${source}</p><p>${html}</p>`;
+};
 if (reading.length) {
-    $('title').textContent = `${bookName} ${q.get('reading')}`;
     const inRange = (c, v) => reading.some(([c1, v1, c2, v2]) => (c > c1 || c === c1 && v >= v1) && (c < c2 || c === c2 && v <= v2));
     const need = chapters.filter(c => reading.some(([c1, , c2]) => c >= c1 && c <= c2));
     const parts = await Promise.all(need.map(c => json(`${version.id}/${bookId}/${c}.json`)));
@@ -81,7 +98,6 @@ if (reading.length) {
     $('whole').hidden = false;
     $('whole').href = url(version.id, bookId, chapter);
 } else {
-    $('title').textContent = `${bookName} ${chapter}`;
     text.innerHTML = (await json(`${version.id}/${bookId}/${chapter}.json`)).map(v => verseRow(chapter, v)).join('');
     const i = chapters.indexOf(chapter);
     if (i > 0) { $('prev').hidden = false; $('prev').href = url(version.id, bookId, chapters[i - 1]); }
@@ -89,5 +105,5 @@ if (reading.length) {
 }
 // #v<chapter>-<verse> (from search): the verses arrive after the browser's own jump and :target
 const found = document.getElementById(location.hash.slice(1));
-found?.parentElement.classList.add('found');
+(found?.matches('p') ? found.nextElementSibling : found?.parentElement)?.classList.add('found');
 found?.scrollIntoView({ block: 'center' });

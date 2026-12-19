@@ -304,6 +304,7 @@ button.btn { cursor: pointer; }
     line-height: 1.6; font-size: 1.05rem;
     p { margin: 0 0 .35rem; }
     sup { color: var(--ink-3); font-size: .7rem; margin-inline-end: .15rem; }
+    .source-line { margin: .8rem 0 0; color: var(--ink-3); font-family: var(--ui); font-size: .75rem; }
     &.cu { font-size: 1.35rem; }
     .rubric { color: var(--kinovar); font-size: .85em; }
     .chapter-head { font-size: 1.1rem; color: var(--kinovar); margin: 1rem 0 .3rem; }

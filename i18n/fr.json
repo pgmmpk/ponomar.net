@@ -169,5 +169,7 @@
  "update-location": "Mettre à jour la position",
  "sunrise": "Lever du soleil",
  "sunset": "Coucher du soleil",
- "full-services-for-tomorrow": "Tous les offices de demain"
+ "full-services-for-tomorrow": "Tous les offices de demain",
+ "composite-readings": "Lectures composées",
+ "and-others": "etc."
 }
