@@ -341,7 +341,7 @@ button.btn { cursor: pointer; }
   .readings dd { margin: 0 0 .6rem; }
   @media (max-width: 600px) { /* phones: less air between the parts of the day */
     padding-top: 1rem;
-    .dayhead h1 { flex: 1; text-align: center; }
+    .dayhead { gap: .4rem; h1 { flex: 1; text-align: center; white-space: nowrap; font-size: clamp(.95rem, 4.6vw, 1.6rem); } .btn { padding: 0 .45em; } }
     .civil { margin-bottom: .75rem; text-align: center; }
     #cycle { margin: 0 0 .5rem; }
     .section-head { margin: 1.25rem 0 .4rem; }
