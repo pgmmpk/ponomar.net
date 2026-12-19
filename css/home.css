@@ -341,7 +341,8 @@ button.btn { cursor: pointer; }
   .readings dd { margin: 0 0 .6rem; }
   @media (max-width: 600px) { /* phones: less air between the parts of the day */
     padding-top: 1rem;
-    .civil { margin-bottom: .75rem; }
+    .dayhead h1 { flex: 1; text-align: center; }
+    .civil { margin-bottom: .75rem; text-align: center; }
     #cycle { margin: 0 0 .5rem; }
     .section-head { margin: 1.25rem 0 .4rem; }
     .saints { padding-left: 1rem; margin-bottom: 0; }
