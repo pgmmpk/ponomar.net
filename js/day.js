@@ -98,7 +98,7 @@ export async function describe(ctx, date) {
     const readingHtml = r => {
         const [, book, verses] = r.reading.match(/^(.*)_(.*)$/) ?? [, r.reading, ''];
         const url = new URL(`lectionary.html?lang=${encodeURIComponent(lang)}&book=${encodeURIComponent(book)}&reading=${encodeURIComponent(verses)}`, base);
-        return `<a href="${url}">${esc(books[book] ?? book)} ${esc(verses)}</a>` + (r.pericope ? ` (§ ${esc(r.pericope)})` : '');
+        return `<a href="${url}">${esc(books[book] ?? book)} ${esc(verses)}</a>` + (r.pericope ? ` (§ ${esc(r.pericope.replace('mid.', t.pericope_mid ?? 'mid.'))})` : '');
     };
     const readings = SERVICES.map(type => ({
         type, label: t[type] ?? type,
