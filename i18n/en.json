@@ -174,5 +174,7 @@
  "and-others": "etc.",
  "library-tagline-cu": "Church Slavonic service books in Unicode. Read them on any screen, copy the text into your own documents, print it, or check it against the printed page.",
  "library-tagline-en": "Orthodox service books in English. Read them on any screen, copy the text into your own documents, or print it.",
- "psalm-140-2-sung-at": "Psalm 140:2 (LXX), sung at Vespers"
+ "psalm-140-2-sung-at": "Psalm 140:2 (LXX), sung at Vespers",
+ "books-in-english": "Service books in English",
+ "books-in-church-slavonic": "Service books in Church Slavonic"
 }

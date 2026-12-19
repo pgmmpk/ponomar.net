@@ -21,8 +21,10 @@ const scanLink = (vol, label, cls = 'btn btn-ghost') =>
 // Each shelf's motto and tagline, as on the libraries' own sites (Psalm 140:2, sung at Vespers)
 const INTRO = {
     maktabah: { lang: 'cu', verse: '<span class="bukvitsa">Д</span>а и҆спра́витсѧ мл҃тва моѧ̀, ꙗ҆́кѡ кади́ло пред̾ тобо́ю, воздѣѧ́нїе рꙋкꙋ̀ моє́ю, же́ртва вече́рнѧѧ.',
+        other: ['english', t('books-in-english', 'Service books in English')],
         tagline: t('library-tagline-cu', 'Church Slavonic service books in Unicode. Read them on any screen, copy the text into your own documents, print it, or check it against the printed page.') },
     english: { lang: 'en', verse: '<span class="bukvitsa">L</span>et my prayer be set forth as incense before Thee, the lifting up of my hands as an evening sacrifice.',
+        other: ['maktabah', t('books-in-church-slavonic', 'Service books in Church Slavonic')],
         tagline: t('library-tagline-en', 'Orthodox service books in English. Read them on any screen, copy the text into your own documents, or print it.') },
 };
 
@@ -137,6 +139,7 @@ ${chapters.map(c => `      <li><a href="${c.file}.html"><span class="toc-name">$
 <main id="main" class="library">
   <section class="intro"><h1>${both({ en: site.title_en, ru: site.title_ru })}</h1>${INTRO[lib] ? `
     <p class="tagline">${INTRO[lib].tagline}</p>
+    <p class="other-library"><a href="../${INTRO[lib].other[0]}/index.html">${INTRO[lib].other[1]} →</a></p>
     <figure class="verse" lang="${INTRO[lib].lang}">
       <blockquote${INTRO[lib].lang === 'cu' ? ' class="cu"' : ''}>${INTRO[lib].verse}</blockquote>
       <figcaption>${t('psalm-140-2-sung-at', 'Psalm 140:2 (LXX), sung at Vespers')}</figcaption>
