@@ -79,7 +79,13 @@ text.dir = version.rtl ? 'rtl' : 'ltr';
 text.lang = version.id.split('/bible/')[0].replace('cu/ru', 'ru').replace('/', '-');
 if (version.id.startsWith('cu/bible/')) text.classList.add('cu');
 
-const verseRow = (c, [label, html]) => `<p><sup id="v${c}-${parseInt(label)}">${label}</sup> ${html}</p>`;
+// a composite reading's verses are numbered 1, 2, … and each begins with its source, "[Prov 10:7]":
+// the source is shown as the verse's label, the occasion (the first verse's rubric) as a line above
+const verseRow = (c, [label, html]) => {
+    const [, rubric = '', source] = bookId === 'Composite' && html.match(/^(<span class="rubric">.*?<\/span>)?\s*\[([^\]]+)\]\s*/) || [];
+    if (source !== undefined) html = html.replace(/^(<span class="rubric">.*?<\/span>)?\s*\[[^\]]+\]\s*/, '');
+    return (rubric && `<p>${rubric}</p>`) + `<p><sup id="v${c}-${parseInt(label)}">${source ?? label}</sup> ${html}</p>`;
+};
 if (reading.length) {
     const inRange = (c, v) => reading.some(([c1, v1, c2, v2]) => (c > c1 || c === c1 && v >= v1) && (c < c2 || c === c2 && v <= v2));
     const need = chapters.filter(c => reading.some(([c1, , c2]) => c >= c1 && c <= c2));
