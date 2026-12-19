@@ -30,9 +30,9 @@ export function parseReading(text) {
 const index = await json('index.json');
 const versionFor = lang => index.find(v => v.id.startsWith(lang + '/bible/'));
 const wanted = index.find(v => v.id === q.get('version')) ?? versionFor(q.get('lang') ?? dataLang()) ?? index[0];
-// a version without the book asked for: another one that has it, in the same language if possible
+// a version without the book asked for: another one that has it, in the same language family if possible
 const has = v => !q.get('book') || v.books.some(b => b[0] === q.get('book'));
-const sameLang = v => v.id.split('/bible/')[0] === wanted.id.split('/bible/')[0];
+const sameLang = v => v.id.split('/')[0] === wanted.id.split('/')[0]; // Russian (cu/ru) falls back to Church Slavonic (cu)
 const version = has(wanted) ? wanted : index.find(v => has(v) && sameLang(v)) ?? index.find(has) ?? wanted;
 const book = version.books.find(b => b[0] === q.get('book')) ?? version.books[0];
 const [bookId, bookName, , chapters] = book;
