@@ -8,6 +8,19 @@ const zh = () => ui() === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'; // one Chinese scri
 
 const LANGUAGES = [['all'], ['ru', 'Русский'], ['cu', 'Церковнославянский'], ['en', 'English'], ['fr', 'Français'], ['el', 'Ελληνικά'], ['zh', '中文']];
 const pageLang = language => language === 'cu' ? 'ru' : language;
+const plain = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/…/g, ' ');
+const words = h => plain(h).split(/\s+/).filter(Boolean);
+/** url#:~:text=prefix-,found,-suffix: "found" runs from the snippet's first marked word to its last, if close. */
+export function fragment(url, snippet) {
+    const first = snippet.indexOf('<mark>'), last = snippet.lastIndexOf('</mark>');
+    if (first < 0) return url;
+    const enc = s => encodeURIComponent(s).replace(/-/g, '%2D').replace(/,/g, '%2C');
+    let found = words(snippet.slice(first, last));
+    if (found.length > 8) found = words(snippet.slice(first, snippet.indexOf('</mark>')));
+    const prefix = words(snippet.slice(0, first)).slice(-4), suffix = words(snippet.slice(found.length > 1 ? last : snippet.indexOf('</mark>'))).slice(0, 4);
+    return url + '#:~:text=' + (prefix.length ? enc(prefix.join(' ')) + '-,' : '') + enc(found.join(' ')) + (suffix.length ? ',-' + enc(suffix.join(' ')) : '');
+}
+
 const KINDS = {
     saints: {
         languageOf: group => group,
@@ -20,7 +33,9 @@ const KINDS = {
     },
     library: { // the found word: the browser scrolls to it (a text fragment)
         languageOf: group => group,
-        link: (doc, language, snippet) => doc.url + (snippet.match(/<mark>([^<]+)<\/mark>/) ? `#:~:text=${encodeURIComponent(snippet.match(/<mark>([^<]+)<\/mark>/)[1])}` : ''),
+        // a text fragment for the found words ("Let my prayer", a quoted phrase) with the words around them,
+        // so the page scrolls to this occurrence, not to the first "Let" in the chapter
+        link: (doc, language, snippet) => fragment(doc.url, snippet),
     },
 };
 
