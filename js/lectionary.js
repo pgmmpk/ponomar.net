@@ -80,11 +80,12 @@ text.lang = version.id.split('/bible/')[0].replace('cu/ru', 'ru').replace('/', '
 if (version.id.startsWith('cu/bible/')) text.classList.add('cu');
 
 // a composite reading's verses are numbered 1, 2, … and each begins with its source, "[Prov 10:7]":
-// the source is shown as the verse's label, the occasion (the first verse's rubric) as a line above
+// the source is a line above its verse, the occasion (the first verse's rubric) a line above all
 const verseRow = (c, [label, html]) => {
     const [, rubric = '', source] = bookId === 'Composite' && html.match(/^(<span class="rubric">.*?<\/span>)?\s*\[([^\]]+)\]\s*/) || [];
     if (source !== undefined) html = html.replace(/^(<span class="rubric">.*?<\/span>)?\s*\[[^\]]+\]\s*/, '');
-    return (rubric && `<p>${rubric}</p>`) + `<p><sup id="v${c}-${parseInt(label)}">${source ?? label}</sup> ${html}</p>`;
+    if (source === undefined) return `<p><sup id="v${c}-${parseInt(label)}">${label}</sup> ${html}</p>`;
+    return (rubric && `<p>${rubric}</p>`) + `<p class="source-line" id="v${c}-${parseInt(label)}">${source}</p><p>${html}</p>`;
 };
 if (reading.length) {
     const inRange = (c, v) => reading.some(([c1, v1, c2, v2]) => (c > c1 || c === c1 && v >= v1) && (c < c2 || c === c2 && v <= v2));
@@ -104,5 +105,5 @@ if (reading.length) {
 }
 // #v<chapter>-<verse> (from search): the verses arrive after the browser's own jump and :target
 const found = document.getElementById(location.hash.slice(1));
-found?.parentElement.classList.add('found');
+(found?.matches('p') ? found.nextElementSibling : found?.parentElement)?.classList.add('found');
 found?.scrollIntoView({ block: 'center' });
