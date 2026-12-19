@@ -60,6 +60,9 @@ const walk = dir => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).
 // the Bible short names ("#books"), the saints that have icons ("#icons") and those with a life ("#lives"): only saints with either get a link.
 const NEEDED = /^xml\/(\d\d\/\d\d|triodion\/\d+|pentecostarion\/\d+|lives\/\d+|Commands\/(Fasting|DivineLiturgy))\.xml$/;
 const bible = readFileSync(join(data, 'xml/bible.xml'), 'utf8');
+// A composite reading ("Composite_3", stitched from many verses) is named by its first passage, "Prov 10:7 etc."
+const composite = Object.fromEntries([...readFileSync(join(data, 'en/bible/kjv/Composite.text'), 'utf8')
+    .matchAll(/\*\* Composite (\d+):[^[]*\[([^\]]+?) (\d+:\d+)\]/g)].map(m => [m[1], [m[2].replace(/ /g, '_'), m[3]]]));
 const locales = JSON.parse(readFileSync(join(root, 'scripts/locales.json'), 'utf8'));
 // Icons: copied to icons/<cu|el>/<CId>/<n>.jpg; the core chunk says how many each saint has ("#icons")
 const icons = {};
@@ -101,6 +104,7 @@ for (const lang of LANGS) {
             }
         }
     }
+    chunks.core['#composite'] = composite;
     const version = bible.split('<BIBLE ').find(b => b.startsWith(`Id="${lang}/bible/`)) ?? '';
     chunks.core['#t'] = locales[lang];
     chunks.core['#icons'] = icons;

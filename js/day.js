@@ -43,8 +43,8 @@ const cache = {};
 export function load(lang) {
     return cache[lang] ??= (async () => {
         const engine = new ChunkEngine(lang);
-        const { '#t': t, '#books': books, '#icons': icons, '#lives': lives } = await engine.load('core');
-        return { lang, engine, db: new Database(engine).lang(lang), t, books, icons, lives: new Set(lives) };
+        const { '#t': t, '#books': books, '#composite': composite, '#icons': icons, '#lives': lives } = await engine.load('core');
+        return { lang, engine, db: new Database(engine).lang(lang), t, books, composite, icons, lives: new Set(lives) };
     })();
 }
 
@@ -80,7 +80,7 @@ function longDate(date, civil) {
 
 /** Everything shown for one Julian date, as HTML-ready strings. */
 export async function describe(ctx, date) {
-    const { lang, t, books, icons, lives } = ctx;
+    const { lang, t, books, composite, icons, lives } = ctx;
     const p = await compute(ctx, date);
     const civil = date.toGregorian();
     const am = date.year + (date.month >= 9 ? 5509 : 5508);
@@ -98,7 +98,9 @@ export async function describe(ctx, date) {
     const readingHtml = r => {
         const [, book, verses] = r.reading.match(/^(.*)_(.*)$/) ?? [, r.reading, ''];
         const url = new URL(`lectionary.html?lang=${encodeURIComponent(lang)}&book=${encodeURIComponent(book)}&reading=${encodeURIComponent(verses)}`, base);
-        return `<a href="${url}">${esc(books[book] ?? book)} ${esc(verses)}</a>` + (r.pericope ? ` (§ ${esc(r.pericope)})` : '');
+        const first = book === 'Composite' && composite?.[verses];
+        const label = first ? `${books[first[0]] ?? first[0]} ${first[1]} ${t.and_others ?? 'etc.'}` : `${books[book] ?? book} ${verses}`;
+        return `<a href="${url}">${esc(label)}</a>` + (r.pericope ? ` (§ ${esc(r.pericope)})` : '');
     };
     const readings = SERVICES.map(type => ({
         type, label: t[type] ?? type,

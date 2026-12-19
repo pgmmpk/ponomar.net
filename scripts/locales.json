@@ -67,7 +67,8 @@
   "tone5": "Tone V",
   "tone6": "Tone VI",
   "tone7": "Tone VII",
-  "tone8": "Tone VIII"
+  "tone8": "Tone VIII",
+  "and_others": "etc."
  },
  "en/UK": {
   "name": "Ponomar",
@@ -137,7 +138,8 @@
   "tone5": "Tone V",
   "tone6": "Tone VI",
   "tone7": "Tone VII",
-  "tone8": "Tone VIII"
+  "tone8": "Tone VIII",
+  "and_others": "etc."
  },
  "fr": {
   "name": "Ponomar",
@@ -207,7 +209,8 @@
   "tone5": "Ton 5",
   "tone6": "Ton 6",
   "tone7": "Ton 7",
-  "tone8": "Ton 8"
+  "tone8": "Ton 8",
+  "and_others": "etc."
  },
  "cu/ru": {
   "name": "Пономарь",
@@ -277,7 +280,8 @@
   "tone5": "Глас 5-й",
   "tone6": "Глас 6-й",
   "tone7": "Глас 7-й",
-  "tone8": "Глас 8-й"
+  "tone8": "Глас 8-й",
+  "and_others": "и др."
  },
  "zh/Hans": {
   "name": "波诺马里项目",
@@ -347,7 +351,8 @@
   "tone5": "第五调式",
   "tone6": "第六调式",
   "tone7": "第七调式",
-  "tone8": "第八调式"
+  "tone8": "第八调式",
+  "and_others": "等"
  },
  "zh/Hant": {
   "name": "波諾馬里項",
@@ -417,7 +422,8 @@
   "tone5": "第五調式",
   "tone6": "第六調式",
   "tone7": "第七調式",
-  "tone8": "第八調式"
+  "tone8": "第八調式",
+  "and_others": "等"
  },
  "el": {
   "name": "Πρόγραμμα ΠΟΝΟΜΑΡ",
@@ -487,6 +493,7 @@
   "tone5": "Ἦχος πλ. α΄",
   "tone6": "Ἦχος πλ. β΄",
   "tone7": "Ἦχος βαρύς",
-  "tone8": "Ἦχος πλ. δ΄"
+  "tone8": "Ἦχος πλ. δ΄",
+  "and_others": "κ.ἄ."
  }
 }
