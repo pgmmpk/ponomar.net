@@ -113,7 +113,8 @@ export async function describe(ctx, date) {
     return {
         date: `${longDate(date, civil)} (${am})`,
         civil: longDate(civil, civil),
-        cycle: cycle ? `<b>${cycle.name?.Nominative ?? ''}${p.tone > 0 ? (lang.startsWith('zh') ? '，' : ', ') + lowerFirst(t['tone' + p.tone]) : ''}</b>` : '',
+        cycle: cycle ? `<b>${((cycle.name?.Nominative ?? '') + (p.tone > 0 ? (lang.startsWith('zh') ? '，' : ', ') + lowerFirst(t['tone' + p.tone]) : ''))
+            .replace(/[^\s<>]*\d-[^\s<>]+/g, w => `<span class="nowrap">${w}</span>`)}</b>` : '', // "3-й" never splits at the hyphen
         saints: saints.map(saintHtml),
         fasting: t['fast_' + p.fastingCode] ?? '',
         readings, icon,
