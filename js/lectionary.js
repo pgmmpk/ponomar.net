@@ -49,8 +49,19 @@ if (!q.has('version') || q.has('lang')) {
     u.searchParams.set('version', version.id);
     history.replaceState(null, '', u);
 }
-$('book').innerHTML = version.books.map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
-$('book').value = bookId;
+// a composite reading ("Composite 3") is titled by its first passage, as the menologion names it
+const composite = bookId === 'Composite' && (await json('composite.json'))[reading.length ? q.get('reading') : chapter];
+const t = (key, fallback) => window.ponomarT?.(key) ?? fallback;
+const nameOf = id => version.books.find(b => b[0] === id)?.[1] ?? id;
+function labels() {
+    $('book').innerHTML = version.books.map(([id, name]) =>
+        `<option value="${id}">${id === 'Composite' ? t('composite-readings', name) : name}</option>`).join('');
+    $('book').value = bookId;
+    $('title').textContent = composite ? `${nameOf(composite[0])} ${composite[1]} ${t('and-others', 'etc.')}`
+        : `${bookName} ${reading.length ? q.get('reading') : chapter}`;
+}
+labels();
+document.addEventListener('ponomar:lang', labels);
 $('chapter').innerHTML = chapters.map(c => `<option>${c}</option>`).join('');
 $('chapter').value = chapter;
 $('version').addEventListener('change', e => {
@@ -70,7 +81,6 @@ if (version.id.startsWith('cu/bible/')) text.classList.add('cu');
 
 const verseRow = (c, [label, html]) => `<p><sup id="v${c}-${parseInt(label)}">${label}</sup> ${html}</p>`;
 if (reading.length) {
-    $('title').textContent = `${bookName} ${q.get('reading')}`;
     const inRange = (c, v) => reading.some(([c1, v1, c2, v2]) => (c > c1 || c === c1 && v >= v1) && (c < c2 || c === c2 && v <= v2));
     const need = chapters.filter(c => reading.some(([c1, , c2]) => c >= c1 && c <= c2));
     const parts = await Promise.all(need.map(c => json(`${version.id}/${bookId}/${c}.json`)));
@@ -81,7 +91,6 @@ if (reading.length) {
     $('whole').hidden = false;
     $('whole').href = url(version.id, bookId, chapter);
 } else {
-    $('title').textContent = `${bookName} ${chapter}`;
     text.innerHTML = (await json(`${version.id}/${bookId}/${chapter}.json`)).map(v => verseRow(chapter, v)).join('');
     const i = chapters.indexOf(chapter);
     if (i > 0) { $('prev').hidden = false; $('prev').href = url(version.id, bookId, chapters[i - 1]); }

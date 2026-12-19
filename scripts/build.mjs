@@ -153,6 +153,7 @@ for (const block of bible.split('<BIBLE ').slice(1)) {
     versions.push({ id, name, rtl, books });
 }
 writeFileSync(join(out, 'bible/index.json'), JSON.stringify(versions));
+writeFileSync(join(out, 'bible/composite.json'), JSON.stringify(composite));
 console.log('bible', versions.length, 'versions', versions.reduce((n, v) => n + v.books.length, 0), 'books');
 
 // Cache busting: browsers may keep files for 10 minutes (GitHub Pages), and a new page with old
