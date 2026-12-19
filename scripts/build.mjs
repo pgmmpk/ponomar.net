@@ -33,15 +33,21 @@ for (const f of readdirSync(join(pjs, 'src'))) {
 }
 
 // The masthead is in scripts/masthead.html; a page has <!-- masthead [its own link] -->.
+// Installing the site as an app (manifest.webmanifest): added after each page's favicon link.
+const install = html => html.replace(/(<link rel="icon" href="((?:\.\.\/)*|\{root\})images\/favicon\.svg"[^>]*>)/, (m, link, up) => `${link}
+<link rel="manifest" href="${up}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${up}images/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a32" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10201b" media="(prefers-color-scheme: dark)">`);
 const masthead = (up, current) => readFileSync(join(root, 'scripts/masthead.html'), 'utf8')
     .replace(/href="(?!https?:)/g, `href="${up}`).replace(`href="${up}${current}"`, '$& aria-current="page"');
 for (const f of readdirSync(out).filter(f => f.endsWith('.html'))) {
     const p = join(out, f);
-    writeFileSync(p, readFileSync(p, 'utf8').replace(/<!-- masthead ?(\S*) -->/, (_, current) => masthead('', current)));
+    writeFileSync(p, install(readFileSync(p, 'utf8').replace(/<!-- masthead ?(\S*) -->/, (_, current) => masthead('', current))));
 }
 const page = readFileSync(join(root, 'scripts/library-page.html'), 'utf8');
 for (const lib of libraries(join(root, '_data'))) {
-    buildLibrary(lib, out, o => page.replace(/\{(\w+)\}/g, (_, k) => k === 'masthead' ? masthead(o.root, o.current) : o[k]));
+    buildLibrary(lib, out, o => install(page).replace(/\{(\w+)\}/g, (_, k) => k === 'masthead' ? masthead(o.root, o.current) : o[k]));
 }
 
 cpSync(join(hayfind, 'src'), join(out, 'js/hayfind'), { recursive: true }); // search (scripts/search.mjs builds its index)
