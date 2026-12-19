@@ -162,14 +162,11 @@ figure.verse {
   font-family: "Ponomar", "Ponomar Unicode", "Ponomar Unicode TT", "Segoe UI Symbol", "Noto Sans Symbols", sans-serif; font-size: 130%;
   &.red { color: var(--kinovar); }
 }
-.today-meta {
+.today-meta { /* "Label: value" rows, each wrapping like a sentence */
   margin: 0; display: grid; gap: .35rem; font-size: .92rem; color: var(--ink-2);
-  div {
-    display: grid; gap: 0 .75rem;
-    @media (min-width: 600px) { grid-template-columns: 9.5rem minmax(0, 1fr); }
-  }
-  dt { font-weight: 700; color: var(--ink); }
-  dd { margin: 0; }
+  :is(dt, dd) { display: inline; }
+  dt { font-weight: 700; color: var(--ink); &::after { content: ":"; } }
+  dd { margin: 0 1em 0 .3em; }
 }
 .today-actions { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 
@@ -326,6 +323,7 @@ button.btn { cursor: pointer; }
   .hymns { line-height: 1.6; margin: 0 0 1.5rem; h2 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; } }
 }
 
+.sun { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2em; }
 .menologion {
   padding-top: 2rem; display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr);
   @media (min-width: 60rem) { grid-template-columns: minmax(0, 1fr) 19rem; }
