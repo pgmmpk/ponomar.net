@@ -18,6 +18,14 @@ const scanUrl = (vol, page) => vol.archive ? `${vol.url}/page/n${Math.max(0, pag
 const scanLink = (vol, label, cls = 'btn btn-ghost') =>
     `<a class="${cls}" href="${esc(vol.url)}" target="_blank" rel="noopener">${label}${vol.archive ? '<span class="ext"> · archive.org</span>' : ''}</a>`;
 
+// Each shelf's motto and tagline, as on the libraries' own sites (Psalm 140:2, sung at Vespers)
+const INTRO = {
+    maktabah: { lang: 'cu', verse: '<span class="bukvitsa">Д</span>а и҆спра́витсѧ мл҃тва моѧ̀, ꙗ҆́кѡ кади́ло пред̾ тобо́ю, воздѣѧ́нїе рꙋкꙋ̀ моє́ю, же́ртва вече́рнѧѧ.',
+        tagline: t('library-tagline-cu', 'Church Slavonic service books in Unicode. Read them on any screen, copy the text into your own documents, print it, or check it against the printed page.') },
+    english: { lang: 'en', verse: '<span class="bukvitsa">L</span>et my prayer be set forth as incense before Thee, the lifting up of my hands as an evening sacrifice.',
+        tagline: t('library-tagline-en', 'Orthodox service books in English. Read them on any screen, copy the text into your own documents, or print it.') },
+};
+
 export function buildLibrary(data, out, page) {
     const lib = basename(data), dst = join(out, lib);
     const { site, categories, books } = JSON.parse(readFileSync(join(data, 'catalog.json'), 'utf8'));
@@ -127,7 +135,12 @@ ${chapters.map(c => `      <li><a href="${c.file}.html"><span class="toc-name">$
     const shelves = categories.map(c => ({ ...c, books: books.filter(b => b.category === c.id) })).filter(c => c.books.length);
     render('index.html', plain({ en: site.title_en, ru: site.title_ru }), `
 <main id="main" class="library">
-  <section class="intro"><h1>${both({ en: site.title_en, ru: site.title_ru })}</h1></section>
+  <section class="intro"><h1>${both({ en: site.title_en, ru: site.title_ru })}</h1>${INTRO[lib] ? `
+    <p class="tagline">${INTRO[lib].tagline}</p>
+    <figure class="verse" lang="${INTRO[lib].lang}">
+      <blockquote${INTRO[lib].lang === 'cu' ? ' class="cu"' : ''}>${INTRO[lib].verse}</blockquote>
+      <figcaption>${t('psalm-140-2-sung-at', 'Psalm 140:2 (LXX), sung at Vespers')}</figcaption>
+    </figure>` : ''}</section>
   <div class="finder" role="search">
     <label><span class="visually-hidden" data-i18n="find-a-book">Find a book</span>
       <input type="search" id="book-filter" autocomplete="off" spellcheck="false" data-i18n-placeholder="find-a-book" placeholder="Find a book"></label>

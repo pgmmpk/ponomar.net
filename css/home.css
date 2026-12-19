@@ -131,6 +131,7 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
 figure.verse {
   margin: 1.25rem 0 0; max-width: 34rem;
   blockquote { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.38; }
+  &[lang="en"] blockquote { font-family: "EBGaramond", Georgia, serif; }
   figcaption { font-family: var(--ui); clear: both; margin-top: .5rem; font-size: .85rem; color: var(--ink-3); }
   @media (min-width: 900px) { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
