@@ -331,7 +331,7 @@ button.btn { cursor: pointer; }
   @media (min-width: 60rem) { grid-template-columns: minmax(0, 1fr) 19rem; }
   .dayhead {
     display: flex; align-items: center; gap: .6rem; margin: 0 0 .25rem;
-    h1 { margin: 0; font-size: 1.6rem; }
+    h1 { margin: 0; font-size: clamp(1.15rem, 5vw, 1.6rem); }
     .btn { flex: none; font-size: 1.3rem; padding: 0 .6em; }
   }
   .civil { margin: 0 0 1.5rem; color: var(--ink-2); }
@@ -339,6 +339,13 @@ button.btn { cursor: pointer; }
   :is(.saints, .readings) { margin-top: 0; }
   .saints { padding-left: 1.2rem; line-height: 1.5; }
   .readings dd { margin: 0 0 .6rem; }
+  @media (max-width: 600px) { /* phones: less air between the parts of the day */
+    padding-top: 1rem;
+    .civil { margin-bottom: .75rem; }
+    #cycle { margin: 0 0 .5rem; }
+    .section-head { margin: 1.25rem 0 .4rem; }
+    .saints { padding-left: 1rem; margin-bottom: 0; }
+  }
   .source { color: var(--ink-2); }
   .minical {
     max-width: 22rem; order: 1; margin-top: 2rem; /* below the day on narrow screens */
