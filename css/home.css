@@ -127,10 +127,12 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
   @media (min-width: 900px) { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
 }
 .tagline { margin: .25rem 0 0; color: var(--ink-2); max-width: 36em; font-size: 1.05rem; }
+.other-library { margin: .6rem 0 0; font-size: .95rem; }
 #text p.found { background: color-mix(in srgb, var(--gilt) 30%, transparent); }
 figure.verse {
   margin: 1.25rem 0 0; max-width: 34rem;
   blockquote { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.38; }
+  &[lang="en"] blockquote { font-family: "EBGaramond", Georgia, serif; }
   figcaption { font-family: var(--ui); clear: both; margin-top: .5rem; font-size: .85rem; color: var(--ink-3); }
   @media (min-width: 900px) { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }

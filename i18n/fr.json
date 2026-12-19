@@ -171,5 +171,10 @@
  "sunset": "Coucher du soleil",
  "full-services-for-tomorrow": "Tous les offices de demain",
  "composite-readings": "Lectures composées",
- "and-others": "etc."
+ "and-others": "etc.",
+ "library-tagline-cu": "Livres liturgiques en slavon d’Église, en Unicode : lisez-les sur tout écran, copiez le texte dans vos documents, imprimez-le ou comparez-le avec l’édition imprimée.",
+ "library-tagline-en": "Livres liturgiques orthodoxes en anglais : lisez-les sur tout écran, copiez le texte dans vos documents ou imprimez-le.",
+ "psalm-140-2-sung-at": "Psaume 140:2 (LXX), chanté aux vêpres",
+ "books-in-english": "Livres liturgiques en anglais",
+ "books-in-church-slavonic": "Livres liturgiques en slavon d’Église"
 }
