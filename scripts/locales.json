@@ -68,7 +68,8 @@
   "tone6": "Tone VI",
   "tone7": "Tone VII",
   "tone8": "Tone VIII",
-  "pericope_mid": "mid."
+  "pericope_mid": "mid.",
+  "and_others": "etc."
  },
  "en/UK": {
   "name": "Ponomar",
@@ -139,7 +140,8 @@
   "tone6": "Tone VI",
   "tone7": "Tone VII",
   "tone8": "Tone VIII",
-  "pericope_mid": "mid."
+  "pericope_mid": "mid.",
+  "and_others": "etc."
  },
  "fr": {
   "name": "Ponomar",
@@ -210,7 +212,8 @@
   "tone6": "Ton 6",
   "tone7": "Ton 7",
   "tone8": "Ton 8",
-  "pericope_mid": "à partir du milieu"
+  "pericope_mid": "à partir du milieu",
+  "and_others": "etc."
  },
  "cu/ru": {
   "name": "Пономарь",
@@ -281,7 +284,8 @@
   "tone6": "Глас 6-й",
   "tone7": "Глас 7-й",
   "tone8": "Глас 8-й",
-  "pericope_mid": "от полу́"
+  "pericope_mid": "от полу́",
+  "and_others": "и др."
  },
  "zh/Hans": {
   "name": "波诺马里项目",
@@ -352,7 +356,8 @@
   "tone6": "第六调式",
   "tone7": "第七调式",
   "tone8": "第八调式",
-  "pericope_mid": "自中段"
+  "pericope_mid": "自中段",
+  "and_others": "等"
  },
  "zh/Hant": {
   "name": "波諾馬里項",
@@ -423,7 +428,8 @@
   "tone6": "第六調式",
   "tone7": "第七調式",
   "tone8": "第八調式",
-  "pericope_mid": "自中段"
+  "pericope_mid": "自中段",
+  "and_others": "等"
  },
  "el": {
   "name": "Πρόγραμμα ΠΟΝΟΜΑΡ",
@@ -494,6 +500,7 @@
   "tone6": "Ἦχος πλ. β΄",
   "tone7": "Ἦχος βαρύς",
   "tone8": "Ἦχος πλ. δ΄",
-  "pericope_mid": "ἐκ μέσου"
+  "pericope_mid": "ἐκ μέσου",
+  "and_others": "κ.ἄ."
  }
 }
