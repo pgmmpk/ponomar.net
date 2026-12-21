@@ -326,6 +326,7 @@ button.btn { cursor: pointer; }
   .hymns { line-height: 1.6; margin: 0 0 1.5rem; h2 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; } }
 }
 
+.sun-note { margin: .2rem 0 0; font-size: .8rem; color: var(--ink-3); }
 .sun { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2em; }
 .menologion {
   padding-top: 2rem; display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr);
