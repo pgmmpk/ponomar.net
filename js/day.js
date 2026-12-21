@@ -109,7 +109,7 @@ export async function describe(ctx, date) {
     // Each reading is named by the day it belongs to, as AA's menologion.cgi: a reading of another week
     // (EffWeek, e.g. the Lukan jump) by that week's day, one moved from a neighbour day by that day,
     // a Sunday Matins Gospel by its number among the eleven. On Saturdays the Menaion comes first.
-    const nameOf = async (s, r, type) => {
+    const nameOf = async (s, v, r, type) => {
         const n = MATINS_GOSPELS.indexOf(r.reading) + 1;
         if (type === 'matins' && n && t['MG' + n]) return t['MG' + n].replace(/^[\[(（]|[\])）]$/g, '');
         let cid = +(r.cid ?? s.cid);
@@ -117,13 +117,14 @@ export async function describe(ctx, date) {
         const eff = /^\d+$/.test(r.effWeek ?? '') && +r.effWeek; // SBN, SAE...: not a week
         if (eff && cid > 9050 && cid <= 9315 && eff !== week) cid += 7 * (eff - week);
         const day = cid === +s.cid ? s : await life(ctx, String(cid), date);
-        return ((eff || r.cid) && day?.name?.Nominative || day?.name?.Genetive || day?.name?.Short) ?? s.name?.Short ?? ''; // the full name where a week is meant
+        const full = eff || v.readings.some(x => x.cid); // with readings moved from another day, every day is named in full
+        return (full && day?.name?.Nominative || day?.name?.Genetive || day?.name?.Short) ?? s.name?.Short ?? ''; // the full name where a week is meant
     };
     const ordered = date.dayOfWeek === 6 ? [...saints, ...p.saints.filter(s => s.src !== 'menaion')] : p.saints;
     const readings = (await Promise.all(SERVICES.map(async type => ({
         type, label: t[type] ?? type,
         items: await Promise.all(ordered.flatMap(s => (s.services ?? []).filter(v => v.type === type)
-            .flatMap(v => (v.readings ?? []).map(async r => ({ html: readingHtml(r), source: await nameOf(s, r, type) }))))),
+            .flatMap(v => (v.readings ?? []).map(async r => ({ html: readingHtml(r), source: await nameOf(s, v, r, type) }))))),
     })))).filter(g => g.items.length);
 
     const icon = p.saints.map(s => iconOf(ctx, s.cid)).find(Boolean) ?? null;
