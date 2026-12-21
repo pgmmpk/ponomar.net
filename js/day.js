@@ -12,6 +12,8 @@ const json = async path => {
 // Typikon signs by rank, as in the data's LanguagePacks.xml (ranks 0 and 1 have none)
 const SIGNS = ['', '', '🕃', '🕃', '🕂', '🕁', '🕀', '🕀', '🕀'];
 const SERVICES = ['vespers', 'matins', 'prime', 'terce', 'sexte', 'none', 'liturgy'];
+const MATINS_GOSPELS = ['Mt_28:16-20', 'Mk_16:1-8', 'Mk_16:9-20', 'Lk_24:1-12', 'Lk_24:12-35', 'Lk_24:36-53',
+    'Jn_20:1-10', 'Jn_20:11-18', 'Jn_20:19-31', 'Jn_21:1-14', 'Jn_21:15-25'];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 /** Thrown by the engine when ponomar.js needs a chunk that is not loaded yet. */
@@ -54,7 +56,9 @@ export async function compute(ctx, date) {
     await ctx.engine.load(`${pad(date.month)}-${pad(date.day)}`); // the chunk every date needs
     for (;;) {
         try {
-            return new Ponomar(ctx.db, date);
+            const p = new Ponomar(ctx.db, date);
+            p.execCommand(Math.max(...p.saints.map(s => Number(s.type) || 0))); // feasts suppress or move the weekday readings, as AA's menologion.cgi
+            return p;
         } catch (e) {
             if (!(e instanceof Missing)) throw e;
             await ctx.engine.load(e.chunk);
@@ -102,11 +106,25 @@ export async function describe(ctx, date) {
         const label = first ? `${books[first[0]] ?? first[0]} ${first[1]} ${t.and_others ?? 'etc.'}` : `${books[book] ?? book} ${verses}`;
         return `<a href="${url}">${esc(label)}</a>` + (r.pericope ? ` (§ ${esc(r.pericope.replace('mid.', t.pericope_mid ?? 'mid.'))})` : '');
     };
-    const readings = SERVICES.map(type => ({
+    // Each reading is named by the day it belongs to, as AA's menologion.cgi: a reading of another week
+    // (EffWeek, e.g. the Lukan jump) by that week's day, one moved from a neighbour day by that day,
+    // a Sunday Matins Gospel by its number among the eleven. On Saturdays the Menaion comes first.
+    const nameOf = async (s, r, type) => {
+        const n = MATINS_GOSPELS.indexOf(r.reading) + 1;
+        if (type === 'matins' && n && t['MG' + n]) return t['MG' + n].replace(/^[\[(（]|[\])）]$/g, '');
+        let cid = +(r.cid ?? s.cid);
+        const week = Math.ceil((cid - 9050) / 7); // 9050 + 7n: the nth Sunday after Pentecost
+        const eff = /^\d+$/.test(r.effWeek ?? '') && +r.effWeek; // SBN, SAE...: not a week
+        if (eff && cid > 9050 && cid <= 9315 && eff !== week) cid += 7 * (eff - week);
+        const day = cid === +s.cid ? s : await life(ctx, String(cid), date);
+        return ((eff || r.cid) && day?.name?.Nominative || day?.name?.Genetive || day?.name?.Short) ?? s.name?.Short ?? ''; // the full name where a week is meant
+    };
+    const ordered = date.dayOfWeek === 6 ? [...saints, ...p.saints.filter(s => s.src !== 'menaion')] : p.saints;
+    const readings = (await Promise.all(SERVICES.map(async type => ({
         type, label: t[type] ?? type,
-        items: p.saints.flatMap(s => (s.services ?? []).filter(v => v.type === type)
-            .flatMap(v => (v.readings ?? []).map(r => ({ html: readingHtml(r), source: s.name?.Short ?? '' })))),
-    })).filter(g => g.items.length);
+        items: await Promise.all(ordered.flatMap(s => (s.services ?? []).filter(v => v.type === type)
+            .flatMap(v => (v.readings ?? []).map(async r => ({ html: readingHtml(r), source: await nameOf(s, r, type) }))))),
+    })))).filter(g => g.items.length);
 
     const icon = p.saints.map(s => iconOf(ctx, s.cid)).find(Boolean) ?? null;
 

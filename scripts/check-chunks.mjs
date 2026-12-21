@@ -19,7 +19,7 @@ const { DatabaseFs } = await import(join(pjs, 'src/DatabaseFs.js'));
 let days = 0, diffs = 0;
 for (const lang of ['en', 'fr', 'cu/ru', 'zh/Hans', 'zh/Hant', 'el']) {
     const lazy = await load(lang);
-    const full = { ...lazy, engine: { load: async () => {} }, db: new DatabaseFs(data).lang(lang) };
+    const full = { ...lazy, engine: { dir: lazy.engine.dir, load: async () => {} }, db: new DatabaseFs(data).lang(lang) };
     const end = new JDate({ year: to + 1, month: 1, day: 1 });
     const before = requests;
     for (let d = new JDate({ year: from, month: 1, day: 1 }); d.jday < end.jday; d = d.add(1)) {
