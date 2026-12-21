@@ -114,9 +114,10 @@ export async function describe(ctx, date) {
         if (type === 'matins' && n && t['MG' + n]) return t['MG' + n].replace(/^[\[(（]|[\])）]$/g, '');
         let cid = +(r.cid ?? s.cid);
         const week = Math.ceil((cid - 9050) / 7); // 9050 + 7n: the nth Sunday after Pentecost
-        if (r.effWeek && cid > 9050 && cid <= 9315 && +r.effWeek !== week) cid += 7 * (r.effWeek - week);
+        const eff = /^\d+$/.test(r.effWeek ?? '') && +r.effWeek; // SBN, SAE...: not a week
+        if (eff && cid > 9050 && cid <= 9315 && eff !== week) cid += 7 * (eff - week);
         const day = cid === +s.cid ? s : await life(ctx, String(cid), date);
-        return ((r.effWeek || r.cid) && day?.name?.Nominative || day?.name?.Short) ?? s.name?.Short ?? ''; // the full name where a week is meant
+        return ((eff || r.cid) && day?.name?.Nominative || day?.name?.Genetive || day?.name?.Short) ?? s.name?.Short ?? ''; // the full name where a week is meant
     };
     const ordered = date.dayOfWeek === 6 ? [...saints, ...p.saints.filter(s => s.src !== 'menaion')] : p.saints;
     const readings = (await Promise.all(SERVICES.map(async type => ({
