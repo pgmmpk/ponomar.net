@@ -26,6 +26,7 @@ function sun() {
     const [rise, set] = [$('sunrise'), $('sunset')];
     rise.title = set.title = window.ponomarT?.(loc ? 'update-location' : 'use-my-location') ?? '';
     if (!loc) return; // "?": a tap asks for the location
+    $('sun-note').hidden = true;
     const civil = date.toGregorian();
     const tzoffset = -new Date(civil.year, civil.month - 1, civil.day, 12).getTimezoneOffset() / 60;
     [rise.textContent, set.textContent] = date.getSunriseSunset(loc.lon, loc.lat, { tzoffset });
@@ -81,7 +82,7 @@ window.addEventListener('popstate', () => show(dateOf(location.search)));
 const locate = () => navigator.geolocation?.getCurrentPosition(p => {
     localStorage.setItem('ponomar-location', JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude }));
     sun();
-}, () => { $('sunrise').textContent = window.ponomarT?.('location-unavailable') ?? 'Location unavailable'; });
+}, () => { $('sun-note').hidden = false; });
 for (const id of ['sunrise', 'sunset']) $(id).addEventListener('click', locate);
 
 // the calendar's arrows, month and year change its month, not the day
