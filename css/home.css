@@ -390,7 +390,13 @@ button.btn { cursor: pointer; }
     .cu { font-size: 1.3rem; color: var(--kinovar); }
   }
   .note { max-width: 46rem; font-size: .85rem; color: var(--ink-2); }
+  /* changes animate: rows (named by year) slide, the rest cross-fades; the form stays live */
+  #result-title { view-transition-name: ptitle; }
+  .tablewrap { view-transition-name: ptable; }
+  .note { view-transition-name: pnote; }
 }
+:root:has(main.paschalion) { view-transition-name: none; }
+::view-transition { pointer-events: none; }
 
 /* old catalogs of printed books (nikonian3, prenikonian3, swr3) and the Follieri sigla */
 .catalog {
