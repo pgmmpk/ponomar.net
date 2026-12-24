@@ -383,7 +383,7 @@ button.btn { cursor: pointer; }
   }
   .tablewrap { overflow-x: auto; }
   .ptable {
-    border-collapse: collapse; background: var(--paper); font-size: .9rem;
+    width: 100%; border-collapse: collapse; background: var(--paper); font-size: .9rem;
     :is(th, td) { border: 1px solid var(--rule); padding: .3rem .5rem; text-align: left; vertical-align: top; }
     thead th { font-weight: normal; color: var(--ink-2); }
     small { color: var(--ink-2); }
